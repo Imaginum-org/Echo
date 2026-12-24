@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing autopilot plan</title>
+<meta name="claude:search" content="A build plan for a self-hosted marketing automation app, split into an MVP and a v1, using only open-source software and free tiers. It shows a 12-week timeline, the free services and platforms used at each stage, a setup checklist, paid extras and risks. A filterable reference table shows the date each source was rechecked and whether it was confirmed or corrected. Also a project roadmap, product spec or tech stack plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0e2d4e;--panel:#123559;--line:#24496f;--ink:#ffffff;--soft:#d6e2f0;--mute:#9fb6cc;--sky:#8fd3ff;--pink:#ff5c8a;--deep:#0a2540}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--soft);font:16.5px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--ink);margin:0}
+h1{font-weight:300;font-size:clamp(32px,5.2vw,52px);line-height:1.05;letter-spacing:-.01em}
+h2{font-weight:300;font-size:clamp(28px,3.6vw,40px);line-height:1.08;max-width:24ch}
+h3{font-weight:600;font-size:19px;line-height:1.25}
+p{margin:.6em 0;max-width:70ch}
+a{color:var(--sky);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+ul{padding-left:1.15em;margin:.5em 0}
+li{margin:.3em 0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;background:#ffffff14;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;margin:0;background:#06192d;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:13.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#e6f0fa}
+pre code{background:none;padding:0;font-size:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.skyband{background:var(--sky);color:#0a2540}
+.skyband h2,.skyband h3{color:#0a2540}
+.skyband a{color:#0a2540}
+.skyband code{background:#0a25401a}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft)}
+.mute{color:var(--mute);font-size:14px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.next{margin-top:20px;border-left:4px solid var(--pink);background:#ff5c8a14;padding:12px 16px;border-radius:0 10px 10px 0;max-width:62ch}
+.next b{color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--line)}
+.figs div{padding:14px 12px 0 0}
+.figs strong{display:block;font-weight:300;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--ink)}
+.figs strong.hot{color:var(--pink)}
+.figs span{font-size:14px;color:var(--mute)}
+@media(max-width:560px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* timeline */
+.tl{position:relative;--lab:clamp(8.5em,30%,12em);background:#06192d;border:1px solid var(--line);border-radius:16px;padding:18px 16px 12px}
+.tl h4{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--mute)}
+.tl h4:first-of-type{margin-top:26px}
+.tr{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;gap:10px;margin:7px 0}
+.tr span{font-size:14px;color:var(--soft);line-height:1.2}
+.track{position:relative;height:14px;background:repeating-linear-gradient(90deg,#ffffff10 0 1px,transparent 1px calc(100%/12));border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;border-radius:4px}
+.s1 .track{height:26px}.s1 .track i{background:var(--sky)}
+.s2 .track{height:20px}.s2 .track i{background:#4f9fd6}
+.s3 .track{height:8px}.s3 .track i{background:#e6f0fa}
+.over{position:absolute;top:0;bottom:30px;left:calc(16px + var(--lab) + 10px);right:16px;pointer-events:none}
+.gate{position:absolute;top:8px;bottom:0;border-left:2px solid var(--pink)}
+.gate b{position:absolute;top:-2px;left:6px;font-size:12.5px;color:var(--pink);font-weight:600;white-space:nowrap}
+.gate.end{transform:translateX(-2px)}
+.gate.end b{left:auto;right:6px}
+.axis{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);gap:10px;margin-top:8px}
+.axis div{position:relative;height:18px;font-size:12.5px;color:var(--mute)}
+.axis em{position:absolute;font-style:normal;transform:translateX(-50%)}
+.axis em:first-child{transform:none}.axis em:last-child{transform:translateX(-100%)}
+/* nav */
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:#06192d;border-block:1px solid var(--line)}
+nav.scroll a{flex:none;color:var(--soft);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover{background:#ffffff12;color:var(--ink)}
+/* generic */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:24px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);margin-top:24px}
+@media(max-width:820px){.cols,.cols3{grid-template-columns:minmax(0,1fr)}}
+.gatebox{margin-top:20px;background:var(--deep);color:#fff;border-radius:12px;padding:16px 18px;max-width:70ch}
+.gatebox b{color:var(--pink)}
+.skyband .card{background:#ffffff8c;border-color:#0a254026}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin-bottom:6px}
+.card .wk{font-size:14px;color:var(--mute);margin:0 0 4px}
+.skyband .card .wk{color:#244a70}
+.phase .gl{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+.phase .gl b{color:var(--pink)}
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.flow li{flex:1 1 170px;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.flow li b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.flow li span{font-size:14.5px;color:var(--soft)}
+.flow li.v1{border-style:dashed}
+.flow li.key{border-color:var(--pink)}
+.levels{margin-top:26px}
+.levels .card b{color:var(--ink)}
+/* tables */
+.tw{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--ink);background:#06192d;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
+td{padding:10px 12px;border-bottom:1px solid #ffffff12;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td b{color:var(--ink);font-weight:600}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.p-mvp{background:var(--sky);color:#0a2540}
+.p-v1{background:#4f9fd6;color:#04172b}
+.p-backup{background:transparent;color:var(--soft);border:1px solid #ffffff40}
+.p-paid,.p-fix{background:var(--pink);color:#2b0010}
+.p-later{background:transparent;color:var(--mute);border:1px dashed #ffffff40}
+.p-ok{background:#ffffff1f;color:#fff}
+.p-no{background:transparent;color:var(--pink);border:1px solid var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+.chip{font:inherit;font-size:15px;color:var(--soft);background:transparent;border:1px solid #ffffff40;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#0a2540;border-color:var(--ink)}
+.chip:hover{border-color:var(--ink)}
+.search{font:inherit;font-size:16px;color:var(--ink);background:#06192d;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;flex:1 1 220px;max-width:360px}
+.search::placeholder{color:var(--mute)}
+.count{font-size:14px;color:var(--mute);margin-left:4px}
+/* checklist */
+.check{list-style:none;padding:0;margin:12px 0 0}
+.check li{margin:0;border-bottom:1px solid var(--line)}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;cursor:pointer;min-height:44px}
+.check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--pink)}
+.check input:checked+span{color:var(--mute);text-decoration:line-through}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 8px}
+.codehead h3{font-size:16px}
+.copy{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid #ffffff40;border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}
+.copy:hover{border-color:var(--ink)}
+/* risks */
+.risks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px;padding:0;list-style:none}
+@media(max-width:820px){.risks{grid-template-columns:minmax(0,1fr)}}
+.risks li{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.risks b{display:block;color:var(--ink);margin-bottom:4px}
+.dec{counter-reset:none;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.dec li{margin:0;padding:14px 16px;border-left:4px solid var(--sky);background:var(--panel);border-radius:0 12px 12px 0}
+.dec b{color:var(--ink)}
+footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #ffffff14}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" id="top">
+ <div class="wrap hero">
+  <div>
+   <h1>Your marketing on autopilot for $0 a month: MVP by week 3, v1 by week 12</h1>
+   <p class="lead">The MVP turns your own notes, documents and website into posts and publishes them on schedule to Discord, Telegram, Bluesky, Mastodon and your LinkedIn profile. v1 adds Facebook, Instagram, Threads and YouTube, community bots, a replies inbox, opt-in email and a learning loop. Every part is open-source software or a free tier. Paid services stay switched off unless you choose them.</p>
+   <div class="next"><b>Start today:</b> install Docker Desktop, Node 24 and Ollama, then pull <code>qwen3:8b</code> (5.2 GB) and <code>nomic-embed-text</code> (274 MB).</div>
+  </div>
+  <div class="tl" role="img" aria-label="Timeline: MVP in weeks 1 to 3, v1 in weeks 4 to 12, cost stays at zero dollars throughout">
+   <div class="over" aria-hidden="true">
+    <div class="gate" style="left:25%"><b>MVP gate</b></div>
+    <div class="gate end" style="left:100%"><b>v1 gate</b></div>
+   </div>
+   <div class="s1">
+    <h4>MVP</h4>
+    <div class="tr"><span>Brand brain</span><div class="track"><i style="left:0;width:8.333%"></i></div></div>
+    <div class="tr"><span>Studio and autopilot</span><div class="track"><i style="left:8.333%;width:8.333%"></i></div></div>
+    <div class="tr"><span>Publish to 5 platforms</span><div class="track"><i style="left:16.667%;width:8.333%"></i></div></div>
+   </div>
+   <div class="s2">
+    <h4>v1</h4>
+    <div class="tr"><span>Engage: bots, inbox, Meta</span><div class="track"><i style="left:25%;width:25%"></i></div></div>
+    <div class="tr"><span>Reach: opt-in, email, YouTube</span><div class="track"><i style="left:50%;width:25%"></i></div></div>
+    <div class="tr"><span>Learn: analytics, MCP, free VM</span><div class="track"><i style="left:75%;width:25%"></i></div></div>
+   </div>
+   <div class="s3">
+    <h4>Running cost</h4>
+    <div class="tr"><span>$0 a month</span><div class="track"><i style="left:0;width:100%"></i></div></div>
+   </div>
+   <div class="axis" aria-hidden="true"><div></div><div><em style="left:0">Week 0</em><em style="left:25%">3</em><em style="left:50%">6</em><em style="left:75%">9</em><em style="left:100%">12</em></div></div>
+  </div>
+ </div>
+  <div class="wrap figs">
+   <div><strong>5</strong><span>platforms in the MVP</span></div>
+   <div><strong>+4</strong><span>platforms in v1</span></div>
+   <div><strong>60</strong><span>sources rechecked on 20 Dec 2026</span></div>
+   <div><strong class="hot">7</strong><span>facts corrected</span></div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#mvp">MVP</a><a href="#v1">v1</a><a href="#flow">How it works</a><a href="#free">Free services</a><a href="#platforms">Platforms</a><a href="#setup">Setup</a><a href="#paid">Paid extras</a><a href="#risks">Risks</a><a href="#decide">Open decisions</a><a href="#refs">Reference check</a>
+</nav>
+
+<section class="band skyband" id="mvp">
+ <div class="wrap">
+  <h2>MVP, weeks 1–3: your data in, scheduled posts out on five platforms</h2>
+  <p>The MVP runs on your own PC and needs no public web address: the Telegram and Discord bots connect outward, and sign-in callbacks can return to <code>localhost</code> while you build. If a platform insists on a public HTTPS callback, Tailscale Funnel gives you one for free.</p>
+  <div class="gatebox"><b>Done when:</b> posts go from your data to all five platforms on schedule for a full week, with no manual step and $0 spent.</div>
+  <div class="cols3">
+   <div class="card">
+    <p class="wk">Day 1 to end of week 1</p>
+    <h3>Brand brain</h3>
+    <ul>
+     <li>PostgreSQL with pgvector in Docker</li>
+     <li>Import notes, documents, past posts and links</li>
+     <li>Crawlee and Readability read your website</li>
+     <li>Chunks get vectors from <code>nomic-embed-text</code></li>
+     <li>A brand profile: voice, audience, offers, topics, banned words</li>
+    </ul>
+   </div>
+   <div class="card">
+    <p class="wk">Week 2</p>
+    <h3>Studio and autopilot</h3>
+    <ul>
+     <li>Weekly planner fills your posting slots from the themes you set</li>
+     <li>Qwen3 8B writes a version for each platform's length and style</li>
+     <li>Satori turns templates into branded image cards</li>
+     <li>Brand check: your rules first, then the model checks itself; every JSON reply is validated and retried</li>
+     <li>Telegram review window: each draft arrives with Approve, Edit and Reject buttons</li>
+    </ul>
+   </div>
+   <div class="card">
+    <p class="wk">Week 3</p>
+    <h3>Publisher</h3>
+    <ul>
+     <li>One pg-boss job per post, with retries and exponential backoff</li>
+     <li>Connectors: Discord bot or channel webhook, Telegram channel, Bluesky over OAuth, Mastodon, LinkedIn profile</li>
+     <li>Post log with links, and failure alerts sent to Telegram</li>
+     <li>Uptime Kuma watches every service</li>
+     <li>Nightly <code>pg_dump</code> backup</li>
+    </ul>
+   </div>
+  </div>
+  <p style="margin-top:22px"><b>Left for v1:</b> replies and DMs, Facebook, Instagram, Threads, YouTube, email, analytics beyond the post log, video, and the move to a server.</p>
+ </div>
+</section>
+
+<section class="band" id="v1">
+ <div class="wrap">
+  <h2>v1, weeks 4–12: replies, more platforms, opt-in email and a learning loop</h2>
+  <p>v1 builds three phases on the MVP. Each phase ends with a check before the next one starts. By the end, the app runs 24/7 on Oracle's free Arm server.</p>
+  <div class="cols3">
+   <div class="card phase">
+    <p class="wk">Weeks 4–6</p>
+    <h3>Engage</h3>
+    <ul>
+     <li>Discord and Telegram community bots answer questions from the brand brain, only in servers and groups that added them</li>
+     <li>One inbox for mentions and replies from Bluesky, Mastodon, Discord and Telegram, with suggested replies sent through the review window</li>
+     <li>Facebook Page and Instagram professional account publishing, through a Meta app at Standard Access</li>
+     <li>Threads publishing</li>
+    </ul>
+    <div class="gl"><b>Check:</b> every reply is approved or passes through the review window, and Meta posts go out on schedule.</div>
+   </div>
+   <div class="card phase">
+    <p class="wk">Weeks 7–9</p>
+    <h3>Reach</h3>
+    <ul>
+     <li>Contacts, segments and consent records: who opted in, where and when</li>
+     <li>Opt-in capture through Telegram <code>/start</code>, a Discord command and a sign-up form</li>
+     <li>Newsletter through Resend's free plan, once you own a domain; listmonk is the self-hosted option</li>
+     <li>FFmpeg and Remotion turn posts into short videos for YouTube Shorts</li>
+    </ul>
+    <div class="gl"><b>Check:</b> messages reach only people with a consent record, and an unsubscribe takes effect at once.</div>
+   </div>
+   <div class="card phase">
+    <p class="wk">Weeks 10–12</p>
+    <h3>Learn and automate</h3>
+    <ul>
+     <li>Analytics sync pulls each post's likes, replies and shares where the API allows; UTM links and Umami count site visits</li>
+     <li>Learning loop moves slots and themes toward what performs, with a weekly report in Telegram</li>
+     <li>Your own MCP server, so Claude Desktop or Claude Code can plan and draft through the app on your Claude plan, with no API bill</li>
+     <li>Move to the Oracle Always Free Arm VM behind Tailscale Funnel; Sentry's free plan for errors</li>
+    </ul>
+    <div class="gl"><b>v1 gate:</b> two weeks unattended on the free server (posts, replies, email and the weekly report), with $0 spent.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="flow">
+ <div class="wrap">
+  <h2>Every post passes a brand check and your Telegram review window</h2>
+  <ul class="flow">
+   <li><b>Your data</b><span>Notes, documents, past posts, website pages</span></li>
+   <li><b>Brand brain</b><span>Chunks and vectors in Postgres</span></li>
+   <li><b>Planner</b><span>Fills each week's slots by theme</span></li>
+   <li><b>Writer</b><span>Qwen3 drafts each platform's version</span></li>
+   <li><b>Brand check</b><span>Rules, then a model self-check</span></li>
+   <li class="key"><b>Review window</b><span>Telegram: Approve, Edit or Reject</span></li>
+   <li><b>Scheduler</b><span>pg-boss fires at the slot time</span></li>
+   <li><b>Publisher</b><span>Posts, retries, logs the link</span></li>
+   <li class="v1"><b>Learn (v1)</b><span>Metrics flow back to the planner</span></li>
+  </ul>
+  <div class="cols3 levels">
+   <div class="card"><b>Manual approval</b><p>Nothing goes out until you tap Approve. Use it for DMs and anything new.</p></div>
+   <div class="card"><b>Review window (default)</b><p>Drafts reach Telegram ahead of time and publish at their slot unless you reject them.</p></div>
+   <div class="card"><b>Full auto</b><p>Publishes after the brand check alone. Turn it on per content type once you trust it.</p></div>
+  </div>
+  <p class="mute" style="margin-top:18px">The app messages a person only if they wrote first, opted in, or added the bot to their group. It uses official APIs only: Discord forbids self-bots, and Telegram bots can't start conversations.</p>
+ </div>
+</section>
+
+<section class="band" id="free">
+ <div class="wrap">
+  <h2>Every service in the MVP and v1 is open source or a free tier</h2>
+  <p>Backups are free alternatives you can swap in. Each limit was rechecked on 20 December 2026; the source for each one is in the reference check.</p>
+  <div class="bar" role="group" aria-label="Filter services by stage">
+   <button class="chip" id="sf-all" data-f="all" aria-pressed="true">All</button>
+   <button class="chip" id="sf-mvp" data-f="mvp" aria-pressed="false">MVP</button>
+   <button class="chip" id="sf-v1" data-f="v1" aria-pressed="false">v1</button>
+   <button class="chip" id="sf-backup" data-f="backup" aria-pressed="false">Backup</button>
+   <span class="count" id="svc-count"></span>
+  </div>
+  <div class="tw"><table class="stack" id="svc"><thead><tr><th>Service</th><th>What it does</th><th>Free limit or license</th><th>Stage</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<section class="band alt" id="platforms">
+ <div class="wrap">
+  <h2>Nine platforms post for free; X and WhatsApp marketing cost money</h2>
+  <div class="tw"><table class="stack" id="plat"><thead><tr><th>Platform</th><th>Stage</th><th>How the app posts</th><th>Limit</th><th>Rule to follow</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<section class="band" id="setup">
+ <div class="wrap">
+  <h2>Day 1 setup takes accounts and installs, with no payments</h2>
+  <div class="cols">
+   <div>
+    <h3>For the MVP</h3>
+    <ul class="check" id="check-mvp"></ul>
+   </div>
+   <div>
+    <h3>Before v1</h3>
+    <ul class="check" id="check-v1"></ul>
+    <p class="mute">Ticks are saved in this browser only.</p>
+   </div>
+  </div>
+  <div class="codehead"><h3>Repository layout (TypeScript monorepo, pnpm and Turborepo)</h3><button class="copy" data-copy="c-tree">Copy</button></div>
+<pre id="c-tree"><code>marketing-autopilot/
+  apps/web              Next.js dashboard, Better Auth login, tRPC
+  apps/worker           pg-boss jobs: plan, draft, check, publish
+  apps/bots             discord.js and grammY bots, Telegram review window
+  packages/ai           @anthropic-ai/sdk pointed at Ollama or Claude
+  packages/connectors   Discord, Telegram, Bluesky, Mastodon, LinkedIn
+  packages/db           Drizzle schema with pgvector
+  docker-compose.yml</code></pre>
+  <div class="codehead"><h3>First run</h3><button class="copy" data-copy="c-run">Copy</button></div>
+<pre id="c-run"><code>ollama pull qwen3:8b
+ollama pull nomic-embed-text
+docker compose up -d
+pnpm install
+pnpm dev</code></pre>
+  <div class="codehead"><h3>docker-compose.yml</h3><button class="copy" data-copy="c-compose">Copy</button></div>
+<pre id="c-compose"><code>services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: change-me
+      POSTGRES_DB: marketing
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+  uptime:
+    image: louislam/uptime-kuma
+    ports: ["3001:3001"]
+    volumes: ["kuma:/app/data"]
+volumes:
+  pgdata: {}
+  kuma: {}</code></pre>
+  <div class="codehead"><h3>packages/ai: one client for the local model and Claude</h3><button class="copy" data-copy="c-ai">Copy</button></div>
+<pre id="c-ai"><code>import Anthropic from "@anthropic-ai/sdk";
+
+// Local:  AI_BASE_URL=http://localhost:11434   AI_MODEL=qwen3:8b
+// Claude: AI_BASE_URL=https://api.anthropic.com AI_MODEL=claude-opus-5-5
+export const ai = new Anthropic({
+  baseURL: process.env.AI_BASE_URL,
+  apiKey: process.env.AI_API_KEY ?? "ollama", // Ollama needs a key but ignores it
+});
+export const model = process.env.AI_MODEL ?? "qwen3:8b";</code></pre>
+ </div>
+</section>
+
+<section class="band alt" id="paid">
+ <div class="wrap">
+  <h2>Paid extras stay switched off unless you choose them</h2>
+  <div class="tw"><table class="stack" id="paidt"><thead><tr><th>Extra</th><th>Price</th><th>Why you might add it</th></tr></thead><tbody></tbody></table></div>
+  <p class="mute" style="margin-top:14px">Prices are in US dollars, as listed on 20 December 2026.</p>
+ </div>
+</section>
+
+<section class="band" id="risks">
+ <div class="wrap">
+  <h2>Seven things can break a free setup, and each has a fix</h2>
+  <ul class="risks">
+   <li><b>Oracle reclaims an idle free server</b>An Arm VM counts as idle when CPU, network and memory all stay under 20% for 7 days. Keep the model loaded with <code>OLLAMA_KEEP_ALIVE=-1</code> (about 5 GB of the 12 GB) and copy nightly backups to R2.</li>
+   <li><b>The local model writes weaker posts than Claude</b>The brand check and review window catch weak drafts. Moving one task to Claude changes only the base URL and the model name.</li>
+   <li><b>Ollama's Anthropic API is a subset</b>It has no <code>tool_choice</code>, prompt caching, batches, token counting, citations or PDFs, so the app validates every JSON reply and retries.</li>
+   <li><b>Accounts get banned for automation</b>Official APIs only, no self-bots, bots never start chats, and messages go only to people who wrote first or opted in.</li>
+   <li><b>Free tunnels are not guaranteed</b>Tailscale Funnel is in beta, and Cloudflare Quick Tunnels are for testing only. Keep the MVP outbound-only so it needs neither.</li>
+   <li><b>Free tiers and APIs change</b>Recheck the references before each phase. Cloudflare raises R2 storage prices on 1 January 2027 (the free tier stays), and LinkedIn's Marketing API version 202601 sunsets on 15 January 2027.</li>
+   <li><b>Free cloud AI may keep your data</b>Gemini's free tier uses content to improve Google's products, so private data stays on Ollama.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band alt" id="decide">
+ <div class="wrap">
+  <h2>Three decisions are still yours</h2>
+  <ul class="dec">
+   <li><b>Which machine runs the model?</b> Your PC is fastest with a graphics card. Oracle's free VM has 2 Arm cores and no GPU, so it writes slowly; the week's drafts would run overnight there. The default is your PC for the MVP.</li>
+   <li><b>Which platforms first?</b> The default is the five MVP platforms, because all five are free to post to and need no app review.</li>
+   <li><b>TypeScript or Python?</b> The default is TypeScript, so the web app, bots and worker share one language and one set of types.</li>
+  </ul>
+  <p class="mute" style="margin-top:16px">n8n isn't needed: pg-boss handles scheduling and retries. n8n is free for personal and internal use if you want visual workflows later, and Postiz (AGPL-3.0) is a ready-made scheduler you could self-host instead of building the publisher.</p>
+ </div>
+</section>
+
+<section class="band" id="refs">
+ <div class="wrap">
+  <h2>60 sources rechecked on 20 December 2026</h2>
+  <p>Each page was opened again today. Corrected means the fact changed since the first plan, or it was wrong there. Not confirmed means the page wouldn't open or doesn't state the fact; nothing in the MVP or v1 depends on those.</p>
+  <div class="bar" role="group" aria-label="Filter references">
+   <button class="chip" id="rf-all" data-r="all" aria-pressed="true">All</button>
+   <button class="chip" id="rf-ok" data-r="ok" aria-pressed="false">Confirmed</button>
+   <button class="chip" id="rf-fix" data-r="fix" aria-pressed="false">Corrected</button>
+   <button class="chip" id="rf-no" data-r="no" aria-pressed="false">Not confirmed</button>
+   <input class="search" id="ref-q" type="search" placeholder="Search sources" aria-label="Search sources">
+   <span class="count" id="ref-count"></span>
+  </div>
+  <div class="tw"><table class="stack" id="reft"><thead><tr><th>Source</th><th>What it says</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+  <h3 style="margin-top:36px">Open-source licenses, read from GitHub and npm today</h3>
+  <p class="mute">Last commit shows each project is still maintained.</p>
+  <div class="tw"><table id="lic"><thead><tr><th>Project</th><th>License</th><th>Last commit</th><th>Used for</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<footer>Plan for personal use, checked on 20 December 2026. Prices in US dollars. Free limits change; recheck a source before relying on it.</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const STAGE={mvp:'MVP',v1:'v1',backup:'Backup',paid:'Paid extra',later:'Later'};
+const pill=s=>`<span class="pill p-${s}">${STAGE[s]}</span>`;
+
+const SVC=[
+ ['Your PC and Docker Desktop','Runs everything in the MVP','Free Individual plan includes Docker Desktop','mvp'],
+ ['PostgreSQL with pgvector','Posts, contacts and brand-brain vectors','Open source, self-hosted','mvp'],
+ ['pg-boss','Scheduled posts, cron, retries with backoff','MIT; needs PostgreSQL 13+ and Node 22.12+','mvp'],
+ ['Ollama with Qwen3 8B','Writes and checks posts on your machine','MIT and Apache 2.0; 5.2 GB download','mvp'],
+ ['nomic-embed-text','Turns your data into searchable vectors','274 MB download','mvp'],
+ ['Crawlee and Readability','Read your website into the brand brain','Apache 2.0; Crawlee 4 needs Node 22.15+','mvp'],
+ ['Satori','Branded image cards from templates','MPL-2.0','mvp'],
+ ['discord.js, grammY, @atproto/api, masto.js','Platform connectors','Apache 2.0 and MIT','mvp'],
+ ['Next.js, Better Auth, tRPC, Drizzle, shadcn/ui','Dashboard and login','MIT and Apache 2.0','mvp'],
+ ['Local disk','Images and videos','Free','mvp'],
+ ['Uptime Kuma','Alerts when a service stops','MIT, self-hosted','mvp'],
+ ['GitHub','Code hosting and CI','Actions free on public repos; private repos get $12 of usage a month','mvp'],
+ ['Oracle Always Free Arm VM','24/7 home for v1','2 OCPUs, 12 GB memory, 200 GB disk; idle VMs may be reclaimed','v1'],
+ ['Oracle AMD micro VMs','Uptime checks from outside the main VM','Two VMs, 1/8 OCPU and 1 GB each','v1'],
+ ['Tailscale Funnel','Public HTTPS address for webhooks and callbacks','Free Personal plan (up to 6 users); beta; ports 443, 8443, 10000','v1'],
+ ['Cloudflare R2','Media and off-site backups','10 GB, 1M writes and 10M reads a month; free egress','v1'],
+ ['Claude Desktop or Claude Code, through your MCP server','Plans the month and rewrites weak drafts','Inside your Claude plan; no API bill','v1'],
+ ['FLUX.1 schnell','AI images on your own GPU','Apache 2.0; download needs a Hugging Face login','v1'],
+ ['Unsplash API','Stock photos','50 requests an hour in demo mode; credit the photographer','v1'],
+ ['FFmpeg and Remotion','Short videos for Shorts and reels','Remotion free for individuals and companies of up to 3 people','v1'],
+ ['Resend','Newsletter and opt-in confirmations','3,000 emails a month, 100 a day; you must verify your own domain','v1'],
+ ['Sentry Developer plan','Error tracking','5k errors, 1 user','v1'],
+ ['Umami','Visits from your post links','MIT, self-hosted','v1'],
+ ['Gemini API free tier','Cloud backup model','Free on Flash models; free-tier content improves Google products','backup'],
+ ['Groq free plan','Fast cloud backup model','Per-model caps, such as 100 requests a day','backup'],
+ ['OpenRouter free models','Many open models through one API','50 requests a day, 20 a minute','backup'],
+ ['Cloudflare Workers AI','Small cloud models, including image models','10,000 neurons a day','backup'],
+ ['Voyage AI','Stronger embeddings if you need them','First 200M tokens free on voyage-4 models','backup'],
+ ['Neon Free','Hosted Postgres instead of your own','1 GB storage and 100 CU-hours per project','backup'],
+ ['Supabase Free','Another hosted Postgres','500 MB; pauses after a week idle, so not for autopilot','backup'],
+ ['Cloudflare Quick Tunnel','Throwaway public URL for tests','No account; 200 requests in flight; no SSE; not for production','backup'],
+ ['listmonk','Self-hosted newsletter manager','AGPL-3.0','backup'],
+ ['Postiz','Ready-made scheduler for 14 platforms','AGPL-3.0, self-hosted','backup'],
+ ['n8n','Visual workflows','Free for internal business and personal use','backup']
+];
+
+const PLAT=[
+ ['Discord','mvp','discord.js bot, or a channel webhook with no bot','50 requests a second','No self-bots; DMs only to people who opt in'],
+ ['Telegram','mvp','grammY bot, added as admin of your channel','1 message a second per chat, 20 a minute per group','Bots can\'t start conversations'],
+ ['Bluesky','mvp','@atproto/api with OAuth','Up to 1,666 posts an hour','App passwords are deprecated'],
+ ['Mastodon','mvp','masto.js with write:statuses','300 calls per 5 minutes; 30 uploads per 30 minutes','Mark the account as a bot; follow your server\'s rules'],
+ ['LinkedIn profile','mvp','Share on LinkedIn product (w_member_social)','',''],
+ ['Facebook Page','v1','Graph API at Standard Access','','Your own Page; users with a role on your app'],
+ ['Instagram','v1','Content publishing API','Plan for 50 posts per 24 hours (the docs say 100 in one place, 50 in another)','Professional account only'],
+ ['Threads','v1','Threads API','250 posts per 24 hours',''],
+ ['YouTube','v1','Data API videos.insert','100 uploads a day by default',''],
+ ['Email','v1','Resend','3,000 a month, 100 a day','Opted-in contacts only; needs your domain'],
+ ['X','paid','X API','$0.015 a post; $0.20 with a link','No free tier'],
+ ['WhatsApp','paid','Cloud API','1,000 service messages a month free; marketing templates charged','Opted-in contacts only'],
+ ['LinkedIn company page','later','Posts API (w_organization_social)','','Part of LinkedIn\'s Community Management API'],
+ ['TikTok','later','Content Posting API','','Public posts need TikTok\'s audit; not rechecked today'],
+ ['Reddit','later','Data API','','Reddit approves API access; not rechecked today']
+];
+
+const PAID=[
+ ['Claude Opus 5.5 API','$4 per million input tokens, $20 per million output','Strongest writing and planning'],
+ ['Claude Haiku 5.5 API','$0.10 in, $0.50 out per million tokens, for prompts up to 100K tokens','Cheap, fast checks and rewrites'],
+ ['API credits in a Claude plan','Max $100 and Ultra $200 a month; Team $20 or $100 per seat, pooled up to $500; none on Free, Pro or Enterprise','Covers Claude API use, not Claude Code'],
+ ['X API','$0.015 a post, $0.20 for a post with a link; $20 credit after your first credit purchase','Reach on X'],
+ ['WhatsApp marketing templates','Charged per delivered message; the first 1,000 service messages a month per number are free','Broadcasts to opted-in customers'],
+ ['A domain','Yearly fee at any registrar','Needed to send email through Resend'],
+ ['OpenRouter credits','Buying 10 credits raises free models to 1,000 requests a day','More cloud backup capacity']
+];
+
+const SETUP_MVP=[
+ ['s-docker','Install Docker Desktop'],
+ ['s-node','Install Node 24 LTS and pnpm'],
+ ['s-ollama','Install Ollama, then pull qwen3:8b and nomic-embed-text'],
+ ['s-discord','Create a Discord application and bot, and invite it to your server (or make a channel webhook)'],
+ ['s-telegram','Create a Telegram bot with @BotFather, make it an admin of your channel, and send it one message so it can reach you'],
+ ['s-bluesky','Set up Bluesky sign-in over OAuth'],
+ ['s-mastodon','Create an app on your Mastodon server with write:statuses, and mark the account as a bot'],
+ ['s-linkedin','Create a LinkedIn developer app and add the Share on LinkedIn product'],
+ ['s-github','Create a private GitHub repository']
+];
+const SETUP_V1=[
+ ['s-meta','Create a Meta developer app for your Facebook Page, Instagram professional account and Threads'],
+ ['s-youtube','Create a Google Cloud project and turn on the YouTube Data API'],
+ ['s-oracle','Open an Oracle Cloud Free Tier account and create the Arm VM'],
+ ['s-tailscale','Create a Tailscale account and turn on Funnel'],
+ ['s-r2','Create a Cloudflare account and an R2 bucket for backups'],
+ ['s-resend','Buy a domain if you want email, then verify it in Resend']
+];
+
+const REFS=[
+ ['Telegram: Bots introduction','https://core.telegram.org/bots','Bots can\'t start conversations; a user must message the bot or add it to a group first.','ok'],
+ ['Telegram: Bots FAQ','https://core.telegram.org/bots/faq','Free by default. 1 message a second per chat, 20 a minute per group, about 30 a second overall.','ok'],
+ ['Discord Community Guidelines','https://discord.com/guidelines','No self-bots or user-bots. Discord\'s older support article on this returned 403.','ok'],
+ ['Discord: rate limits','https://docs.discord.com/developers/topics/rate-limits','Each bot can make up to 50 requests a second.','ok'],
+ ['Discord: webhooks','https://docs.discord.com/developers/resources/webhook','Webhooks post without a bot user or authentication.','ok'],
+ ['Bluesky: API package README','https://github.com/bluesky-social/atproto/blob/main/packages/api/README.md','App-password sign-in is deprecated in favour of OAuth.','ok'],
+ ['Bluesky: rate limits','https://raw.githubusercontent.com/bluesky-social/bsky-docs/main/docs/advanced-guides/rate-limits.md','5,000 points an hour and 35,000 a day; a create costs 3, so up to 1,666 posts an hour.','ok'],
+ ['atproto repository','https://github.com/bluesky-social/atproto','Dual-licensed MIT and Apache 2.0.','ok'],
+ ['Mastodon: statuses API','https://docs.joinmastodon.org/methods/statuses/','Posting needs write:statuses; scheduled_at must be at least 5 minutes ahead.','ok'],
+ ['Mastodon: Account entity','https://docs.joinmastodon.org/entities/Account/','The bot flag marks an account that performs automated actions.','ok'],
+ ['Mastodon: rate limits','https://docs.joinmastodon.org/api/rate-limits/','300 calls per 5 minutes; 30 media uploads per 30 minutes. The page was last updated in 2022.','ok'],
+ ['LinkedIn: Share on LinkedIn','https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin','The Share on LinkedIn product grants w_member_social for posting as yourself. The page doesn\'t say whether a review is needed.','ok'],
+ ['LinkedIn: Posts API','https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api','Company page posts need w_organization_social. Version 202601 sunsets on 15 January 2027.','ok'],
+ ['Meta: access levels','https://developers.facebook.com/docs/graph-api/overview/access-levels/','Standard Access permissions can be requested from users who have a role on the app.','ok'],
+ ['Instagram: content publishing','https://developers.facebook.com/docs/instagram-platform/content-publishing/','Professional accounts only; 100 API posts per 24 hours. The carousel section says 50, so plan for 50.','ok'],
+ ['Threads: posts','https://developers.facebook.com/docs/threads/posts','250 published posts per rolling 24 hours.','ok'],
+ ['YouTube: getting started','https://developers.google.com/youtube/v3/getting-started','Default quota: 100 videos.insert calls, 100 search.list calls and 10,000 units a day for everything else. Uploads no longer use the unit budget.','fix'],
+ ['YouTube: quota costs','https://developers.google.com/youtube/v3/determine_quota_cost','videos.insert has its own 100-a-day quota.','ok'],
+ ['X API pricing','https://docs.x.com/x-api/getting-started/pricing','Pay per use with no free tier: $0.015 a post, $0.20 for a post with a link. A $20 credit comes after your first credit purchase.','fix'],
+ ['WhatsApp pricing','https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing','Charged per delivered message. 1,000 free service messages a month per number. Utility templates inside the service window are charged from 1 October 2026; that part came from a summary of the page.','fix'],
+ ['Messenger policy','https://developers.facebook.com/documentation/business-messaging/messenger-platform/policy','24-hour standard messaging window; up to 7 days after a click-to-Messenger ad.','ok'],
+ ['TikTok: content sharing guidelines','https://developers.tiktok.com/doc/content-sharing-guidelines','The site refused the connection twice. TikTok stays out of the MVP and v1.','no'],
+ ['Reddit: Responsible Builder Policy','https://support.reddithelp.com/hc/en-us/articles/42728983564564','403 Forbidden. Reddit stays out of the MVP and v1.','no'],
+ ['Ollama: Anthropic compatibility','https://docs.ollama.com/api/anthropic-compatibility','Base URL http://localhost:11434 and the key is ignored. Streaming and tools work; no tool_choice, prompt caching, batches, token counting, citations or PDFs.','ok'],
+ ['Ollama blog: Claude compatibility','https://ollama.com/blog/claude','Compatible with the Anthropic Messages API from v0.14.0.','ok'],
+ ['Ollama: qwen3','https://ollama.com/library/qwen3','qwen3:8b is a 5.2 GB download with a 40K context, tagged tools and thinking.','ok'],
+ ['Qwen3-8B model card','https://huggingface.co/Qwen/Qwen3-8B','Apache 2.0 license.','ok'],
+ ['Ollama: nomic-embed-text','https://ollama.com/library/nomic-embed-text','274 MB download, embeddings only.','ok'],
+ ['Ollama repository','https://github.com/ollama/ollama','MIT license. The README gives no RAM guidance.','ok'],
+ ['Gemini API pricing','https://ai.google.dev/gemini-api/docs/pricing','Free tier on Flash, Flash-Lite and embedding models; free-tier content is used to improve Google\'s products.','ok'],
+ ['Gemini API rate limits','https://ai.google.dev/gemini-api/docs/rate-limits','No free-tier Flash numbers on the page; AI Studio shows limits per project.','no'],
+ ['Groq: rate limits','https://console.groq.com/docs/rate-limits','A free plan with per-model caps, such as 100 requests a day.','ok'],
+ ['OpenRouter: limits','https://openrouter.ai/docs/api-reference/limits','Free models: 50 requests a day, or 1,000 after buying 10 credits; 20 a minute.','ok'],
+ ['Cloudflare Workers AI pricing','https://developers.cloudflare.com/workers-ai/platform/pricing/','10,000 neurons a day free on both Workers plans.','ok'],
+ ['Voyage AI pricing','https://docs.voyageai.com/docs/pricing','The first 200M tokens are free on each voyage-4 text model.','ok'],
+ ['FLUX.1 schnell model card','https://huggingface.co/black-forest-labs/FLUX.1-schnell','Apache 2.0, commercial use allowed; the download is gated behind a login.','ok'],
+ ['Claude pricing','https://platform.claude.com/docs/en/about-claude/pricing','Haiku 5.5 is $0.10 / $0.50 per million tokens for prompts up to 100K tokens; Opus 5.5 is $4 / $20.','ok'],
+ ['Claude API credits for subscribers','https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers','Max $100 and Ultra $200 a month; Team $20 or $100 per seat, pooled up to $500; Free, Pro and Enterprise get none; Claude Code isn\'t covered.','ok'],
+ ['Oracle Always Free resources','https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm','Arm: 1,500 OCPU-hours and 9,000 GB-hours a month (2 OCPUs, 12 GB). 200 GB block storage, two AMD micro VMs. Idle instances may be reclaimed.','ok'],
+ ['Cloudflare R2 pricing','https://developers.cloudflare.com/r2/pricing/','10 GB, 1M Class A and 10M Class B operations a month, free egress. Standard storage price rises on 1 January 2027; the free tier is unchanged.','ok'],
+ ['Tailscale Funnel','https://tailscale.com/kb/1223/funnel','Available on all plans, in beta, on ports 443, 8443 and 10000.','ok'],
+ ['Tailscale pricing','https://tailscale.com/pricing','Personal plan: free, up to 6 users, unlimited devices.','ok'],
+ ['Cloudflare Quick Tunnels','https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/','No account needed; 200 requests in flight; no SSE; for testing only.','ok'],
+ ['Neon pricing','https://neon.com/pricing','Free plan: 1 GB storage and 100 CU-hours per project.','ok'],
+ ['Supabase pricing','https://supabase.com/pricing','Free plan: 500 MB database; projects pause after a week of inactivity.','ok'],
+ ['GitHub Actions billing','https://docs.github.com/en/billing/concepts/product-billing/github-actions','Free on public repos. Private repos on GitHub Free get $12 of usage a month, not a fixed number of minutes.','fix'],
+ ['Docker pricing','https://www.docker.com/pricing/','The free Individual plan includes Docker Desktop.','ok'],
+ ['Sentry pricing','https://sentry.io/pricing/','Developer plan is free: 5k errors and one user.','ok'],
+ ['Resend pricing','https://resend.com/pricing','Free plan: 3,000 emails a month, 100 a day, 3 domains.','ok'],
+ ['Resend: domains','https://resend.com/docs/dashboard/domains/introduction','You must add and verify a domain you own before sending, so email needs a domain.','fix'],
+ ['Brevo pricing','https://brevo.com/pricing/','The page loaded empty, so Brevo is left out.','no'],
+ ['Unsplash API documentation','https://unsplash.com/documentation','50 requests an hour in demo mode, 1,000 in production; attribution required.','ok'],
+ ['Pexels API','https://www.pexels.com/api/','New API key issuance is paused, so Unsplash replaces Pexels.','fix'],
+ ['Remotion license','https://www.remotion.dev/docs/license','Free for individuals and companies of up to 3 people.','ok'],
+ ['pg-boss repository','https://github.com/timgit/pg-boss','Cron and RRULE scheduling, job deferral, retries with exponential backoff; PostgreSQL 13+ and Node 22.12+.','ok'],
+ ['Crawlee on npm','https://www.npmjs.com/package/crawlee','Version 4 needs Node 22.15 or newer, so the plan moves to Node 24.','fix'],
+ ['Node.js releases','https://nodejs.org/en/about/previous-releases','v22, v24 and v26 are LTS releases.','ok'],
+ ['pgvector repository','https://github.com/pgvector/pgvector','A permissive license matching the PostgreSQL License.','ok'],
+ ['n8n license','https://github.com/n8n-io/n8n/blob/master/LICENSE.md','Free for your own internal business, non-commercial or personal use.','ok'],
+ ['Postiz repository','https://github.com/gitroomhq/postiz-app','AGPL-3.0; schedules posts to 14 platforms.','ok']
+];
+
+const LIC=[
+ ['Next.js','vercel/next.js','MIT','20 Dec 2026','Dashboard'],
+ ['Better Auth','better-auth/better-auth','MIT','20 Dec 2026','Login'],
+ ['tRPC','trpc/trpc','MIT','19 Dec 2026','API between web and server'],
+ ['TanStack Query','TanStack/query','MIT','18 Dec 2026','Data fetching'],
+ ['shadcn/ui','shadcn-ui/ui','MIT','19 Dec 2026','UI components'],
+ ['Drizzle ORM','drizzle-team/drizzle-orm','Apache-2.0','18 Dec 2026','Database schema'],
+ ['pg-boss','timgit/pg-boss','MIT','20 Dec 2026','Job queue'],
+ ['pgvector','pgvector/pgvector','PostgreSQL-style','20 Dec 2026','Vector search'],
+ ['discord.js','discordjs/discord.js','Apache-2.0','20 Dec 2026','Discord bot'],
+ ['grammY','grammyjs/grammY','MIT','13 Dec 2026','Telegram bot'],
+ ['@atproto/api','bluesky-social/atproto','MIT and Apache-2.0','18 Dec 2026','Bluesky'],
+ ['masto.js','neet/masto.js','MIT','6 Dec 2026','Mastodon'],
+ ['Ollama','ollama/ollama','MIT','19 Dec 2026','Local AI'],
+ ['Crawlee','apify/crawlee','Apache-2.0','19 Dec 2026','Website ingestion'],
+ ['Readability','mozilla/readability','Apache-2.0','4 Aug 2026','Article text'],
+ ['Satori','vercel/satori','MPL-2.0','18 Dec 2026','Image cards'],
+ ['Playwright','microsoft/playwright','Apache-2.0','20 Dec 2026','Screenshots and tests'],
+ ['Remotion','remotion-dev/remotion','Remotion License','19 Dec 2026','Video'],
+ ['Uptime Kuma','louislam/uptime-kuma','MIT','20 Dec 2026','Monitoring'],
+ ['Umami','umami-software/umami','MIT','19 Dec 2026','Link analytics'],
+ ['listmonk','knadh/listmonk','AGPL-3.0','19 Dec 2026','Newsletter (backup)'],
+ ['Postiz','gitroomhq/postiz-app','AGPL-3.0','18 Dec 2026','Scheduler (backup)'],
+ ['Tailscale','tailscale/tailscale','BSD-3-Clause','19 Dec 2026','Funnel client'],
+ ['cloudflared','cloudflare/cloudflared','Apache-2.0','17 Dec 2026','Quick Tunnels (backup)']
+];
+
+const st={svc:'all',ref:'all',q:''};
+const RS={ok:'Confirmed',fix:'Corrected',no:'Not confirmed'};
+
+function drawSvc(){
+ const rows=SVC.filter(r=>st.svc==='all'||r[3]===st.svc);
+ $('svc').tBodies[0].innerHTML=rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${pill(r[3])}</td></tr>`).join('');
+ $('svc-count').textContent=rows.length+' of '+SVC.length;
+ document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.svc));
+}
+function drawRefs(){
+ const q=st.q.trim().toLowerCase();
+ const rows=REFS.filter(r=>(st.ref==='all'||r[3]===st.ref)&&(!q||(r[0]+' '+r[2]).toLowerCase().includes(q)));
+ $('reft').tBodies[0].innerHTML=rows.map(r=>`<tr><td><a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a></td><td>${esc(r[2])}</td><td><span class="pill p-${r[3]}">${RS[r[3]]}</span></td></tr>`).join('')||'<tr><td colspan="3">No sources match.</td></tr>';
+ $('ref-count').textContent=rows.length+' of '+REFS.length;
+ document.querySelectorAll('[data-r]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.r===st.ref);const n=b.dataset.r==='all'?REFS.length:REFS.filter(r=>r[3]===b.dataset.r).length;b.textContent=(b.dataset.r==='all'?'All':RS[b.dataset.r])+' '+n});
+ if($('ref-q').value!==st.q)$('ref-q').value=st.q;
+}
+
+$('plat').tBodies[0].innerHTML=PLAT.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${pill(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('');
+$('paidt').tBodies[0].innerHTML=PAID.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+$('lic').tBodies[0].innerHTML=LIC.map(r=>`<tr><td><a href="https://github.com/${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('');
+
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem('mkt-plan-setup')||'{}')||{}}catch(e){ticks={}}
+const drawCheck=(id,list)=>{$(id).innerHTML=list.map(([k,t])=>`<li><label><input type="checkbox" id="${k}" ${ticks[k]?'checked':''}><span>${esc(t)}</span></label></li>`).join('')};
+drawCheck('check-mvp',SETUP_MVP);drawCheck('check-v1',SETUP_V1);
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.type==='checkbox'&&t.id.startsWith('s-')){ticks[t.id]=t.checked;try{localStorage.setItem('mkt-plan-setup',JSON.stringify(ticks))}catch(err){}}
+});
+
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{st.svc=b.dataset.f;drawSvc();save()}));
+document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{st.ref=b.dataset.r;drawRefs();save()}));
+$('ref-q').addEventListener('input',e=>{st.q=e.target.value;drawRefs();save()});
+
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+ const txt=$(b.dataset.copy).innerText;
+ try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}
+ setTimeout(()=>{b.textContent='Copy'},1800);
+}));
+
+function save(){try{localStorage.setItem('mkt-plan-view',JSON.stringify({svc:st.svc,ref:st.ref}))}catch(e){}}
+
+addEventListener('claude:export',e=>{
+ e.detail.setRows('#svc',SVC.map(r=>({Service:r[0],'What it does':r[1],'Free limit or license':r[2],Stage:STAGE[r[3]]})));
+ e.detail.setRows('#reft',REFS.map(r=>({Source:r[0],Link:r[1],'What it says':r[2],Status:RS[r[3]]})));
+});
+
+const start=d=>{
+ let v={};
+ try{v=JSON.parse(localStorage.getItem('mkt-plan-view')||'{}')||{}}catch(e){v={}}
+ const src=d&&Object.keys(d).length?d:v;
+ if(['all','mvp','v1','backup'].includes(src.svc))st.svc=src.svc;
+ if(['all','ok','fix','no'].includes(src.ref))st.ref=src.ref;
+ if(typeof src.q==='string')st.q=src.q;
+ drawSvc();drawRefs();
+};
+window.claude?.hot?.snapshot?.(()=>({svc:st.svc,ref:st.ref,q:st.q}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "@mkt/bots",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=../../.env --import tsx src/index.ts",
+    "start": "node --env-file-if-exists=../../.env --import tsx src/index.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@mkt/connectors": "workspace:*",
+    "@mkt/core": "workspace:*",
+    "@mkt/db": "workspace:*",
+    "discord.js": "14.29.0",
+    "grammy": "1.48.0"
+  }
+}

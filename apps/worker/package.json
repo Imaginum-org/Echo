@@ -1,0 +1,14 @@
+{
+  "name": "@mkt/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=../../.env --import tsx src/index.ts",
+    "start": "node --env-file-if-exists=../../.env --import tsx src/index.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@mkt/core": "workspace:*",
+    "@mkt/db": "workspace:*"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "echo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "db:lite": "pglite-server --db=./data/pglite --port=54329 --max-connections=10 --extensions=@electric-sql/pglite-pgvector:vector",
+    "db:migrate": "corepack pnpm --filter @mkt/db migrate",
+    "dev": "corepack pnpm -r --parallel --filter \"./apps/*\" run dev",
+    "build": "corepack pnpm --filter @mkt/web build",
+    "start": "corepack pnpm -r --parallel --filter \"./apps/*\" run start",
+    "web": "corepack pnpm --filter @mkt/web dev",
+    "worker": "corepack pnpm --filter @mkt/worker dev",
+    "bot": "corepack pnpm --filter @mkt/bots dev",
+    "meta:token": "node --env-file-if-exists=.env --import tsx scripts/meta-token.ts",
+    "typecheck": "corepack pnpm -r run typecheck && tsc -p scripts",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@electric-sql/pglite-pgvector": "0.2.0",
+    "@electric-sql/pglite-socket": "0.3.4",
+    "@types/node": "24.19.5",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
