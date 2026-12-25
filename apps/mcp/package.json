@@ -1,0 +1,24 @@
+{
+  "name": "@mkt/mcp",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "echo-mcp": "./bin/echo-mcp.mjs"
+  },
+  "scripts": {
+    "serve": "node bin/echo-mcp.mjs",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@mkt/core": "workspace:*",
+    "@mkt/db": "workspace:*",
+    "@modelcontextprotocol/server": "2.6.0",
+    "luxon": "3.7.2",
+    "tsx": "4.23.16",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@types/luxon": "3.7.6"
+  }
+}

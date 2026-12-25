@@ -7,9 +7,13 @@ import {
   insertPlannedPost,
   listPosts,
   recentBodies,
+  topPostBodies,
   updatePost,
   type Db,
+  type Platform,
+  type Post,
   type PostStatus,
+  type Settings,
 } from "@mkt/db";
 import { searchBrain } from "./brain";
 import { renderCard } from "./card";
@@ -21,6 +25,8 @@ import { enqueueDraft, schedulePublish } from "./queue";
 import { notifyOwner, refreshReview, sendForReview } from "./review";
 import { checkRules } from "./rules";
 import { reviseDraft, writeDraft, type DraftInput } from "./writer";
+import { shortIssues } from "./shorts/script";
+import { ensureShortVideo, sendShortPreview } from "./shorts/store";
 
 export const MAX_PUBLISH_ATTEMPTS = 4;
 const OPEN_STATUSES: PostStatus[] = ["drafting", "pending_review", "needs_attention", "approved"];
@@ -96,18 +102,10 @@ async function draftPost(db: Db, postId: string): Promise<boolean> {
     theme,
     context,
     recent: await recentBodies(db, post.platform),
+    // Before the learn migration or without metrics, there are simply no examples.
+    examples: await topPostBodies(db, post.platform).catch(() => []),
   };
-  const rules = {
-    maxChars: publisher.maxChars,
-    bannedWords: settings.brand.bannedWords,
-    maxHashtags: settings.brand.maxHashtags,
-  };
-  const check = async (text: string) => {
-    const ruleIssues = checkRules(text, rules);
-    if (ruleIssues.length) return ruleIssues;
-    const verdict = await selfCheck(settings, text, context);
-    return verdict.pass ? [] : verdict.issues.length ? verdict.issues : ["The editor check failed without a reason."];
-  };
+  const check = (text: string) => checkDraft(settings, publisher, text, context);
 
   let text = await writeDraft(input);
   let issues = await check(text);
@@ -115,6 +113,40 @@ async function draftPost(db: Db, postId: string): Promise<boolean> {
     text = await reviseDraft(input, text, issues);
     issues = await check(text);
   }
+  return saveDraft(db, post.id, publisher, settings, text, issues);
+}
+
+type Publisher = ReturnType<typeof getPublishers>[Platform];
+
+/** The fixed rules (plus the Shorts rules for YouTube), then the editor check against the context. */
+async function checkDraft(
+  settings: Settings,
+  publisher: Publisher,
+  text: string,
+  context: { title: string; content: string }[],
+): Promise<string[]> {
+  const ruleIssues = [
+    ...checkRules(text, { maxChars: publisher.maxChars, bannedWords: settings.brand.bannedWords, maxHashtags: settings.brand.maxHashtags }),
+    ...(publisher.needsVideo ? shortIssues(text) : []),
+  ];
+  if (ruleIssues.length) return ruleIssues;
+  const verdict = await selfCheck(settings, text, context);
+  return verdict.pass ? [] : verdict.issues.length ? verdict.issues : ["The editor check failed without a reason."];
+}
+
+/**
+ * Saves checked text on a post that is being drafted: its status follows the autopilot level, it
+ * gets its image card or video, and it goes to the review chat.
+ */
+async function saveDraft(
+  db: Db,
+  postId: string,
+  publisher: Publisher,
+  settings: Settings,
+  text: string,
+  issues: string[],
+  by?: string,
+): Promise<boolean> {
   const status: PostStatus = issues.length
     ? "needs_attention"
     : settings.autopilot === "full_auto"
@@ -123,16 +155,52 @@ async function draftPost(db: Db, postId: string): Promise<boolean> {
   let image: string | null = null;
   if (publisher.needsImage) {
     // A preview for the dashboard; the card is made again from the final text when it publishes.
-    image = await makeCard(post.id, text, settings).catch((err: Error) => {
-      console.warn(`[draft] image card for ${post.id} failed: ${err.message}`);
+    image = await makeCard(postId, text, settings).catch((err: Error) => {
+      console.warn(`[draft] image card for ${postId} failed: ${err.message}`);
       return null;
     });
   }
-  const updated = await updatePost(db, post.id, { body: text, status, check_notes: issues, error: null, image }, ["drafting"]);
+  let videoError: string | null = null;
+  let videoPath: string | undefined;
+  if (publisher.needsVideo) {
+    // Rendered now so the reviewer can watch it; made again if the text changes before publishing.
+    try {
+      const video = await ensureShortVideo(db, { id: postId, body: text }, settings);
+      image = `${postId}.jpg`;
+      videoPath = video.path;
+    } catch (err) {
+      videoError = (err as Error).message;
+      console.warn(`[draft] video for ${postId} failed: ${videoError}`);
+    }
+  }
+  const updated = await updatePost(db, postId, { body: text, status, check_notes: issues, error: videoError, image }, ["drafting"]);
   if (!updated) return false;
-  await addEvent(db, post.id, "drafted", { status, issues });
+  await addEvent(db, postId, "drafted", by ? { status, issues, by } : { status, issues });
   if (status !== "approved") await sendForReview(db, updated, settings);
+  if (videoPath) {
+    const reviewed = (await getPost(db, postId)) ?? updated;
+    await sendShortPreview(reviewed, videoPath, "The video for this Short. It's also on the dashboard's Queue page.");
+  }
   return true;
+}
+
+/**
+ * Saves text someone else wrote (for example through Echo's MCP tools) as the draft of a post that
+ * is still being drafted. It goes through the same checks, autopilot level and review as a draft
+ * Echo wrote. If the editor check can't run (the model is off), the draft waits for you.
+ */
+export async function draftFromText(db: Db, postId: string, text: string, by: string): Promise<{ post: Post | null; issues: string[] }> {
+  const post = await getPost(db, postId);
+  if (!post || post.status !== "drafting") return { post, issues: [] };
+  const settings = await getSettings(db);
+  const publisher = getPublishers(db)[post.platform];
+  const clean = text.trim();
+  const context = (await searchBrain(db, clean.slice(0, 500), 6).catch(() => [])).map((c) => ({ title: c.title, content: c.content }));
+  const issues = await checkDraft(settings, publisher, clean, context).catch((err: Error) => [
+    `The editor check couldn't run (${err.message}). Is the AI model running?`,
+  ]);
+  await saveDraft(db, post.id, publisher, settings, clean, issues, by);
+  return { post: await getPost(db, post.id), issues };
 }
 
 async function makeCard(postId: string, text: string, settings: Awaited<ReturnType<typeof getSettings>>): Promise<string> {
@@ -143,7 +211,7 @@ async function makeCard(postId: string, text: string, settings: Awaited<ReturnTy
 async function publicCardUrl(postId: string, text: string, settings: Awaited<ReturnType<typeof getSettings>>): Promise<string> {
   const name = await makeCard(postId, text, settings);
   const url = mediaUrl(name);
-  if (!url) throw new PublishError("instagram", 400, "MEDIA_PUBLIC_URL isn't set, so Instagram has no address to fetch the image from");
+  if (!url) throw new PublishError("instagram", 400, "PUBLIC_URL (or MEDIA_PUBLIC_URL) isn't set, so Instagram has no address to fetch the image from");
   const head = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(15_000) }).catch(() => null);
   if (!head?.ok) {
     throw new Error(
@@ -197,7 +265,9 @@ export async function runPublish(db: Db, postId: string): Promise<void> {
 
   try {
     const imageUrl = publisher.needsImage ? await publicCardUrl(post.id, post.body, settings) : undefined;
-    const result = await publisher.publish(post.body, { idempotencyKey: post.id, imageUrl });
+    // Made again here if the text changed since the draft, so the upload always matches what was approved.
+    const videoPath = publisher.needsVideo ? (await ensureShortVideo(db, post, settings)).path : undefined;
+    const result = await publisher.publish(post.body, { idempotencyKey: post.id, imageUrl, videoPath });
     const done = await updatePost(
       db,
       post.id,

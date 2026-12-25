@@ -20,7 +20,7 @@ export default async function BrandPage({ searchParams }: { searchParams: Promis
       <Flash saved={saved} error={error} />
       <form action={saveSettingsAction} className="stack-lg">
         <section className="panel">
-          <CardHead title="Brand">What Echo knows about you before it reads your brand brain.</CardHead>
+          <CardHead title="Brand" code="01">What Echo knows about you before it reads your brand brain.</CardHead>
           <div className="stack">
             <div className="grid2">
               <label>
@@ -55,14 +55,14 @@ export default async function BrandPage({ searchParams }: { searchParams: Promis
               </label>
             </div>
             <label style={{ maxWidth: 300 }}>
-              Brand colour <span className="hint">Background of Instagram image cards.</span>
+              Brand colour <span className="hint">Background of Instagram image cards and YouTube Shorts.</span>
               <input id="color" name="color" type="color" defaultValue={s.brand.color} />
             </label>
           </div>
         </section>
 
         <section className="panel">
-          <CardHead title="Themes">Topics Echo rotates through. A higher weight comes up more often.</CardHead>
+          <CardHead title="Themes" code="02">Topics Echo rotates through. A higher weight comes up more often.</CardHead>
           <label>
             One per line: name | weight 1–10 | notes
             <textarea
@@ -77,7 +77,7 @@ export default async function BrandPage({ searchParams }: { searchParams: Promis
         </section>
 
         <section className="panel">
-          <CardHead title="Schedule and autopilot">When posts go out, and how much Echo does without asking you.</CardHead>
+          <CardHead title="Schedule and autopilot" code="03">When posts go out, and how much Echo does without asking you.</CardHead>
           <div className="stack">
             <label>
               Posting times <span className="hint">One per line: platform: days time. Days can be daily, weekdays or mon,wed,fri.</span>
@@ -112,7 +112,7 @@ export default async function BrandPage({ searchParams }: { searchParams: Promis
         </section>
 
         <section className="panel">
-          <CardHead title="Replies">
+          <CardHead title="Replies" code="04">
             Mentions, DMs and questions to your bots get a suggested reply from your brand brain. Replies follow the autopilot level above. A reply the checks flag is never sent without you.
           </CardHead>
           <div className="stack">

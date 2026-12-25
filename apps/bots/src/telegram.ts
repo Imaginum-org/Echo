@@ -13,6 +13,8 @@ import {
   PLATFORM_LABEL,
   rejectPost,
   requestPlan,
+  subscribeTelegram,
+  unsubscribeTelegram,
 } from "@mkt/core";
 import { getSettings, getState, listInbox, listPosts, setState, type Db } from "@mkt/db";
 
@@ -48,15 +50,59 @@ export function startTelegram(db: Db, token: string, owner?: string): () => Prom
   const isOwner = (ctx: Context) => Boolean(owner) && String(ctx.from?.id) === owner;
   const boss = () => getBoss("client");
 
+  // ── Opt-in: people subscribe to updates in a private chat ────────────────
+  async function subscribeHere(ctx: Context, evidence: string) {
+    if (ctx.chat?.type !== "private" || !ctx.from) return;
+    const { brand } = await getSettings(db);
+    const { changed } = await subscribeTelegram(db, {
+      userId: String(ctx.from.id),
+      chatId: String(ctx.chat.id),
+      name: personName(ctx.from),
+      evidence,
+    });
+    await ctx.reply(
+      changed
+        ? `You're subscribed. ${brand.name ? `${brand.name}'s` : "Our"} updates will come to this chat. Send /unsubscribe at any time to stop.`
+        : "You're already subscribed. Send /unsubscribe at any time to stop.",
+    );
+  }
+
+  /** In a group, the bot answers an opt-in command only when it's addressed to it (/subscribe@thisbot). */
+  const addressedInGroup = (ctx: Context) => (ctx.message?.text ?? "").toLowerCase().includes(`@${(ctx.me.username ?? "").toLowerCase()}`);
+
+  bot.command("subscribe", async (ctx) => {
+    if (ctx.chat.type === "private") return subscribeHere(ctx, "Telegram /subscribe in a private chat with the bot");
+    if (!addressedInGroup(ctx)) return;
+    await ctx.reply(`To get updates, open a private chat with me and send /subscribe: https://t.me/${ctx.me.username}?start=subscribe`, {
+      link_preview_options: { is_disabled: true },
+    });
+  });
+
+  bot.command("unsubscribe", async (ctx) => {
+    if (ctx.chat.type !== "private") {
+      if (addressedInGroup(ctx)) await ctx.reply("Send /unsubscribe in a private chat with me.");
+      return;
+    }
+    if (!ctx.from) return;
+    const res = await unsubscribeTelegram(db, String(ctx.from.id), "Telegram /unsubscribe in a private chat with the bot");
+    await ctx.reply(
+      res?.changed
+        ? "You're unsubscribed. You won't get updates here any more. Send /subscribe if you change your mind."
+        : "You weren't subscribed, so there's nothing to stop.",
+    );
+  });
+
   bot.command("start", async (ctx) => {
     if (ctx.chat.type !== "private") return;
+    // The link t.me/<bot>?start=subscribe opens the chat and sends "/start subscribe".
+    if (String(ctx.match).trim() === "subscribe") return subscribeHere(ctx, "Telegram /start subscribe link, in a private chat with the bot");
     if (isOwner(ctx)) {
       await ctx.reply("You're set. Drafts and suggested replies arrive here with buttons. /queue and /inbox show what's waiting.");
     } else if (!owner) {
       await ctx.reply(`Your chat ID is ${ctx.chat.id}. Put it in .env as TELEGRAM_OWNER_CHAT_ID, then restart the bot and the worker.`);
     } else {
       const { brand } = await getSettings(db);
-      await ctx.reply(`Hi! Ask me anything about ${brand.name || "us"} and you'll get an answer here.`);
+      await ctx.reply(`Hi! Ask me anything about ${brand.name || "us"} and you'll get an answer here. Send /subscribe to get updates in this chat.`);
     }
   });
 
@@ -199,7 +245,11 @@ export function startTelegram(db: Db, token: string, owner?: string): () => Prom
   bot.catch((err) => console.error("[telegram]", err.error));
 
   void (async () => {
-    await bot.api.setMyCommands([{ command: "ask", description: "Ask a question" }]);
+    await bot.api.setMyCommands([
+      { command: "ask", description: "Ask a question" },
+      { command: "subscribe", description: "Get updates in this chat" },
+      { command: "unsubscribe", description: "Stop getting updates" },
+    ]);
     if (owner) {
       await bot.api.setMyCommands(
         [

@@ -1,0 +1,24 @@
+{
+  "name": "@mkt/desktop",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Echo for Windows: runs the database, dashboard, worker and bots without a terminal.",
+  "scripts": {
+    "installer": "node --import tsx scripts/build.ts",
+    "stage": "node --import tsx scripts/build.ts --no-installer",
+    "app": "node --import tsx scripts/dev.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@electric-sql/pglite-pgvector": "0.2.0",
+    "@electric-sql/pglite-socket": "0.3.4",
+    "@mkt/db": "workspace:*"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2"
+  }
+}

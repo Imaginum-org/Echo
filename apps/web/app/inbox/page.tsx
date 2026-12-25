@@ -3,7 +3,7 @@ import { getSettings, listInbox, type InboxItem, type InboxStatus } from "@mkt/d
 import { dismissReplyAction, editReplyAction, redraftReplyAction, sendReplyAction } from "../actions";
 import { ErrorBox } from "../error-box";
 import { Flash } from "../flash";
-import { ExternalIcon, InboxIcon, SparkIcon } from "../icons";
+import { ExternalIcon, InboxIcon } from "../icons";
 import { EmptyState, PageHeader, PlatformBadge } from "../ui";
 import { db, load } from "@/lib/server";
 
@@ -59,11 +59,18 @@ function ItemCard({ item, tz }: { item: InboxItem; tz: string }) {
           </a>
         )}
       </div>
-      <div className="quote">{item.text}</div>
+      <div className="sig">
+        <span className="sig-tag" title="Received">
+          RX
+        </span>
+        <div className="quote">{item.text}</div>
+      </div>
       {item.reply ? (
         <div className="suggest">
           <div className="label">
-            <SparkIcon />
+            <span className="sig-tag tx" title="Sent or to send">
+              TX
+            </span>
             {["pending_review", "needs_attention"].includes(item.status) ? "Suggested reply" : "Reply"}
           </div>
           {item.reply}

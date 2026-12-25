@@ -2,13 +2,18 @@ import {
   getBoss,
   QUEUES,
   refreshThreadsIfDue,
+  publicPort,
+  publicUrl,
+  registerLearnJobs,
+  registerReachJobs,
   runDraft,
   runInboxPoll,
   runPlan,
   runPublish,
   runReplyDraft,
   runReplySend,
-  startMediaServer,
+  startPublicServer,
+  startShortsJobs,
   stopBoss,
 } from "@mkt/core";
 import { closeDb, getDb } from "@mkt/db";
@@ -92,15 +97,25 @@ await boss.send(QUEUES.plan, {});
 await boss.send(QUEUES.inboxPoll, {});
 await boss.send(QUEUES.daily, {});
 
-// Instagram downloads image cards from a public address; this serves only those files.
-let media: Awaited<ReturnType<typeof startMediaServer>> | undefined;
-if (process.env.MEDIA_PUBLIC_URL) {
-  const port = Number(process.env.MEDIA_PORT || 3101);
+// Learn: reads engagement counts hourly, tunes theme weights, suggests slot moves, sends the Monday report.
+await registerLearnJobs(db, boss);
+
+// Shorts: every minute, makes YouTube videos again after their on-screen lines were edited.
+await startShortsJobs(boss, db);
+
+// Reach: drafts the newsletter on its cadence and sends issues in batches.
+await registerReachJobs(db, boss);
+
+// The public server (PUBLIC_URL, or the older MEDIA_PUBLIC_URL): Instagram image cards, the
+// newsletter sign-up form, confirm and unsubscribe links. It serves only those routes.
+let media: Awaited<ReturnType<typeof startPublicServer>> | undefined;
+if (publicUrl()) {
+  const port = publicPort();
   try {
-    media = await startMediaServer(port);
-    console.log(`[media] serving image cards on http://127.0.0.1:${port}/media/ for ${process.env.MEDIA_PUBLIC_URL}`);
+    media = await startPublicServer(port, { db });
+    console.log(`[public] serving image cards, sign-up, confirm and unsubscribe on http://127.0.0.1:${port} for ${publicUrl()}`);
   } catch (err) {
-    console.error(`[media] could not start on port ${port}: ${(err as Error).message}`);
+    console.error(`[public] could not start on port ${port}: ${(err as Error).message}`);
   }
 }
 

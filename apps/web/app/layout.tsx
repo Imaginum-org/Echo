@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
-import "@fontsource-variable/inter";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
 import "./globals.css";
-import { EchoMark, HelpIcon } from "./icons";
+import { EchoMark } from "./icons";
 import { Nav } from "./nav";
+import { SystemPending, SystemStatus } from "./system";
 
 export const metadata: Metadata = {
   title: { default: "Echo", template: "%s · Echo" },
@@ -14,30 +17,29 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#111723" },
+    { media: "(prefers-color-scheme: light)", color: "#fbfaf6" },
+    { media: "(prefers-color-scheme: dark)", color: "#181914" },
   ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>
+      {/* Browser extensions (colour pickers, password managers) add attributes to <body> before React loads. */}
+      <body suppressHydrationWarning>
         <div className="shell">
           <aside className="sidebar">
             <Link href="/" className="brandmark" aria-label="Echo home">
               <EchoMark />
-              Echo
+              <span>
+                <span className="wordmark">Echo</span>
+                <span className="micro">Local · 127.0.0.1</span>
+              </span>
             </Link>
-            <div className="nav-label">Workspace</div>
             <Nav />
-            <div className="sidebar-foot">
-              <span className="live">Running on this computer</span>
-              <a href="https://github.com/Imaginum-org/Echo#readme" target="_blank" rel="noreferrer">
-                <HelpIcon />
-                Help and setup guide
-              </a>
-            </div>
+            <Suspense fallback={<SystemPending />}>
+              <SystemStatus />
+            </Suspense>
           </aside>
           <main className="content">{children}</main>
         </div>

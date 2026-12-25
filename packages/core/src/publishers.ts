@@ -13,12 +13,16 @@ import {
   telegramChannel,
   telegramReply,
   threads,
+  youtubeShorts,
   type LinkedInToken,
   type Publisher,
   type Replier,
   type ThreadsToken,
 } from "@mkt/connectors";
 import { getSecret, type Db, type InboxPlatform, type Platform } from "@mkt/db";
+import { publicUrl } from "./media";
+import { getYouTubeAccessToken, youtubeConnected, youtubePrivacy } from "./shorts/auth";
+import { describeShort } from "./shorts/script";
 
 export const PLATFORM_LABEL: Record<Platform, string> = {
   discord: "Discord",
@@ -29,6 +33,7 @@ export const PLATFORM_LABEL: Record<Platform, string> = {
   facebook: "Facebook",
   instagram: "Instagram",
   threads: "Threads",
+  youtube: "YouTube Shorts",
 };
 
 /** Saved Threads token, tied to the .env token it was refreshed from. */
@@ -65,8 +70,15 @@ export function getPublishers(db: Db, env: NodeJS.ProcessEnv = process.env): Rec
     ),
     linkedin: linkedinProfile(() => getSecret<LinkedInToken>(db, "linkedin")),
     facebook: facebookPage(env.FACEBOOK_PAGE_ID, env.FACEBOOK_PAGE_TOKEN, graphVersion),
-    instagram: instagram(env.INSTAGRAM_USER_ID, env.FACEBOOK_PAGE_TOKEN, env.MEDIA_PUBLIC_URL, graphVersion),
+    instagram: instagram(env.INSTAGRAM_USER_ID, env.FACEBOOK_PAGE_TOKEN, publicUrl(env), graphVersion),
     threads: threads(() => getThreadsToken(db, env), env.THREADS_USER_ID || "me"),
+    youtube: youtubeShorts({
+      getAccessToken: () => getYouTubeAccessToken(db, env),
+      configured: () => youtubeConnected(db, env),
+      describe: describeShort,
+      privacyStatus: youtubePrivacy(env),
+      categoryId: env.YOUTUBE_CATEGORY_ID?.trim() || undefined,
+    }),
   };
 }
 

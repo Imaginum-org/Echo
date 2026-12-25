@@ -3,114 +3,276 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Get started with Echo</title>
-  <meta name="description" content="Set up Echo on Windows, macOS or Linux: install the AI model, start Echo, connect your platforms and describe your brand.">
-  <meta name="theme-color" content="#4f46e5">
-  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <title>Set up Echo · Echo</title>
+  <meta name="description" content="Install the Echo app for Windows, or run Echo from source on Windows, macOS or Linux. Step by step, from download to your first post.">
+  <meta name="theme-color" content="#F2F0EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F100D" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta property="og:title" content="Get started with Echo">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Set up Echo">
+  <meta property="og:description" content="Install the Windows app, or run Echo from source.">
   <meta property="og:image" content="assets/og-image.png">
-  <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="./" aria-label="Echo home"><img src="favicon.svg" alt="" width="34" height="34">Echo</a>
+      <a class="brand" href="./" aria-label="Echo home">
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 8H48V16H18V28H38V36H18V48H28V56H10ZM31.5 32a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM21.5 52a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/><path class="node" d="M41.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/></svg>
+        <span class="wordmark">echo</span>
+      </a>
       <nav class="site-nav" id="site-nav" aria-label="Main">
-        <a href="./#features">Features</a>
-        <a href="./#how">How it works</a>
-        <a href="./#faq">FAQ</a>
-        <a href="get-started.html" aria-current="page">Setup guide</a>
+        <a href="./#line"><span class="n">01</span>How it runs</a>
+        <a href="./#autopilot"><span class="n">02</span>Autopilot</a>
+        <a href="./#modules"><span class="n">03</span>Features</a>
+        <a href="./#download"><span class="n">05</span>Download</a>
+        <a href="./#faq"><span class="n">06</span>FAQ</a>
+        <a href="get-started.html" aria-current="page"><span class="n">&rarr;</span>Setup guide</a>
       </nav>
-      <button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
+      <div class="header-end">
+        <span class="clock" aria-hidden="true"><span class="led ok round live"></span>LOCAL <span class="t" data-clock>--:--:--</span></span>
+        <a class="btn signal small" href="https://github.com/Imaginum-org/Echo/releases/latest/download/Echo-Setup-x64.exe">Download<span class="long">&nbsp;for Windows</span></a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+          <span class="sr-only">Menu</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="doc">
-    <span class="eyebrow">Setup guide</span>
-    <h1>Get started with Echo</h1>
-    <p class="lede">Echo runs on your own computer. You set it up once, about an hour for the basics, and then use it from your browser and from Telegram on your phone.</p>
+  <main id="main">
+    <section class="doc-hero" aria-labelledby="title">
+      <div class="wrap">
+        <p class="crumbs label"><a href="./">Home</a><span aria-hidden="true">/</span><span>Setup guide</span></p>
+        <h1 id="title" class="display">Set up Echo.</h1>
+        <p class="lead">Two ways in. Most people should install the Windows app. Developers, and anyone on macOS or Linux until those apps are ready, can run Echo from source.</p>
+      </div>
+    </section>
 
-    <h2>What you need</h2>
-    <ul class="req">
-      <li><b>A computer that stays on</b>Windows 10 or 11, macOS or Linux. Echo posts while it's running.</li>
-      <li><b>16 GB of memory</b>For the free local AI model. With 8 GB, use the smaller model, or use a Claude API key instead.</li>
-      <li><b>Node.js 24 and Git</b>Free downloads from nodejs.org and git-scm.com.</li>
-      <li><b>A Telegram account</b>To review drafts from your phone. Optional, but recommended.</li>
-    </ul>
-
-    <h2>Install and start Echo</h2>
-    <ol class="steps-list">
-      <li>
-        <strong>Install the AI model.</strong> Download Ollama from <a href="https://ollama.com/download">ollama.com/download</a>, then open a terminal and download the two models Echo uses:
-        <pre><code>ollama pull qwen3:8b
-ollama pull nomic-embed-text</code></pre>
-        <p>With less than 16 GB of memory, pull <code>qwen3:4b</code> instead and set <code>AI_MODEL=qwen3:4b</code> in step 3.</p>
-      </li>
-      <li>
-        <strong>Download Echo and install its packages.</strong>
-        <pre><code>git clone https://github.com/Imaginum-org/Echo.git
-cd Echo
-corepack pnpm install</code></pre>
-      </li>
-      <li>
-        <strong>Create your settings file.</strong> Copy <code>.env.example</code> to <code>.env</code>, and set <code>APP_SECRET</code> to a long random string. This command prints one:
-        <pre><code>node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"</code></pre>
-      </li>
-      <li>
-        <strong>Start the database</strong> in its own terminal, and leave that terminal open:
-        <pre><code>corepack pnpm db:lite</code></pre>
-        <p>In a second terminal, create the tables once:</p>
-        <pre><code>corepack pnpm db:migrate</code></pre>
-      </li>
-      <li>
-        <strong>Start Echo</strong> and open <a href="http://localhost:3000">localhost:3000</a> in your browser:
-        <pre><code>corepack pnpm dev</code></pre>
-        <p>The Queue page shows a <em>Get Echo ready</em> checklist. Work through it with the steps below.</p>
-      </li>
-    </ol>
-
-    <div class="callout"><strong>Prefer Claude to a local model?</strong> Put these three lines in <code>.env</code> with a key from <a href="https://platform.claude.com">platform.claude.com</a>. You still need Ollama's small <code>nomic-embed-text</code> model, because it finds the right facts about your business for each post.
-      <pre><code>AI_BASE_URL=https://api.anthropic.com
-AI_API_KEY=your-key
-AI_MODEL=claude-opus-5-5</code></pre>
+    <div class="wrap">
+      <div class="paths">
+        <a class="path-card primary" href="#windows">
+          <span class="label">Path A · Windows 10 and 11</span>
+          <h2>Install the Windows app</h2>
+          <p>An installer, a tray app and a built-in database. No terminal.</p>
+          <span class="go">Start here &darr;</span>
+        </a>
+        <a class="path-card" href="#source">
+          <span class="label">Path B · Windows, macOS, Linux</span>
+          <h2>Run from source</h2>
+          <p>For developers. Node 24, Git and Ollama, and a few commands.</p>
+          <span class="go">For developers &darr;</span>
+        </a>
+      </div>
     </div>
 
-    <h2>Make it yours</h2>
-    <ol class="steps-list">
-      <li><strong>Describe your brand.</strong> On <em>Brand and schedule</em>, say what you do, who it's for, what you offer and how you sound. Add a few topics to rotate through.</li>
-      <li><strong>Add your material.</strong> On <em>Brand brain</em>, add your website or paste FAQs, product details and past posts. Echo only states facts it finds here.</li>
-      <li><strong>Set up Telegram review.</strong> Create a bot with <a href="https://t.me/BotFather">@BotFather</a>, put its token in <code>TELEGRAM_BOT_TOKEN</code> and restart Echo. Send your bot <code>/start</code>; it replies with your chat ID. Put that in <code>TELEGRAM_OWNER_CHAT_ID</code> and restart again.</li>
-      <li><strong>Connect your platforms.</strong> The <em>Connections</em> page explains each one. Bluesky, Mastodon, Telegram and Discord take a few minutes each. LinkedIn, Facebook, Instagram and Threads need a free developer app first. Send a test post to check each one.</li>
-      <li><strong>Choose when to post.</strong> Add posting times such as <code>bluesky: weekdays 09:00</code> and pick an autopilot level. Echo plans within 15 minutes, or click <em>Plan and draft now</em>.</li>
-    </ol>
+    <!-- What you need -->
+    <section class="doc-section" aria-labelledby="need-title">
+      <div class="wrap doc-grid">
+        <aside>
+          <p class="label">00 / Before you start</p>
+          <h2 id="need-title">What you need</h2>
+          <p>For both paths.</p>
+        </aside>
+        <ul class="needs">
+          <li><b>A computer that stays on</b><span>Echo posts while it's running. If the computer is off, nothing goes out.</span></li>
+          <li><b>Memory for the free AI</b><span>About 16 GB for the default model, 8 GB with the smaller one. Or use a Claude API key (optional, paid).</span></li>
+          <li><b>A Telegram account</b><span>To review drafts from your phone. Optional, but recommended.</span></li>
+          <li><b>The accounts you post to</b><span>Bluesky, LinkedIn, a Facebook Page and so on. Echo uses each platform's official API.</span></li>
+        </ul>
+      </div>
+    </section>
 
-    <h2>Every day</h2>
-    <ul>
-      <li><strong>On your phone:</strong> drafts and suggested replies arrive in Telegram with Approve, Edit and Reject buttons. On the review window level, anything you don't stop goes out on time.</li>
-      <li><strong>In the dashboard:</strong> see what's coming on the <em>Queue</em>, answer people from the <em>Inbox</em>, and adjust your brand and schedule any time.</li>
-      <li><strong>To keep it running all day,</strong> build once with <code>corepack pnpm build</code>, then start it with <code>corepack pnpm start</code>.</li>
-      <li><strong>Want a desktop icon?</strong> Open the dashboard in Edge or Chrome and choose <em>Install Echo</em> from the menu. It opens in its own window.</li>
-    </ul>
+    <!-- Path A -->
+    <section class="doc-section" id="windows" aria-labelledby="win-title">
+      <div class="wrap doc-grid">
+        <aside>
+          <p class="label">Path A</p>
+          <h2 id="win-title">Install the Windows app</h2>
+          <p>Windows 10 or 11, 64-bit.</p>
+          <p><a class="btn signal" href="https://github.com/Imaginum-org/Echo/releases/latest/download/Echo-Setup-x64.exe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+            Download for Windows</a></p>
+        </aside>
+        <ol class="procedure">
+          <li>
+            <div>
+              <h3>Download the installer</h3>
+              <p>Get <code>Echo-Setup-x64.exe</code> from the <a href="https://github.com/Imaginum-org/Echo/releases/latest/download/Echo-Setup-x64.exe">download link</a>. It's free.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Run it, and get past SmartScreen</h3>
+              <p>The installer isn't code-signed yet, so Windows may show "Windows protected your PC". Choose <b>More info</b>, then <b>Run anyway</b>.</p>
+              <div class="smartscreen" aria-hidden="true">
+                <div class="ss-top"><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting. <u>More info</u></div>
+                <div class="ss-bottom"><span class="hot">Run anyway</span><span>Don't run</span></div>
+              </div>
+              <p class="muted">Code-signing certificates cost money every year. The source code is public, so you can check what you run.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Find Echo in the tray</h3>
+              <p>When the installer finishes, Echo starts and its orange icon appears in the tray, next to the clock. From now on it starts with Windows. Open the dashboard from the tray icon.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Pick the AI</h3>
+              <p>The first-run setup asks which AI to use.</p>
+              <p><b>Free, on your PC:</b> install Ollama from <a href="https://ollama.com/download">ollama.com/download</a>, then download the two models Echo uses:</p>
+              <div class="code-block"><pre><code><span class="cmd">ollama pull qwen3:8b</span>
+<span class="cmd">ollama pull nomic-embed-text</span></code></pre></div>
+              <p class="muted">With 8 GB of memory, pull <code>qwen3:4b</code> instead and choose it in the setup.</p>
+              <p><b>Claude (optional, paid):</b> paste an API key from <a href="https://platform.claude.com">platform.claude.com</a>. You still need Ollama's small <code>nomic-embed-text</code> model, which finds the right facts about your business for each post.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Set up Telegram review</h3>
+              <p>Create a bot with <a href="https://t.me/BotFather">@BotFather</a> in Telegram and paste its token into Settings. Send your bot <code>/start</code>; it replies with your chat ID. Paste that into Settings too. Drafts and suggested replies now reach your phone with Approve, Edit and Reject buttons.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Connect your platforms</h3>
+              <p>Settings explains each one. Bluesky, Mastodon, Telegram and Discord take a few minutes each. LinkedIn, Facebook, Instagram, Threads and YouTube need a free developer app first. Send a test post to check each one.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Describe your brand and add your material</h3>
+              <p>On <b>Brand and schedule</b>, say what you do, who it's for and how you sound, add a few themes and posting times, and pick an autopilot level. On <b>Brand brain</b>, add your website or paste notes. Echo plans its first posts within 15 minutes.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-    <div class="callout"><strong>Stuck?</strong> The full README in the repository covers every setting, the commands and a troubleshooting table.</div>
+    <!-- Path B -->
+    <section class="doc-section" id="source" aria-labelledby="src-title">
+      <div class="wrap doc-grid">
+        <aside>
+          <p class="label">Path B · For developers</p>
+          <h2 id="src-title">Run from source</h2>
+          <p>On Windows, macOS or Linux. You need <a href="https://nodejs.org">Node.js 24</a>, <a href="https://git-scm.com">Git</a> and <a href="https://ollama.com/download">Ollama</a>. Docker is optional.</p>
+          <p>About an hour for the basics.</p>
+        </aside>
+        <div>
+          <ol class="procedure">
+            <li>
+              <div>
+                <h3>Install the AI models</h3>
+                <p>Install Ollama, then open a terminal and download the two models Echo uses:</p>
+                <div class="code-block"><pre><code><span class="cmd">ollama pull qwen3:8b</span>
+<span class="cmd">ollama pull nomic-embed-text</span></code></pre></div>
+                <p class="muted">With less than 16 GB of memory, pull <code>qwen3:4b</code> instead and set <code>AI_MODEL=qwen3:4b</code> in step 3.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Get the code and install its packages</h3>
+                <div class="code-block"><pre><code><span class="cmd">git clone https://github.com/Imaginum-org/Echo.git</span>
+<span class="cmd">cd Echo</span>
+<span class="cmd">corepack pnpm install</span></code></pre></div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Create your settings file</h3>
+                <p>Copy <code>.env.example</code> to <code>.env</code>. On Windows use <code>copy .env.example .env</code>; on macOS or Linux, <code>cp .env.example .env</code>. Then set <code>APP_SECRET</code> to a long random string. This prints one:</p>
+                <div class="code-block"><pre><code><span class="cmd">node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"</span></code></pre></div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Start the database</h3>
+                <p>In its own terminal, and leave it open. Data is kept in <code>data/pglite</code>.</p>
+                <div class="code-block"><pre><code><span class="cmd">corepack pnpm db:lite</span></code></pre></div>
+                <p class="muted">With Docker Desktop, run <code>docker compose up -d</code> instead and switch <code>DATABASE_URL</code> in <code>.env</code> to the Docker line.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Create the tables</h3>
+                <p>In a second terminal, once:</p>
+                <div class="code-block"><pre><code><span class="cmd">corepack pnpm db:migrate</span></code></pre></div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Start Echo</h3>
+                <div class="code-block"><pre><code><span class="cmd">corepack pnpm dev</span></code></pre></div>
+                <p>Open <a href="http://localhost:3000">localhost:3000</a>. The Queue page shows a <b>Get Echo ready</b> checklist; it walks you through Telegram, platforms, your brand and your material, as in path A. In this setup, keys go in <code>.env</code>, which explains each one.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="callout">
+            <span class="label">Claude</span>
+            <div>
+              <p>Prefer Claude to a local model? Put these lines in <code>.env</code> with a key from platform.claude.com. This is optional and paid. You still need Ollama's <code>nomic-embed-text</code> model.</p>
+              <div class="code-block"><pre><code><span class="cmd">AI_BASE_URL=https://api.anthropic.com</span>
+<span class="cmd">AI_API_KEY=your-key</span>
+<span class="cmd">AI_MODEL=claude-opus-5-5</span></code></pre></div>
+            </div>
+          </div>
+          <p class="muted" style="color:var(--ink-muted)">To keep it running all day without file watching, build once with <code>corepack pnpm build</code>, then start it with <code>corepack pnpm start</code>. The <a href="https://github.com/Imaginum-org/Echo#readme">README</a> covers every setting and command.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Every day -->
+    <section class="doc-section" aria-labelledby="day-title">
+      <div class="wrap doc-grid">
+        <aside>
+          <p class="label">After setup</p>
+          <h2 id="day-title">Every day</h2>
+        </aside>
+        <ul class="needs">
+          <li><b>On your phone</b><span>Drafts and suggested replies arrive in Telegram with Approve, Edit and Reject buttons. On the review window, anything you don't stop goes out on time.</span></li>
+          <li><b>In the dashboard</b><span>See what's coming on the Queue, answer people from the Inbox, and check Insights for what works.</span></li>
+          <li><b>On Mondays</b><span>A short report on Telegram with how last week's posts did.</span></li>
+          <li><b>If something fails</b><span>You get a Telegram message, and the post on the dashboard shows the reason.</span></li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <a class="logo" href="./"><img src="favicon.svg" alt="" width="28" height="28">Echo</a>
-      <span>© <span id="year">2026</span> Echo</span>
-      <nav aria-label="Footer">
-        <a href="./">Home</a>
-        <a href="./#faq">FAQ</a>
-        <a href="privacy.html">Privacy</a>
-      </nav>
+      <div class="title-block">
+        <div>
+          <a class="brand" href="./" aria-label="Echo home">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 8H48V16H18V28H38V36H18V48H28V56H10ZM31.5 32a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM21.5 52a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/><path class="node" d="M41.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/></svg>
+            <span class="wordmark">echo</span>
+          </a>
+          <p>A self-hosted AI social media manager. Free and open source. Your data stays on your computer.</p>
+        </div>
+        <div>
+          <span class="label">Pages</span>
+          <ul><li><a href="./">Home</a></li><li><a href="get-started.html" aria-current="page">Setup guide</a></li><li><a href="privacy.html">Privacy</a></li></ul>
+        </div>
+        <div>
+          <span class="label">Project</span>
+          <ul><li><a href="https://github.com/Imaginum-org/Echo">Source code</a></li><li><a href="https://github.com/Imaginum-org/Echo/releases">Releases</a></li><li><a href="https://github.com/Imaginum-org/Echo/issues">Report a problem</a></li></ul>
+        </div>
+        <div>
+          <span class="label">Sheet</span><span class="val">Setup guide</span>
+          <div class="row2"><span class="label">Rev</span><span class="val">Dec 2026</span></div>
+        </div>
+      </div>
+      <div class="foot-strip"><span>&copy; <span data-year>2026</span> Echo</span><span class="live"><span class="led ok round live"></span>Dashboard listens on 127.0.0.1 only · No trackers on this site</span></div>
     </div>
   </footer>
-  <script src="main.js" defer></script>
 </body>
 </html>

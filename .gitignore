@@ -8,3 +8,6 @@ data/
 coverage/
 .env.*
 !.env.example
+# Windows app build output (corepack pnpm desktop:build)
+apps/desktop/stage/
+apps/desktop/release/

@@ -15,6 +15,17 @@ Echo is an AI social media manager. It writes and publishes your marketing posts
 - **Inbox and replies (v1):** mentions and replies on Bluesky and Mastodon, DMs to your bots, and questions to your bots in Telegram groups and Discord servers all land in one inbox. Each gets a suggested reply from your brand brain, which goes through the same checks and review window as posts.
 - **Community bots (v1):** your Telegram and Discord bots answer only where they were added, and only when someone mentions them, replies to them, uses `/ask` or sends a DM.
 
+## What's new in 0.2
+
+| Area | What it does | Guide |
+|---|---|---|
+| Windows app | Installer for Windows 10 and 11. Echo runs in the tray, starts with Windows and has its own database, so no terminal is needed. Settings page for AI and platform keys. macOS and Linux are coming. | [docs/desktop.md](docs/desktop.md) |
+| Reach | Contacts with consent records; opt-in through Telegram `/subscribe`, a Discord `/subscribe` command or a double opt-in sign-up form; an email newsletter drafted from your recent posts and sent through your own SMTP account, with one-click unsubscribe | [docs/reach.md](docs/reach.md) |
+| YouTube Shorts | Turns a post into a 9:16 video (title, on-screen lines, description) with ffmpeg and uploads it through the YouTube Data API | [docs/youtube-shorts.md](docs/youtube-shorts.md) |
+| Learn | Reads likes, reposts, replies and views from each platform, scores posts against their own platform, leans the planner toward themes that work (within limits), suggests better posting times, and sends a weekly report on Telegram | [docs/learn.md](docs/learn.md) |
+| MCP server | Lets Claude Desktop, Claude Code or any MCP client read your queue, inbox and insights and draft, edit, approve or reject posts | [docs/mcp.md](docs/mcp.md) |
+| Look | New logo, control-room design for the dashboard and website | [docs/brand.md](docs/brand.md), `brand/BRAND.md` |
+
 ## Autopilot levels
 
 | Level | What publishes |
@@ -131,6 +142,9 @@ To keep it running all day without file watching, use `corepack pnpm build` once
 | `corepack pnpm build` then `corepack pnpm start` | Same, without auto-reload |
 | `corepack pnpm web` / `worker` / `bot` | Start one part only (`bot` runs the Telegram and Discord bots) |
 | `corepack pnpm meta:token <user token>` | Print Facebook Page and Instagram IDs and a Page token that doesn't expire |
+| `corepack pnpm mcp` | Start Echo's MCP server over stdio (your MCP client runs this; see docs/mcp.md) |
+| `corepack pnpm desktop:build` | Build the Windows installer into `apps/desktop/release/` (see docs/desktop.md) |
+| `corepack pnpm desktop:dev` | Run the Windows app from this folder |
 | `corepack pnpm brand:assets` | Make every logo, favicon, app icon and the social image from the mark in `scripts/brand-assets.ts` |
 | `corepack pnpm test` | Run the tests (an in-memory Postgres; no setup needed) |
 | `corepack pnpm typecheck` | Check types in every package |
@@ -138,8 +152,10 @@ To keep it running all day without file watching, use `corepack pnpm build` once
 ## Project layout
 
 ```
-apps/web         Dashboard (Next.js 16): queue, inbox, brand and schedule, brand brain, connections
-apps/worker      Background jobs: plan, draft, publish, poll mentions, send replies, refresh tokens; media server
+apps/web         Dashboard (Next.js 16): queue, inbox, insights, contacts, newsletter, brand and schedule, brand brain, connections, settings
+apps/worker      Background jobs: plan, draft, publish, poll mentions, send replies, metrics, newsletters, Shorts renders; public server
+apps/desktop     Windows app (Electron): starts the database, dashboard, worker and bots; tray; installer
+apps/mcp         MCP server (stdio) for Claude Desktop, Claude Code and other MCP clients
 apps/bots        Telegram bot (review window and community bot) and Discord community bot
 packages/core    Planner, writers, checks, post and reply pipelines, image cards, review messages
 packages/connectors  Publishers, reply senders and mention readers for each platform
@@ -148,6 +164,7 @@ brand            Echo logo files (SVG and PNG), made by brand-assets.ts
 website          Product website: plain HTML and CSS, no build step (home, setup guide, privacy)
 packages/ai      Model client (Ollama's Anthropic-compatible API, or Claude) and embeddings
 packages/db      Postgres access, migrations, settings, encrypted secrets
+docs             Guides for each area (desktop, reach, youtube-shorts, learn, mcp, brand, always-on)
 ```
 
 ## Website
@@ -180,5 +197,6 @@ After choosing the final address, change the `og:image` tags in the HTML files t
 ## Roadmap
 
 - **v1 phase 1, Engage (built):** community bots, the inbox with suggested replies, Facebook Page, Instagram and Threads publishing.
-- **v1 phase 2, Reach (next):** contacts and consent records, opt-in through Telegram `/start`, a Discord command and a sign-up form, an email newsletter (Resend or listmonk), and short videos for YouTube Shorts.
-- **v1 phase 3, Learn and automate:** analytics sync, a learning loop that moves slots and themes toward what performs, a weekly report, your own MCP server, and the move to a free always-on cloud VM.
+- **v1 phase 2, Reach (built):** contacts and consent records, opt-in through Telegram, Discord and a sign-up form, an SMTP email newsletter, and YouTube Shorts.
+- **v1 phase 3, Learn and automate (built):** analytics sync, a learning loop for themes and posting times, a weekly report, and Echo's MCP server. Running Echo on an always-on machine is described in [docs/always-on.md](docs/always-on.md).
+- **Windows app (built):** installer, tray, built-in database. **Next:** macOS and Linux builds, code signing, automatic updates.

@@ -50,7 +50,11 @@ export function reviewText(post: Post, settings: Settings): string {
     default:
       footer = post.status;
   }
-  return `${head}\n\n${post.body}${notes}\n\n${footer}`.slice(0, 4000);
+  const video =
+    post.platform === "youtube" && post.status !== "published"
+      ? "\n\nVideo: sent as a reply below, and on the dashboard. Editing the on-screen lines makes a new one."
+      : "";
+  return `${head}\n\n${post.body}${notes}${video}\n\n${footer}`.slice(0, 4000);
 }
 
 const OPEN = new Set(["pending_review", "needs_attention", "approved"]);

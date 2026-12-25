@@ -6,7 +6,8 @@ export type ConnectorPlatform =
   | "linkedin"
   | "facebook"
   | "instagram"
-  | "threads";
+  | "threads"
+  | "youtube";
 
 export interface PublishResult {
   externalId?: string;
@@ -17,6 +18,8 @@ export interface PublishOptions {
   idempotencyKey: string;
   /** A public HTTPS address of a JPEG image. Instagram needs one; the others ignore it. */
   imageUrl?: string;
+  /** Path of a rendered MP4 on this computer. YouTube Shorts needs one; the others ignore it. */
+  videoPath?: string;
 }
 
 export interface Publisher {
@@ -25,6 +28,8 @@ export interface Publisher {
   maxChars: number;
   /** True when every post must carry an image (Instagram). */
   needsImage?: boolean;
+  /** True when every post is a rendered video (YouTube Shorts). */
+  needsVideo?: boolean;
   configured(): Promise<boolean>;
   publish(text: string, opts: PublishOptions): Promise<PublishResult>;
 }

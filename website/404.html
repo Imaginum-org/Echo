@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Echo</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F2F0EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F100D" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Echo home">
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 8H48V16H18V28H38V36H18V48H28V56H10ZM31.5 32a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM21.5 52a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/><path class="node" d="M41.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/></svg>
+        <span class="wordmark">echo</span>
+      </a>
+      <div class="header-end">
+        <span class="clock" aria-hidden="true"><span class="led ok round live"></span>LOCAL <span class="t" data-clock>--:--:--</span></span>
+        <a class="btn signal small" href="./#download">Download<span class="long">&nbsp;for Windows</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="lost">
+    <div class="wrap lost-grid">
+      <div>
+        <p class="label" style="margin-bottom:20px"><span class="led fault"></span>&nbsp; Error 404</p>
+        <h1 class="display">This page has no departure<span style="color:var(--signal)">.</span></h1>
+        <p class="lead">The address may be mistyped, or the page has moved. Everything else is running on time.</p>
+        <div class="actions">
+          <a class="btn signal" href="./">Back to the home page</a>
+          <a class="btn" href="get-started.html">Setup guide</a>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <nav class="board" aria-label="Pages on this site">
+          <div class="board-top">
+            <span class="board-title">
+              <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 8H48V16H18V28H38V36H18V48H28V56H10ZM31.5 32a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM21.5 52a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM41.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/></svg>
+              Departures
+            </span>
+            <span class="board-meta"><span>Platform 404</span></span>
+          </div>
+          <table>
+            <thead><tr><th scope="col">Code</th><th scope="col">To</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="time"><span class="flaps" data-flap="3">404</span></td>
+                <td><span class="to">This page</span><span class="what">Not found</span></td>
+                <td class="status st-held"><span class="status-in"><span class="led"></span><span class="flaps sm status-flaps" data-flap="9">CANCELLED</span><span class="status-text">Cancelled</span></span></td>
+              </tr>
+              <tr>
+                <td class="time"><span class="flaps" data-flap="3">001</span></td>
+                <td><a class="to board-link" href="./">Home</a><span class="what">What Echo does</span></td>
+                <td class="status st-ontime"><span class="status-in"><span class="led"></span><span class="flaps sm status-flaps" data-flap="9">ON TIME</span><span class="status-text">On time</span></span></td>
+              </tr>
+              <tr>
+                <td class="time"><span class="flaps" data-flap="3">002</span></td>
+                <td><a class="to board-link" href="get-started.html">Setup guide</a><span class="what">Install or run from source</span></td>
+                <td class="status st-ontime"><span class="status-in"><span class="led"></span><span class="flaps sm status-flaps" data-flap="9">ON TIME</span><span class="status-text">On time</span></span></td>
+              </tr>
+              <tr>
+                <td class="time"><span class="flaps" data-flap="3">003</span></td>
+                <td><a class="to board-link" href="./#download">Download</a><span class="what">Echo for Windows</span></td>
+                <td class="status st-sent"><span class="status-in"><span class="led"></span><span class="flaps sm status-flaps" data-flap="9">BOARDING</span><span class="status-text">Boarding</span></span></td>
+              </tr>
+              <tr>
+                <td class="time"><span class="flaps" data-flap="3">004</span></td>
+                <td><a class="to board-link" href="privacy.html">Privacy</a><span class="what">Your data stays yours</span></td>
+                <td class="status st-ontime"><span class="status-in"><span class="led"></span><span class="flaps sm status-flaps" data-flap="9">ON TIME</span><span class="status-text">On time</span></span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="board-foot"><span>All other services normal</span><span>E-404</span></div>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-strip" style="margin-top:0"><span>&copy; <span data-year>2026</span> Echo</span><span><a href="./">Home</a> · <a href="get-started.html">Setup guide</a> · <a href="privacy.html">Privacy</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

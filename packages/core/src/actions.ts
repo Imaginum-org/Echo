@@ -4,6 +4,7 @@ import { getPublishers } from "./publishers";
 import { enqueueDraft } from "./queue";
 import { refreshReview } from "./review";
 import { checkRules } from "./rules";
+import { shortIssues } from "./shorts/script";
 
 /** Actions you take on a post from the dashboard or from Telegram. Each returns the updated post. */
 
@@ -39,6 +40,8 @@ export async function editPost(db: Db, id: string, text: string, by: string): Pr
     bannedWords: settings.brand.bannedWords,
     maxHashtags: settings.brand.maxHashtags,
   });
+  // A YouTube Short also needs a title, 2 to 4 on-screen lines and a description that fit YouTube.
+  if (publisher.needsVideo) issues.push(...shortIssues(text));
   const post = await updatePost(
     db,
     id,

@@ -19,7 +19,7 @@ export default async function SourcesPage({ searchParams }: { searchParams: Prom
       <Flash saved={saved} error={error} />
       <div className="grid2">
         <form action={addUrlAction} className="panel stack">
-          <CardHead title="Read a website">Echo reads the page and nearby pages on the same site.</CardHead>
+          <CardHead title="Read a website" code="IN-A">Echo reads the page and nearby pages on the same site.</CardHead>
           <label>
             Address
             <input id="url" name="url" type="url" required placeholder="https://example.com/blog" />
@@ -33,7 +33,7 @@ export default async function SourcesPage({ searchParams }: { searchParams: Prom
           </div>
         </form>
         <form action={addTextAction} className="panel stack">
-          <CardHead title="Add notes">Paste FAQs, product details, past posts or anything else true about you.</CardHead>
+          <CardHead title="Add notes" code="IN-B">Paste FAQs, product details, past posts or anything else true about you.</CardHead>
           <label>
             Title
             <input id="title" name="title" placeholder="Product FAQ" />

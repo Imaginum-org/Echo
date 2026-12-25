@@ -10,6 +10,7 @@ export const PLATFORMS = [
   "facebook",
   "instagram",
   "threads",
+  "youtube",
 ] as const;
 export type Platform = (typeof PLATFORMS)[number];
 

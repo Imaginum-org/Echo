@@ -17,6 +17,9 @@
     "bot": "corepack pnpm --filter @mkt/bots dev",
     "meta:token": "node --env-file-if-exists=.env --import tsx scripts/meta-token.ts",
     "brand:assets": "node --import tsx scripts/brand-assets.ts",
+    "mcp": "node apps/mcp/bin/echo-mcp.mjs",
+    "desktop:build": "corepack pnpm --filter @mkt/desktop installer",
+    "desktop:dev": "corepack pnpm --filter @mkt/desktop app",
     "typecheck": "corepack pnpm -r run typecheck && tsc -p scripts",
     "test": "vitest run"
   },
@@ -25,6 +28,7 @@
     "@electric-sql/pglite-pgvector": "0.2.0",
     "@electric-sql/pglite-socket": "0.3.4",
     "@types/node": "24.19.5",
+    "fontkit": "3.1.1",
     "tsx": "4.23.16",
     "typescript": "5.9.3",
     "vitest": "5.1.2"

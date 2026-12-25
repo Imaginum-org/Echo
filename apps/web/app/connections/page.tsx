@@ -6,6 +6,7 @@ import { Flash } from "../flash";
 import { AlertIcon, CheckIcon } from "../icons";
 import { CardHead, PageHeader, PlatformBadge } from "../ui";
 import { db, load } from "@/lib/server";
+import { YOUTUBE_HOW, YouTubeConnect } from "@/lib/youtube";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Connections" };
@@ -24,6 +25,7 @@ const HOW: Record<Platform, string> = {
     "A professional Instagram account linked to your Facebook Page. Set INSTAGRAM_USER_ID (meta:token prints it) and MEDIA_PUBLIC_URL, since Instagram fetches each image card from a public address.",
   threads:
     "Add the Threads use case to your Meta app with threads_basic and threads_content_publish, make a token for your account, and set THREADS_ACCESS_TOKEN. The worker refreshes it every week.",
+  youtube: YOUTUBE_HOW,
 };
 
 function Status({ ok, yes = "Connected", no = "Not set up" }: { ok: boolean; yes?: string; no?: string }) {
@@ -48,7 +50,7 @@ export default async function ConnectionsPage({ searchParams }: { searchParams: 
     <>
       <PageHeader
         title="Connections"
-        description={`${connectedCount} of ${res.data.list.length} platforms connected. Credentials live in the .env file on this computer; restart the worker and bots after changing them.`}
+        description={`${connectedCount} of ${res.data.list.length} platforms connected. Credentials stay on this computer. Add or change them in Settings.`}
       />
       <Flash saved={saved} error={error} />
       <div className={`alert ${reviewReady ? "alert-ok" : "alert-info"}`}>
@@ -64,7 +66,9 @@ export default async function ConnectionsPage({ searchParams }: { searchParams: 
       </div>
 
       <section className="panel">
-        <CardHead title="Replies and community bots">Where Echo listens for people who write to you.</CardHead>
+        <CardHead title="Replies and community bots" code="RX">
+          Where Echo listens for people who write to you.
+        </CardHead>
         <div className="list">
           <div>
             <strong>Telegram bot</strong>
@@ -95,14 +99,18 @@ export default async function ConnectionsPage({ searchParams }: { searchParams: 
 
       <h2>Publishing</h2>
       <div className="conn-grid">
-        {res.data.list.map(({ platform, ok, max, needsImage }) => (
+        {res.data.list.map(({ platform, ok, max, needsImage }, i) => (
           <div key={platform} className="panel conn">
             <div className="top">
+              <span className="port-no" aria-hidden="true">
+                P{String(i + 1).padStart(2, "0")}
+              </span>
               <PlatformBadge platform={platform} />
               <Status ok={ok} />
             </div>
             <span className="muted small">
-              Up to {max} characters{needsImage ? " · posts with an image card" : ""}
+              {platform === "youtube" ? "Vertical video, 10 to 30 seconds · title up to 100 characters" : `Up to ${max} characters`}
+              {needsImage ? " · posts with an image card" : ""}
               {platform === "threads" && threadsExpiry ? ` · token valid until ${threadsExpiry.toDateString()}` : ""}
             </span>
             {!ok && <span className="how">{HOW[platform]}</span>}
@@ -121,8 +129,9 @@ export default async function ConnectionsPage({ searchParams }: { searchParams: 
                 </a>
               </div>
             )}
+            {platform === "youtube" && <YouTubeConnect connected={ok} />}
             {ok && needsImage && <span className="muted small">Test it by adding an Instagram time: Echo makes the image card and publishes it.</span>}
-            {ok && !needsImage && (
+            {ok && !needsImage && platform !== "youtube" && (
               <details>
                 <summary>Send a test post (it goes out publicly)</summary>
                 <form action={testPostAction} className="row" style={{ marginTop: 10 }}>

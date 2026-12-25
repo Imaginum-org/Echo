@@ -6,8 +6,9 @@ import { approveAction, editAction, planNowAction, regenerateAction, rejectActio
 import { ErrorBox } from "./error-box";
 import { Flash } from "./flash";
 import { BoltIcon, CalendarIcon, CheckIcon, ExternalIcon } from "./icons";
-import { EmptyState, PageHeader, PlatformBadge } from "./ui";
+import { EmptyState, PageHeader, PlatformBadge, Stat } from "./ui";
 import { aiReachable, db, load } from "@/lib/server";
+import { Fragment, type CSSProperties } from "react";
 
 export const dynamic = "force-dynamic";
 
@@ -43,10 +44,20 @@ function PostCard({ post, tz }: { post: Post; tz: string }) {
         {post.theme && <span className="theme">{post.theme}</span>}
       </div>
       {post.body ? <div className="body">{post.body}</div> : <div className="muted">Echo is writing this draft.</div>}
-      {post.image && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="card-img" src={`/api/media/${post.image}`} alt="Image card for this post (made again from the final text when it publishes)" />
-      )}
+      {post.image &&
+        (post.platform === "youtube" ? (
+          <video
+            className="card-img card-video"
+            controls
+            preload="none"
+            poster={`/api/media/${post.image}`}
+            src={`/api/media/${post.id}.mp4`}
+            aria-label="Video for this post"
+          />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="card-img" src={`/api/media/${post.image}`} alt="Image card for this post (made again from the final text when it publishes)" />
+        ))}
       {post.check_notes.length > 0 && (
         <ul className="notes">
           {post.check_notes.map((n, i) => (
@@ -98,6 +109,15 @@ function PostCard({ post, tz }: { post: Post; tz: string }) {
   );
 }
 
+function NowMarker({ label }: { label: string }) {
+  return (
+    <li className="tl-now">
+      <span className="tl-now-time">{label}</span>
+      <span className="tl-now-line" aria-hidden="true" />
+    </li>
+  );
+}
+
 interface Step {
   done: boolean;
   title: string;
@@ -113,17 +133,17 @@ function SetupChecklist({ steps }: { steps: Step[] }) {
       <div className="row">
         <h3>Get Echo ready</h3>
         <span className="spacer" />
-        <span className="muted">
+        <span className="micro">
           {done} of {steps.length} done
         </span>
       </div>
-      <div className="progress" aria-hidden="true">
+      <div className="progress seg" aria-hidden="true" style={{ "--steps": steps.length } as CSSProperties}>
         <i style={{ width: `${(done / steps.length) * 100}%` }} />
       </div>
       <ul className="checklist">
-        {steps.map((s) => (
+        {steps.map((s, i) => (
           <li key={s.title} className={s.done ? "done" : undefined}>
-            <span className="tick">{s.done && <CheckIcon />}</span>
+            <span className="tick">{s.done ? <CheckIcon /> : String(i + 1).padStart(2, "0")}</span>
             <div>
               <div className="t">{s.title}</div>
               {!s.done && <div className="d">{s.detail}</div>}
@@ -166,13 +186,25 @@ export default async function QueuePage({ searchParams }: { searchParams: Promis
   const published = posts.filter((p) => p.status === "published" && (p.published_at ?? p.slot_at) >= weekAgo).length;
   const failed = posts.filter((p) => p.status === "failed").length;
 
+  // Timeline: tag today and its neighbours, and mark "now" between the last past slot and the next one.
+  const today = DateTime.now().setZone(tz);
+  const relative: Record<string, string> = {
+    [today.minus({ days: 1 }).toFormat("cccc d LLLL")]: "Yesterday",
+    [today.toFormat("cccc d LLLL")]: "Today",
+    [today.plus({ days: 1 }).toFormat("cccc d LLLL")]: "Tomorrow",
+  };
+  const nextPost = posts.find((p) => p.slot_at >= now);
+  const nowBefore = nextPost?.id;
+  const nowAfter = nextPost ? undefined : posts.at(-1)?.id;
+  const nowLabel = `Now ${today.toFormat("HH:mm")}`;
+
   const env = process.env;
   const steps: Step[] = [
-    { done: ai, title: "Connect an AI model", detail: "Install Ollama (free, runs on this computer) or add an API key to .env, as the README explains.", href: "https://github.com/Imaginum-org/Echo#setup-windows-macos-or-linux", cta: "How" },
+    { done: ai, title: "Connect an AI model", detail: "Use Ollama (free, runs on this computer) or a Claude API key. Pick one in Settings.", href: "/settings#ai", cta: "Settings" },
     { done: Boolean(settings.brand.about.trim()), title: "Describe your brand", detail: "What you do, who it's for and how you sound.", href: "/brand", cta: "Brand" },
     { done: sources > 0, title: "Add your material", detail: "Your website, FAQs or notes. Posts only state facts found here.", href: "/sources", cta: "Brand brain" },
     { done: settings.schedule.length > 0, title: "Choose when to post", detail: "Posting times per platform, like “bluesky: weekdays 09:00”.", href: "/brand", cta: "Schedule" },
-    { done: connected, title: "Connect a platform", detail: "Discord, Telegram, Bluesky, Mastodon, LinkedIn, Facebook, Instagram or Threads.", href: "/connections", cta: "Connections" },
+    { done: connected, title: "Connect a platform", detail: "Discord, Telegram, Bluesky, Mastodon, LinkedIn, Facebook, Instagram, Threads or YouTube Shorts.", href: "/connections", cta: "Connections" },
     { done: Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_OWNER_CHAT_ID), title: "Review from your phone", detail: "Get each draft in Telegram with Approve, Edit and Reject buttons.", href: "/connections", cta: "Set up" },
   ];
   const setupDone = steps.every((s) => s.done);
@@ -193,22 +225,10 @@ export default async function QueuePage({ searchParams }: { searchParams: Promis
       <Flash saved={saved} error={error} />
 
       <div className="stats">
-        <div className="stat">
-          <div className="k">Upcoming posts</div>
-          <div className="v">{upcoming}</div>
-        </div>
-        <div className={`stat ${needsYou ? "warn" : ""}`}>
-          <div className="k">Need you</div>
-          <div className="v">{needsYou}</div>
-        </div>
-        <div className={`stat ${published ? "ok" : ""}`}>
-          <div className="k">Published, last 7 days</div>
-          <div className="v">{published}</div>
-        </div>
-        <div className={`stat ${failed ? "bad" : ""}`}>
-          <div className="k">Failed</div>
-          <div className="v">{failed}</div>
-        </div>
+        <Stat label="Upcoming posts" value={upcoming} />
+        <Stat label="Need you" value={needsYou} tone={needsYou ? "warn" : undefined} />
+        <Stat label="Published, last 7 days" value={published} tone={published ? "ok" : undefined} />
+        <Stat label="Failed" value={failed} tone={failed ? "bad" : undefined} />
       </div>
 
       {!setupDone && <SetupChecklist steps={steps} />}
@@ -235,13 +255,27 @@ export default async function QueuePage({ searchParams }: { searchParams: Promis
           <section key={day} className="day">
             <div className="day-head">
               <h2>{day}</h2>
-              <span>{list.length} post(s)</span>
+              {relative[day] && <span className="tag">{relative[day]}</span>}
+              <span className="count">{list.length} post(s)</span>
             </div>
-            <div className="stack">
-              {list.map((p) => (
-                <PostCard key={p.id} post={p} tz={tz} />
-              ))}
-            </div>
+            <ol className="timeline">
+              {list.map((p) => {
+                const slot = DateTime.fromJSDate(p.slot_at, { zone: tz });
+                return (
+                  <Fragment key={p.id}>
+                    {p.id === nowBefore && <NowMarker label={nowLabel} />}
+                    <li className={`tl-item s-${p.status}${p.slot_at < now ? " past" : ""}`}>
+                      <div className="tl-rail" aria-hidden="true">
+                        <span className="tl-time">{slot.toFormat("HH:mm")}</span>
+                        <span className="tl-code">{slot.toFormat("ccc").toUpperCase()}</span>
+                      </div>
+                      <PostCard post={p} tz={tz} />
+                    </li>
+                    {p.id === nowAfter && <NowMarker label={nowLabel} />}
+                  </Fragment>
+                );
+              })}
+            </ol>
           </section>
         ))
       )}
