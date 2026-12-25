@@ -16,3 +16,17 @@ export async function load<T>(fn: () => Promise<T>): Promise<{ data: T; error: n
     return { data: null, error: msg + hint };
   }
 }
+
+/** True when the writing and embedding endpoints both answer (Ollama replies "Ollama is running"). */
+export async function aiReachable(env: NodeJS.ProcessEnv = process.env): Promise<boolean> {
+  const urls = new Set([env.AI_BASE_URL || "http://localhost:11434", env.EMBED_BASE_URL || "http://localhost:11434"]);
+  const results = await Promise.all(
+    [...urls].map((u) =>
+      fetch(u, { method: "GET", signal: AbortSignal.timeout(1500) }).then(
+        () => true,
+        () => false,
+      ),
+    ),
+  );
+  return results.every(Boolean);
+}

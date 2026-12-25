@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Echo</title>
+  <meta name="description" content="How Echo and this website handle your data.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="./" aria-label="Echo home"><img src="favicon.svg" alt="" width="34" height="34">Echo</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="./#features">Features</a>
+        <a href="./#faq">FAQ</a>
+        <a href="get-started.html">Setup guide</a>
+      </nav>
+      <button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="doc">
+    <span class="eyebrow">Privacy</span>
+    <h1>Your data stays yours</h1>
+    <p class="lede">Last updated 25 December 2026.</p>
+
+    <h2>The Echo app</h2>
+    <p>Echo runs on your own computer. Everything you give it (your brand description, your material, your schedule, drafts, and the messages people send you) is stored in a database on that computer. We don't run a server that receives it.</p>
+    <p>Echo sends data only where you tell it to:</p>
+    <ul>
+      <li><strong>The platforms you connect</strong>, such as Bluesky or LinkedIn, to publish posts and replies and to read mentions of your account.</li>
+      <li><strong>The AI model you choose.</strong> With the default local model (Ollama), nothing leaves your computer. If you set up a hosted model such as Claude, the text Echo writes and checks is sent to that provider under its terms.</li>
+      <li><strong>Telegram</strong>, if you set up review, to send drafts and messages to your own chat.</li>
+    </ul>
+    <p>Your account keys stay in the settings file on your computer, and tokens Echo saves for you are encrypted in its database.</p>
+
+    <h2>People who message you</h2>
+    <p>When someone mentions you or messages your bots, Echo stores their name, their message and where it came from, so it can suggest a reply. It replies only to people who wrote first, only where they wrote, and never starts conversations. You can delete this data by deleting Echo's database.</p>
+
+    <h2>This website</h2>
+    <p>This website uses no cookies, analytics or trackers. Our hosting provider may keep standard access logs (such as IP address and browser type) for security.</p>
+
+    <h2>Questions</h2>
+    <p>If you have a question about privacy, contact the Echo team through the channel where you got Echo.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt="" width="28" height="28">Echo</a>
+      <span>© <span id="year">2026</span> Echo</span>
+      <nav aria-label="Footer">
+        <a href="./">Home</a>
+        <a href="get-started.html">Setup guide</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="main.js" defer></script>
+</body>
+</html>

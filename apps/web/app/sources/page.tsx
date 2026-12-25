@@ -2,9 +2,12 @@ import { listSources } from "@mkt/db";
 import { addTextAction, addUrlAction, deleteSourceAction } from "../actions";
 import { ErrorBox } from "../error-box";
 import { Flash } from "../flash";
+import { BookIcon } from "../icons";
+import { CardHead, EmptyState, PageHeader } from "../ui";
 import { db, load } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Brand brain" };
 
 export default async function SourcesPage({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
   const { saved, error } = await searchParams;
@@ -12,12 +15,11 @@ export default async function SourcesPage({ searchParams }: { searchParams: Prom
   if (res.error !== null) return <ErrorBox message={res.error} />;
   return (
     <>
-      <h1>Brand brain</h1>
-      <p className="lead">Everything the writer may draw on. Posts only state facts found here or in your brand description.</p>
+      <PageHeader title="Brand brain" description="Everything Echo may draw on. Posts and replies only state facts found here or in your brand description." />
       <Flash saved={saved} error={error} />
-      <div className="grid2" style={{ marginTop: 16 }}>
+      <div className="grid2">
         <form action={addUrlAction} className="panel stack">
-          <h2 style={{ marginTop: 0 }}>Read a web page</h2>
+          <CardHead title="Read a website">Echo reads the page and nearby pages on the same site.</CardHead>
           <label>
             Address
             <input id="url" name="url" type="url" required placeholder="https://example.com/blog" />
@@ -26,35 +28,38 @@ export default async function SourcesPage({ searchParams }: { searchParams: Prom
             Pages to read on that site (1–25)
             <input id="maxPages" name="maxPages" type="number" min={1} max={25} defaultValue={5} />
           </label>
-          <div>
+          <div className="row">
             <button className="primary">Read and add</button>
           </div>
-          <span className="muted">Needs Ollama running with nomic-embed-text.</span>
         </form>
         <form action={addTextAction} className="panel stack">
-          <h2 style={{ marginTop: 0 }}>Add notes</h2>
+          <CardHead title="Add notes">Paste FAQs, product details, past posts or anything else true about you.</CardHead>
           <label>
             Title
             <input id="title" name="title" placeholder="Product FAQ" />
           </label>
           <label>
             Text
-            <textarea id="content" name="content" rows={6} required placeholder="Paste notes, FAQs, past posts, a product description…" />
+            <textarea id="content" name="content" rows={5} required placeholder="Paste notes, FAQs, past posts, a product description…" />
           </label>
-          <div>
+          <div className="row">
             <button className="primary">Add</button>
           </div>
         </form>
       </div>
+
       <h2>Saved material</h2>
       {res.data.length === 0 ? (
-        <p className="muted">Nothing yet.</p>
+        <EmptyState icon={<BookIcon />} title="Nothing saved yet">
+          Add your website or a few notes above. The more Echo knows, the more specific your posts get.
+        </EmptyState>
       ) : (
-        <div className="panel" style={{ overflowX: "auto" }}>
+        <div className="panel table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Title</th>
+                <th>Type</th>
                 <th>Chunks</th>
                 <th>Added</th>
                 <th />
@@ -69,12 +74,13 @@ export default async function SourcesPage({ searchParams }: { searchParams: Prom
                         {s.title}
                       </a>
                     ) : (
-                      s.title
+                      <strong>{s.title}</strong>
                     )}
                   </td>
-                  <td>{s.chunks}</td>
-                  <td>{new Date(s.created_at).toLocaleDateString()}</td>
-                  <td>
+                  <td className="muted">{s.kind === "url" ? "Web page" : "Notes"}</td>
+                  <td className="num">{s.chunks}</td>
+                  <td className="num">{new Date(s.created_at).toLocaleDateString()}</td>
+                  <td style={{ textAlign: "right" }}>
                     <form action={deleteSourceAction}>
                       <input type="hidden" name="id" value={s.id} />
                       <button className="danger">Remove</button>

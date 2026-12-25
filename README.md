@@ -1,6 +1,10 @@
+<p align="center"><img src="brand/echo-logo.png" alt="Echo" width="300"></p>
+
+<p align="center"><strong>Your brand's voice, everywhere. On autopilot.</strong></p>
+
 # Echo
 
-Echo is a self-hosted web app that writes and publishes your marketing posts from your own material, and answers the people who write to you. It runs on your PC and costs nothing to run.
+Echo is an AI social media manager. It writes and publishes your marketing posts from your own material, and answers the people who write to you. It's a web app that runs on your own computer (Windows, macOS or Linux), and with the free local AI model it costs nothing to run.
 
 - **Brand brain:** paste notes or point it at your website. Posts only state facts found there or in your brand description.
 - **Planner:** you set posting slots per platform (for example "bluesky: weekdays 09:00"). It plans the next few days and rotates your themes.
@@ -21,6 +25,17 @@ Echo is a self-hosted web app that writes and publishes your marketing posts fro
 
 Replies follow the same level. On the review window, a suggested reply goes out 15 minutes after it reaches you (change this on the Brand page) unless you tap **Don't reply**. A reply the checks flag, or a question your brand brain can't answer, always waits for you. More than 5 messages an hour from one person are kept but not answered.
 
+## How people use Echo
+
+Each person or business runs **their own copy** of Echo on their own computer. There's no Echo account and no Echo server: your posts, material and messages stay in your own database.
+
+1. **Install it once** (about an hour for the basics): Node.js, Ollama for the AI, and Echo itself. The steps are under [Setup](#setup-windows-macos-or-linux) and on the website's setup guide (`website/get-started.html`).
+2. **Open the dashboard** at http://localhost:3000. The Queue page shows a *Get Echo ready* checklist: connect an AI model, describe your brand, add your material, choose posting times, connect a platform and set up Telegram review.
+3. **Use it day to day from your phone.** Drafts and suggested replies arrive in Telegram with Approve, Edit and Reject buttons. On the review window level, anything you don't stop goes out on time.
+4. **Optionally install the dashboard as an app.** In Edge or Chrome, use the menu's *Install Echo* option to give it its own window and Start menu icon.
+
+Echo only works while the computer it runs on is on. A hosted version that runs in the cloud would need user accounts, billing and app approval from Meta and LinkedIn; it isn't built yet.
+
 ## What runs where
 
 | Part | What it is | Address |
@@ -35,7 +50,7 @@ Replies follow the same level. On the review window, a suggested reply goes out 
 
 ## Setup (Windows, macOS or Linux)
 
-You need **Node.js 24** (already installed here) and **Ollama**. Docker is optional.
+You need **Node.js 24**, **Git** and **Ollama**. Docker is optional.
 
 1. **Install Ollama** from https://ollama.com/download, then download the models:
 
@@ -116,6 +131,7 @@ To keep it running all day without file watching, use `corepack pnpm build` once
 | `corepack pnpm build` then `corepack pnpm start` | Same, without auto-reload |
 | `corepack pnpm web` / `worker` / `bot` | Start one part only (`bot` runs the Telegram and Discord bots) |
 | `corepack pnpm meta:token <user token>` | Print Facebook Page and Instagram IDs and a Page token that doesn't expire |
+| `corepack pnpm brand:assets` | Make every logo, favicon, app icon and the social image from the mark in `scripts/brand-assets.ts` |
 | `corepack pnpm test` | Run the tests (an in-memory Postgres; no setup needed) |
 | `corepack pnpm typecheck` | Check types in every package |
 
@@ -127,10 +143,24 @@ apps/worker      Background jobs: plan, draft, publish, poll mentions, send repl
 apps/bots        Telegram bot (review window and community bot) and Discord community bot
 packages/core    Planner, writers, checks, post and reply pipelines, image cards, review messages
 packages/connectors  Publishers, reply senders and mention readers for each platform
-scripts          meta-token.ts (Facebook and Instagram setup helper)
+scripts          meta-token.ts (Facebook and Instagram setup helper), brand-assets.ts (logo and icons)
+brand            Echo logo files (SVG and PNG), made by brand-assets.ts
+website          Product website: plain HTML and CSS, no build step (home, setup guide, privacy)
 packages/ai      Model client (Ollama's Anthropic-compatible API, or Claude) and embeddings
 packages/db      Postgres access, migrations, settings, encrypted secrets
 ```
+
+## Website
+
+`website/` is the product website: plain HTML, CSS and one small script, with no build step. To preview it, run `python -m http.server 3300 --directory website` and open http://localhost:3300.
+
+To publish it for free on **Cloudflare Pages**, which works with a private GitHub repository:
+
+1. Sign in at dash.cloudflare.com, open *Workers & Pages*, create a Pages project and connect the GitHub repository.
+2. Leave the build command empty and set the output directory to `website`.
+3. Deploy. You get a `*.pages.dev` address, and you can add your own domain later.
+
+After choosing the final address, change the `og:image` tags in the HTML files to the full URL (for example `https://your-domain/assets/og-image.png`), so link previews in chat apps show the image. The setup guide's `git clone` line only works for visitors once the repository is public or they've been given access.
 
 ## Troubleshooting
 

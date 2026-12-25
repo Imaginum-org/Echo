@@ -1,11 +1,14 @@
-import { getPublishers, getThreadsToken, PLATFORM_LABEL } from "@mkt/core";
+import { getPublishers, getThreadsToken } from "@mkt/core";
 import { PLATFORMS, type Platform } from "@mkt/db";
 import { testPostAction } from "../actions";
 import { ErrorBox } from "../error-box";
 import { Flash } from "../flash";
+import { AlertIcon, CheckIcon } from "../icons";
+import { CardHead, PageHeader, PlatformBadge } from "../ui";
 import { db, load } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Connections" };
 
 const HOW: Record<Platform, string> = {
   discord: "Server settings → Integrations → Webhooks → New webhook. Put its URL in DISCORD_WEBHOOK_URL.",
@@ -24,7 +27,7 @@ const HOW: Record<Platform, string> = {
 };
 
 function Status({ ok, yes = "Connected", no = "Not set up" }: { ok: boolean; yes?: string; no?: string }) {
-  return <span className={`pill ${ok ? "s-published" : "s-skipped"}`}>{ok ? yes : no}</span>;
+  return <span className={`pill ${ok ? "s-on" : "s-off"}`}>{ok ? yes : no}</span>;
 }
 
 export default async function ConnectionsPage({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
@@ -40,66 +43,91 @@ export default async function ConnectionsPage({ searchParams }: { searchParams: 
   const env = process.env;
   const reviewReady = Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_OWNER_CHAT_ID);
   const threadsExpiry = res.data.threads?.expiresAt ? new Date(res.data.threads.expiresAt) : undefined;
+  const connectedCount = res.data.list.filter((x) => x.ok).length;
   return (
     <>
-      <h1>Connections</h1>
-      <p className="lead">Credentials live in .env on this machine. Restart the worker and the bots after changing them.</p>
+      <PageHeader
+        title="Connections"
+        description={`${connectedCount} of ${res.data.list.length} platforms connected. Credentials live in the .env file on this computer; restart the worker and bots after changing them.`}
+      />
       <Flash saved={saved} error={error} />
-      <div className="panel" style={{ margin: "16px 0" }}>
-        <strong>Telegram review window: </strong>
-        {reviewReady ? "ready. Drafts and suggested replies are sent to your Telegram chat." : "not set up. Set TELEGRAM_BOT_TOKEN, run the bot, send it /start, then set TELEGRAM_OWNER_CHAT_ID."}
+      <div className={`alert ${reviewReady ? "alert-ok" : "alert-info"}`}>
+        {reviewReady ? <CheckIcon /> : <AlertIcon />}
+        <div>
+          <strong>Telegram review: {reviewReady ? "ready" : "not set up yet"}</strong>
+          <p>
+            {reviewReady
+              ? "Drafts and suggested replies are sent to your Telegram chat with Approve, Edit and Reject buttons."
+              : "Set TELEGRAM_BOT_TOKEN, start the bot, send it /start, then set TELEGRAM_OWNER_CHAT_ID to the number it replies with."}
+          </p>
+        </div>
       </div>
 
-      <h2>Replies and community bots</h2>
-      <div className="panel stack">
-        <div className="row">
-          <strong>Telegram bot</strong>
-          <Status ok={Boolean(env.TELEGRAM_BOT_TOKEN)} yes="On" no="Off" />
-          <span className="muted">Answers DMs, and questions in groups that added it when someone mentions it, replies to it or uses /ask.</span>
+      <section className="panel">
+        <CardHead title="Replies and community bots">Where Echo listens for people who write to you.</CardHead>
+        <div className="list">
+          <div>
+            <strong>Telegram bot</strong>
+            <Status ok={Boolean(env.TELEGRAM_BOT_TOKEN)} yes="On" no="Off" />
+            <span className="muted">Answers DMs, and questions in groups that added it when someone mentions it, replies to it or uses /ask.</span>
+          </div>
+          <div>
+            <strong>Discord bot</strong>
+            <Status ok={Boolean(env.DISCORD_BOT_TOKEN)} yes="On" no="Off" />
+            <span className="muted">
+              Answers DMs and @mentions in servers that added it. Create an application at discord.com/developers, add a bot, turn off
+              Public Bot, and set DISCORD_BOT_TOKEN. Invite it with the bot scope and the View Channels, Send Messages and Read Message
+              History permissions.
+            </span>
+          </div>
+          <div>
+            <strong>Bluesky mentions</strong>
+            <Status ok={Boolean(env.BLUESKY_HANDLE && env.BLUESKY_APP_PASSWORD)} yes="Every 2 min" no="Off" />
+            <span className="muted">Uses the same app password as publishing.</span>
+          </div>
+          <div>
+            <strong>Mastodon mentions</strong>
+            <Status ok={Boolean(env.MASTODON_URL && env.MASTODON_TOKEN)} yes="Every 2 min" no="Off" />
+            <span className="muted">Needs the read:notifications scope on the token.</span>
+          </div>
         </div>
-        <div className="row">
-          <strong>Discord bot</strong>
-          <Status ok={Boolean(env.DISCORD_BOT_TOKEN)} yes="On" no="Off" />
-          <span className="muted">
-            Answers DMs and @mentions in servers that added it. Create an application at discord.com/developers, add a bot,
-            turn off Public Bot, and set DISCORD_BOT_TOKEN. Invite it with the bot scope and the View Channels, Send
-            Messages and Read Message History permissions.
-          </span>
-        </div>
-        <div className="row">
-          <strong>Bluesky mentions</strong>
-          <Status ok={Boolean(env.BLUESKY_HANDLE && env.BLUESKY_APP_PASSWORD)} yes="Checked every 2 minutes" no="Off" />
-        </div>
-        <div className="row">
-          <strong>Mastodon mentions</strong>
-          <Status ok={Boolean(env.MASTODON_URL && env.MASTODON_TOKEN)} yes="Checked every 2 minutes" no="Off" />
-          <span className="muted">Needs the read:notifications scope on the token.</span>
-        </div>
-      </div>
+      </section>
 
       <h2>Publishing</h2>
-      <div className="stack">
+      <div className="conn-grid">
         {res.data.list.map(({ platform, ok, max, needsImage }) => (
-          <div key={platform} className="panel stack">
-            <div className="row">
-              <strong>{PLATFORM_LABEL[platform]}</strong>
+          <div key={platform} className="panel conn">
+            <div className="top">
+              <PlatformBadge platform={platform} />
               <Status ok={ok} />
-              <span className="muted">Limit {max} characters</span>
-              {platform === "threads" && threadsExpiry && <span className="muted">Token valid until {threadsExpiry.toDateString()}</span>}
             </div>
-            <span className="muted">{HOW[platform]}</span>
+            <span className="muted small">
+              Up to {max} characters{needsImage ? " · posts with an image card" : ""}
+              {platform === "threads" && threadsExpiry ? ` · token valid until ${threadsExpiry.toDateString()}` : ""}
+            </span>
+            {!ok && <span className="how">{HOW[platform]}</span>}
+            {ok && (
+              <details>
+                <summary>How it&apos;s connected</summary>
+                <p className="how" style={{ margin: "8px 0 0" }}>
+                  {HOW[platform]}
+                </p>
+              </details>
+            )}
             {platform === "linkedin" && env.LINKEDIN_CLIENT_ID && (
               <div>
-                <a href="/api/linkedin/start">{ok ? "Reconnect LinkedIn" : "Connect LinkedIn"}</a>
+                <a className="btn" href="/api/linkedin/start">
+                  {ok ? "Reconnect LinkedIn" : "Connect LinkedIn"}
+                </a>
               </div>
             )}
-            {ok && needsImage && <span className="muted">Test it by adding an Instagram slot: the worker makes the image card and publishes it.</span>}
+            {ok && needsImage && <span className="muted small">Test it by adding an Instagram time: Echo makes the image card and publishes it.</span>}
             {ok && !needsImage && (
               <details>
-                <summary>Send a test post now (it goes out publicly)</summary>
-                <form action={testPostAction} className="row" style={{ marginTop: 8 }}>
+                <summary>Send a test post (it goes out publicly)</summary>
+                <form action={testPostAction} className="row" style={{ marginTop: 10 }}>
                   <input type="hidden" name="platform" value={platform} />
-                  <input name="text" aria-label="Test post text" placeholder="Hello from Echo" style={{ flex: "1 1 260px" }} />
+                  <input name="text" aria-label="Test post text" placeholder="Hello from Echo" style={{ flex: "1 1 200px" }} />
                   <button>Post</button>
                 </form>
               </details>

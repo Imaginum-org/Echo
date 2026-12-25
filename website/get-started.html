@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get started with Echo</title>
+  <meta name="description" content="Set up Echo on Windows, macOS or Linux: install the AI model, start Echo, connect your platforms and describe your brand.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:title" content="Get started with Echo">
+  <meta property="og:image" content="assets/og-image.png">
+  <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="./" aria-label="Echo home"><img src="favicon.svg" alt="" width="34" height="34">Echo</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="./#features">Features</a>
+        <a href="./#how">How it works</a>
+        <a href="./#faq">FAQ</a>
+        <a href="get-started.html" aria-current="page">Setup guide</a>
+      </nav>
+      <button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="doc">
+    <span class="eyebrow">Setup guide</span>
+    <h1>Get started with Echo</h1>
+    <p class="lede">Echo runs on your own computer. You set it up once, about an hour for the basics, and then use it from your browser and from Telegram on your phone.</p>
+
+    <h2>What you need</h2>
+    <ul class="req">
+      <li><b>A computer that stays on</b>Windows 10 or 11, macOS or Linux. Echo posts while it's running.</li>
+      <li><b>16 GB of memory</b>For the free local AI model. With 8 GB, use the smaller model, or use a Claude API key instead.</li>
+      <li><b>Node.js 24 and Git</b>Free downloads from nodejs.org and git-scm.com.</li>
+      <li><b>A Telegram account</b>To review drafts from your phone. Optional, but recommended.</li>
+    </ul>
+
+    <h2>Install and start Echo</h2>
+    <ol class="steps-list">
+      <li>
+        <strong>Install the AI model.</strong> Download Ollama from <a href="https://ollama.com/download">ollama.com/download</a>, then open a terminal and download the two models Echo uses:
+        <pre><code>ollama pull qwen3:8b
+ollama pull nomic-embed-text</code></pre>
+        <p>With less than 16 GB of memory, pull <code>qwen3:4b</code> instead and set <code>AI_MODEL=qwen3:4b</code> in step 3.</p>
+      </li>
+      <li>
+        <strong>Download Echo and install its packages.</strong>
+        <pre><code>git clone https://github.com/Imaginum-org/Echo.git
+cd Echo
+corepack pnpm install</code></pre>
+      </li>
+      <li>
+        <strong>Create your settings file.</strong> Copy <code>.env.example</code> to <code>.env</code>, and set <code>APP_SECRET</code> to a long random string. This command prints one:
+        <pre><code>node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"</code></pre>
+      </li>
+      <li>
+        <strong>Start the database</strong> in its own terminal, and leave that terminal open:
+        <pre><code>corepack pnpm db:lite</code></pre>
+        <p>In a second terminal, create the tables once:</p>
+        <pre><code>corepack pnpm db:migrate</code></pre>
+      </li>
+      <li>
+        <strong>Start Echo</strong> and open <a href="http://localhost:3000">localhost:3000</a> in your browser:
+        <pre><code>corepack pnpm dev</code></pre>
+        <p>The Queue page shows a <em>Get Echo ready</em> checklist. Work through it with the steps below.</p>
+      </li>
+    </ol>
+
+    <div class="callout"><strong>Prefer Claude to a local model?</strong> Put these three lines in <code>.env</code> with a key from <a href="https://platform.claude.com">platform.claude.com</a>. You still need Ollama's small <code>nomic-embed-text</code> model, because it finds the right facts about your business for each post.
+      <pre><code>AI_BASE_URL=https://api.anthropic.com
+AI_API_KEY=your-key
+AI_MODEL=claude-opus-5-5</code></pre>
+    </div>
+
+    <h2>Make it yours</h2>
+    <ol class="steps-list">
+      <li><strong>Describe your brand.</strong> On <em>Brand and schedule</em>, say what you do, who it's for, what you offer and how you sound. Add a few topics to rotate through.</li>
+      <li><strong>Add your material.</strong> On <em>Brand brain</em>, add your website or paste FAQs, product details and past posts. Echo only states facts it finds here.</li>
+      <li><strong>Set up Telegram review.</strong> Create a bot with <a href="https://t.me/BotFather">@BotFather</a>, put its token in <code>TELEGRAM_BOT_TOKEN</code> and restart Echo. Send your bot <code>/start</code>; it replies with your chat ID. Put that in <code>TELEGRAM_OWNER_CHAT_ID</code> and restart again.</li>
+      <li><strong>Connect your platforms.</strong> The <em>Connections</em> page explains each one. Bluesky, Mastodon, Telegram and Discord take a few minutes each. LinkedIn, Facebook, Instagram and Threads need a free developer app first. Send a test post to check each one.</li>
+      <li><strong>Choose when to post.</strong> Add posting times such as <code>bluesky: weekdays 09:00</code> and pick an autopilot level. Echo plans within 15 minutes, or click <em>Plan and draft now</em>.</li>
+    </ol>
+
+    <h2>Every day</h2>
+    <ul>
+      <li><strong>On your phone:</strong> drafts and suggested replies arrive in Telegram with Approve, Edit and Reject buttons. On the review window level, anything you don't stop goes out on time.</li>
+      <li><strong>In the dashboard:</strong> see what's coming on the <em>Queue</em>, answer people from the <em>Inbox</em>, and adjust your brand and schedule any time.</li>
+      <li><strong>To keep it running all day,</strong> build once with <code>corepack pnpm build</code>, then start it with <code>corepack pnpm start</code>.</li>
+      <li><strong>Want a desktop icon?</strong> Open the dashboard in Edge or Chrome and choose <em>Install Echo</em> from the menu. It opens in its own window.</li>
+    </ul>
+
+    <div class="callout"><strong>Stuck?</strong> The full README in the repository covers every setting, the commands and a troubleshooting table.</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt="" width="28" height="28">Echo</a>
+      <span>© <span id="year">2026</span> Echo</span>
+      <nav aria-label="Footer">
+        <a href="./">Home</a>
+        <a href="./#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="main.js" defer></script>
+</body>
+</html>

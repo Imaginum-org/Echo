@@ -16,6 +16,7 @@
     "worker": "corepack pnpm --filter @mkt/worker dev",
     "bot": "corepack pnpm --filter @mkt/bots dev",
     "meta:token": "node --env-file-if-exists=.env --import tsx scripts/meta-token.ts",
+    "brand:assets": "node --import tsx scripts/brand-assets.ts",
     "typecheck": "corepack pnpm -r run typecheck && tsc -p scripts",
     "test": "vitest run"
   },
