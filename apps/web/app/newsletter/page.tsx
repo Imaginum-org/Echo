@@ -11,7 +11,6 @@ import {
 } from "@mkt/db";
 import { ErrorBox } from "../error-box";
 import { Flash } from "../flash";
-import { MailIcon } from "../icons";
 import { CardHead, EmptyState, PageHeader, Stat } from "../ui";
 import { draftNowAction, saveNewsletterSettingsAction, sendTestEmailAction } from "./actions";
 import { ISSUE_STATUS_LABEL } from "./labels";
@@ -89,13 +88,12 @@ export default async function NewsletterPage({ searchParams }: { searchParams: P
       <div className="stats">
         <Stat label="Confirmed subscribers" value={counts.channels.email.subscribed} tone="ok" detail={`${counts.channels.email.pending} waiting to confirm`} />
         <Stat label="Issues sent" value={sentCount} />
-        <Stat label="Waiting for you" value={waiting} tone={waiting ? "signal" : undefined} />
+        <Stat label="Waiting for you" value={waiting} tone={waiting ? "needs" : undefined} />
       </div>
 
       <div className="stack-lg">
         <section className="panel">
           <CardHead
-            code="01"
             title="Issues"
             aside={
               next ? (
@@ -110,7 +108,7 @@ export default async function NewsletterPage({ searchParams }: { searchParams: P
             Each issue covers the posts published since the one before.
           </CardHead>
           {!issues.length ? (
-            <EmptyState icon={<MailIcon />} title="No issues yet">
+            <EmptyState title="No issues yet">
               Choose Draft an issue now, or turn on scheduled issues below. Echo writes the first issue from the last 30 days of posts.
             </EmptyState>
           ) : (
@@ -136,9 +134,9 @@ export default async function NewsletterPage({ searchParams }: { searchParams: P
                         <span className={`pill s-${i.status}`}>{ISSUE_STATUS_LABEL[i.status]}</span>
                       </td>
                       <td className="num small">{when(i, tz)}</td>
-                      <td className="num">{i.recipients || "—"}</td>
-                      <td className="num">{i.sent_count || "—"}</td>
-                      <td className="num">{i.failed_count || "—"}</td>
+                      <td className="num right">{i.recipients || "—"}</td>
+                      <td className="num right">{i.sent_count || "—"}</td>
+                      <td className="num right">{i.failed_count || "—"}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -148,7 +146,7 @@ export default async function NewsletterPage({ searchParams }: { searchParams: P
         </section>
 
         <form action={saveNewsletterSettingsAction} className="panel stack">
-          <CardHead code="02" title="Settings">
+          <CardHead title="Settings">
             Times are in your time zone ({tz}), set on Brand and schedule.
           </CardHead>
           <label className="check">
@@ -241,7 +239,7 @@ export default async function NewsletterPage({ searchParams }: { searchParams: P
         </form>
 
         <section className="panel">
-          <CardHead code="03" title="Check your email settings">
+          <CardHead title="Check your email settings">
             Sends one short email through your SMTP account (SMTP_HOST and MAIL_FROM in Settings).
           </CardHead>
           <form action={sendTestEmailAction} className="row">

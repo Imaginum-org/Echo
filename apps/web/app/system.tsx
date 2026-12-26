@@ -1,26 +1,32 @@
 import { getSettings } from "@mkt/db";
 import { DateTime } from "luxon";
 import { connection } from "next/server";
+import type { ReactNode } from "react";
 import { Clock } from "./clock";
 import { HelpIcon } from "./icons";
 import { aiReachable, db, load } from "@/lib/server";
 
 const HELP_URL = "https://github.com/Imaginum-org/Echo#readme";
 
-function Row({ led, label, value, tone, live }: { led: string; label: string; value: string; tone?: string; live?: boolean }) {
+function Row({ label, children, warn }: { label: string; children: ReactNode; warn?: boolean }) {
   return (
-    <div className="sys-row">
-      <dt>
-        <i className={`led ${led}${live ? " live" : ""}`} aria-hidden="true" /> {label}
-      </dt>
-      <dd className={tone}>{value}</dd>
+    <div>
+      <dt>{label}</dt>
+      <dd className={warn ? "warn" : undefined}>{children}</dd>
     </div>
   );
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
+function Help() {
+  return (
+    <a href={HELP_URL} target="_blank" rel="noreferrer">
+      <HelpIcon />
+      Help and setup guide
+    </a>
+  );
+}
 
-/** The sidebar's system block: database, AI model, what's due and what needs the owner. */
+/** The foot of the sidebar: what's due, what needs the owner, and whether the AI model and database work. */
 export async function SystemStatus() {
   await connection();
   const [res, ai] = await Promise.all([
@@ -42,54 +48,43 @@ export async function SystemStatus() {
   const timezone = ok ? res.data.timezone : "UTC";
   const initial = DateTime.now().setZone(timezone).toFormat("HH:mm");
   return (
-    <section className="sys" aria-label="System status">
-      <div className="sys-head">
-        <div>
-          <span className="micro">System</span>
-        </div>
-        <div>
-          <Clock timezone={timezone} initial={initial} />
-          <span className="sys-zone" title="Time zone of your posting schedule">
-            {timezone}
-          </span>
-        </div>
-      </div>
-      <dl className="sys-rows">
-        <Row led={ok ? "ok" : "bad"} label="Database" value={ok ? "OK" : "Fault"} tone={ok ? undefined : "bad"} />
-        <Row led={ai ? "ok" : "bad"} label="AI model" value={ai ? "OK" : "Offline"} tone={ai ? undefined : "bad"} />
+    <section className="sys" aria-label="Status">
+      <dl>
         {ok && (
           <>
-            <Row led={res.data.due ? "signal" : "off"} label="Due in 24 h" value={pad(res.data.due)} />
-            <Row led={res.data.needs ? "wait" : "off"} label="Needs you" value={pad(res.data.needs)} tone={res.data.needs ? "warn" : undefined} live={res.data.needs > 0} />
+            <Row label="Next 24 hours">
+              {res.data.due} {res.data.due === 1 ? "post" : "posts"}
+            </Row>
+            <Row label="Need you" warn={res.data.needs > 0}>
+              {res.data.needs}
+            </Row>
           </>
         )}
+        <Row label="AI model" warn={!ai}>
+          {ai ? "Ready" : "Not running"}
+        </Row>
+        {!ok && (
+          <Row label="Database" warn>
+            Not running
+          </Row>
+        )}
+        <Row label={`Time in ${timezone.split("/").pop()!.replace(/_/g, " ")}`}>
+          <Clock timezone={timezone} initial={initial} />
+        </Row>
       </dl>
-      <a href={HELP_URL} target="_blank" rel="noreferrer">
-        <HelpIcon />
-        Help and setup guide
-      </a>
+      <Help />
     </section>
   );
 }
 
-/** Shown while the system block loads. */
+/** Shown while the status loads. */
 export function SystemPending() {
   return (
-    <section className="sys" aria-label="System status">
-      <div className="sys-head">
-        <span className="micro">System</span>
-        <span className="sys-clock" aria-hidden="true">
-          --:--
-        </span>
-      </div>
-      <dl className="sys-rows">
-        <Row led="off" label="Database" value="…" />
-        <Row led="off" label="AI model" value="…" />
+    <section className="sys" aria-label="Status">
+      <dl>
+        <Row label="AI model">…</Row>
       </dl>
-      <a href={HELP_URL} target="_blank" rel="noreferrer">
-        <HelpIcon />
-        Help and setup guide
-      </a>
+      <Help />
     </section>
   );
 }

@@ -11,7 +11,7 @@
  *                 assets/echo-app-32.png, assets/echo-tray-16.png, assets/og-image.png
  *
  * Text (the wordmark, the social image) is drawn as SVG paths from the self-hosted variable fonts in
- * website/assets/fonts with fontkit, so the expanded Archivo width axis works and no font is needed to view the files.
+ * website/assets/fonts with fontkit, so Anybody's width axis works and no font is needed to view the files.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -34,58 +34,44 @@ const sharp = coreRequire("sharp") as (input: Buffer, o?: { density?: number }) 
 
 /** Brand colours. Keep in step with brand/BRAND.md. */
 export const C = {
-  paper: "#F2F0EA",
-  raised: "#FBFAF6",
-  rule: "#D8D4C9",
-  ink: "#16150F",
-  muted: "#5F5B50",
-  signal: "#FF5B1F",
-  night: "#0F100D",
-  nightRaised: "#181914",
-  nightRule: "#2C2D26",
-  cream: "#ECEAE2",
-  nightMuted: "#9C998D",
-  signalNight: "#FF6B35",
-  ok: "#3DDC84",
-  wait: "#E5B53A",
-  fault: "#F2554C",
+  pink: "#FFB3D1",
+  pinkDeep: "#F59AC0",
+  green: "#0E3B2C",
+  green2: "#17513D",
+  marigold: "#FFC21A",
+  sky: "#8FC7F2",
+  mist: "#F3F7F4",
+  white: "#FFFFFF",
+  coffee: "#8A4B2A",
+  milk: "#FFE6CF",
 };
 
 // ── The mark ────────────────────────────────────────────────────────────────
-// An E drawn as three signal traces off one bus. Each trace ends in a node and each is shorter than the one above,
-// like an echo dying away. On a 64-unit grid: bus x 10–18, traces 8 units thick at y 8, 28 and 48,
-// node centres at x 48, 38 and 28, node radius 6.5. The top node is the live one and may be orange.
+// An E whose three arms each end in a dot and get shorter, like an echo dying away. One colour, always.
+// On a 64-unit grid: stem x 10–18, arms 8 units thick at y 8, 28 and 48,
+// dot centres at x 48, 38 and 28, dot radius 6.5.
 
 const circle = (cx: number, cy: number, r: number) =>
   `M${cx - r} ${cy}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0Z`;
 
 export const MARK = {
   body: "M10 8H48V16H18V28H38V36H18V48H28V56H10Z",
-  topNode: circle(48, 12, 6.5),
-  nodes: circle(38, 32, 6.5) + circle(28, 52, 6.5),
+  dots: circle(48, 12, 6.5) + circle(38, 32, 6.5) + circle(28, 52, 6.5),
 };
 
-/** The mark's shapes in a 64-unit box. `node` colours the top (live) node. */
-const markShapes = (fg: string, node = fg) =>
-  `<path d="${MARK.body}${MARK.nodes}" fill="${fg}"/><path d="${MARK.topNode}" fill="${node}"/>`;
+/** The mark's shapes in a 64-unit box. */
+const markShapes = (fg: string) => `<path d="${MARK.body}${MARK.dots}" fill="${fg}"/>`;
 
 const svgDoc = (w: number, h: number, inner: string, extra = "") =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"${extra}>${inner}</svg>\n`;
 
-export function markSvg(fg = C.ink, node = C.signal): string {
-  return svgDoc(64, 64, markShapes(fg, node));
-}
-
-/** One colour that follows the surrounding text colour when the SVG is inlined. */
-function markMonoSvg(): string {
-  return svgDoc(64, 64, `<path d="${MARK.body}${MARK.nodes}${MARK.topNode}" fill="currentColor"/>`);
-}
+export const markSvg = (fg: string) => svgDoc(64, 64, markShapes(fg));
 
 // ── App icon (tile) ─────────────────────────────────────────────────────────
-// The mark on a signal-orange tile, in ink. Orange reads on light and dark taskbars, tabs and trays alike.
-// Geometry is re-drawn on the tile so it lands on whole pixels at 32px: traces 6 units, nodes radius 5.
+// The mark on a pink sheet, in green. Pink reads on light and dark taskbars, tabs and trays alike.
+// Geometry is re-drawn on the tile so it lands on whole pixels at 32px: arms 6 units, dots radius 5.
 
-function tileShapes(size: 64 | 24 | 16, radius: number, bg = C.signal, fg = C.ink): string {
+function tileShapes(size: 64 | 24 | 16, radius: number, bg = C.pink, fg = C.green): string {
   // Below 32px the nodes become small rounded squares on whole pixels, with a clear row between them.
   const node = (x: number, y: number, s: number, r: number) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${r}"/>`;
   if (size === 16) {
@@ -99,16 +85,15 @@ function tileShapes(size: 64 | 24 | 16, radius: number, bg = C.signal, fg = C.in
   return `<rect width="64" height="64" rx="${radius}" fill="${bg}"/><path d="M14 14H44V20H20V28H36V34H20V42H28V48H14Z${circle(44, 17, 5)}${circle(36, 31, 5)}${circle(28, 45, 5)}" fill="${fg}"/>`;
 }
 
-export function tileSvg(size: 64 | 24 | 16 = 64, radius?: number): string {
-  const r = radius ?? (size === 64 ? 12 : size === 24 ? 4.5 : 3);
-  return svgDoc(size, size, tileShapes(size, r));
+export function tileSvg(size: 64 | 24 | 16 = 64, radius = 0): string {
+  return svgDoc(size, size, tileShapes(size, radius));
 }
 
 // ── Text as paths ───────────────────────────────────────────────────────────
 
 const fontDir = join(root, "website", "assets", "fonts");
-const archivo = create(readFileSync(join(fontDir, "archivo-latin-wdth.woff2"))) as Font;
-const mono = create(readFileSync(join(fontDir, "jetbrains-mono-latin-wght.woff2"))) as Font;
+const anybody = create(readFileSync(join(fontDir, "anybody-latin-wdth.woff2"))) as Font;
+const hanken = create(readFileSync(join(fontDir, "hanken-grotesk-latin-wght.woff2"))) as Font;
 const instances = new Map<string, Font>();
 function instance(base: Font, axes: Record<string, number>): Font {
   const key = `${base.familyName}:${JSON.stringify(axes)}`;
@@ -120,15 +105,15 @@ function instance(base: Font, axes: Record<string, number>): Font {
   return f;
 }
 
-type TextOpts = { font?: "display" | "sans" | "mono"; size: number; x?: number; y?: number; weight?: number; width?: number; track?: number };
+type TextOpts = { font?: "display" | "sans"; size: number; x?: number; y?: number; weight?: number; width?: number; track?: number };
 
 /** Lays out one line of text and returns it as SVG path data (y is the baseline), plus its advance width. */
 function text(str: string, o: TextOpts): { d: string; width: number; top: number } {
   const kind = o.font ?? "sans";
   const f =
-    kind === "mono"
-      ? instance(mono, { wght: o.weight ?? 500 })
-      : instance(archivo, { wdth: o.width ?? (kind === "display" ? 125 : 100), wght: o.weight ?? (kind === "display" ? 800 : 500) });
+    kind === "sans"
+      ? instance(hanken, { wght: o.weight ?? 500 })
+      : instance(anybody, { wdth: o.width ?? 100, wght: o.weight ?? 900 });
   const run = f.layout(str);
   const s = o.size / f.unitsPerEm;
   const x0 = o.x ?? 0;
@@ -158,12 +143,14 @@ function text(str: string, o: TextOpts): { d: string; width: number; top: number
 }
 
 // ── Logo (mark + wordmark) ─────────────────────────────────────────────────
-// "echo" in Archivo at width 125, weight 800, tracked -0.02em. The mark's E body runs from the baseline to the
+// "echo" in Anybody at width 112, weight 850, tracked -0.03em. The mark's E body runs from the baseline to the
 // top of the h, and sits 0.32 mark-heights to the left of the word.
 
-function logoSvg(fg: string | "currentColor", node: string): string {
+const WORD: Omit<TextOpts, "size"> = { font: "display", weight: 850, width: 112, track: -0.03 };
+
+function logoSvg(fg: string): string {
   const size = 100;
-  const word = text("echo", { font: "display", size, weight: 800, width: 125, track: -0.02 });
+  const word = text("echo", { ...WORD, size });
   const bodyH = word.top; // the h's height above the baseline
   const k = bodyH / 48; // the E body is 48 units tall (y 8–56)
   const pad = 6.5 * k; // room for the nodes, which reach 2.5 units past the body
@@ -172,7 +159,7 @@ function logoSvg(fg: string | "currentColor", node: string): string {
   const W = markW + gap + word.width;
   const top = -bodyH - pad;
   const H = bodyH + 2 * pad;
-  const markG = `<g transform="translate(${(-10 * k).toFixed(2)} ${(-bodyH - 8 * k).toFixed(2)}) scale(${k.toFixed(4)})">${markShapes(fg, node)}</g>`;
+  const markG = `<g transform="translate(${(-10 * k).toFixed(2)} ${(-bodyH - 8 * k).toFixed(2)}) scale(${k.toFixed(4)})">${markShapes(fg)}</g>`;
   const wordP = `<path transform="translate(${(markW + gap).toFixed(2)} 0)" d="${word.d}" fill="${fg}"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${top.toFixed(2)} ${W.toFixed(2)} ${H.toFixed(2)}" width="${Math.round(W * 2)}" height="${Math.round(H * 2)}" role="img" aria-label="Echo">${markG}${wordP}</svg>\n`;
 }
@@ -242,66 +229,47 @@ async function ico(sizes: number[]): Promise<Buffer> {
 
 // ── Social image ────────────────────────────────────────────────────────────
 
-function dotGrid(w: number, h: number, step: number, color: string, r = 1.1): string {
-  return `<defs><pattern id="dots" width="${step}" height="${step}" patternUnits="userSpaceOnUse"><circle cx="${step / 2}" cy="${step / 2}" r="${r}" fill="${color}"/></pattern></defs><rect width="${w}" height="${h}" fill="url(#dots)"/>`;
+/** One line of poster type, squeezed or stretched along the font's width axis until it fills `w`. */
+function fitLine(str: string, x: number, y: number, w: number, size: number, fill: string): string {
+  let line = text(str, { font: "display", size, x, y, width: 50 });
+  for (let width = 52; width <= 150; width += 2) {
+    const next = text(str, { font: "display", size, x, y, width });
+    if (next.width > w) break;
+    line = next;
+  }
+  return `<path d="${line.d}" fill="${fill}"/>`;
 }
 
-/** 1200×630 image shown when the website link is shared on social media or in chat apps. */
+/** A coffee cup seen from above: the example campaign's picture. */
+const cup = (cx: number, cy: number, r: number, saucer: string, rim: string) =>
+  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${saucer}"/><circle cx="${cx}" cy="${cy}" r="${r * 0.6}" fill="${rim}"/><circle cx="${cx}" cy="${cy}" r="${r * 0.49}" fill="${C.coffee}"/>` +
+  `<path transform="translate(${cx} ${cy}) scale(${r / 100})" d="M0 27C-30 6-26-20-10-20C-4-20 0-15 0-11C0-15 4-20 10-20C26-20 30 6 0 27Z" fill="${C.milk}"/>`;
+
+/** 1200×630 image shown when the website link is shared: the headline beside the poster wall. */
 function ogSvg(): string {
   const W = 1200;
   const H = 630;
-  let s = `<rect width="${W}" height="${H}" fill="${C.paper}"/>${dotGrid(W, H, 24, C.rule)}`;
-  // Drawing frame with corner ticks, like a technical sheet.
-  s += `<rect x="32" y="32" width="${W - 64}" height="${H - 64}" fill="none" stroke="${C.ink}" stroke-width="2"/>`;
-  const label = (str: string, x: number, y: number, color = C.muted, size = 15) =>
-    `<path d="${text(str, { font: "mono", size, x, y, weight: 600, track: 0.08 }).d}" fill="${color}"/>`;
+  let s = `<rect width="${W}" height="${H}" fill="${C.pink}"/>`;
   // Logo
-  const word = text("echo", { font: "display", size: 58, x: 0, y: 0, weight: 800, width: 125, track: -0.02 });
+  const word = text("echo", { ...WORD, size: 62 });
   const k = word.top / 48;
-  s += `<g transform="translate(${80 - 10 * k} ${118 - word.top - 8 * k}) scale(${k})">${markShapes(C.ink, C.signal)}</g>`;
-  s += `<path transform="translate(${80 + 54.5 * k + 0.32 * word.top} 118)" d="${word.d}" fill="${C.ink}"/>`;
+  s += `<g transform="translate(${52 - 10 * k} ${104 - word.top - 8 * k}) scale(${k})">${markShapes(C.green)}</g>`;
+  s += `<path transform="translate(${52 + 54.5 * k + 0.32 * word.top} 104)" d="${word.d}" fill="${C.green}"/>`;
   // Headline
-  const lines = ["Every post", "leaves on", "time."];
-  lines.forEach((l, i) => {
-    s += `<path d="${text(l, { font: "display", size: 86, x: 76, y: 268 + i * 88, weight: 820, width: 125, track: -0.03 }).d}" fill="${C.ink}"/>`;
-  });
-  s += label("SELF-HOSTED AI SOCIAL MEDIA MANAGER", 80, 520, C.ink, 16);
-  s += label("FREE  ·  OPEN SOURCE  ·  WINDOWS APP", 80, 548, C.muted, 16);
+  s += fitLine("Say it once.", 50, 268, 456, 104, C.green);
+  s += fitLine("Post it", 50, 374, 456, 122, C.green);
+  s += fitLine("everywhere.", 50, 470, 456, 108, C.green);
+  s += `<path d="${text("Free social media manager for Windows.", { size: 25, x: 52, y: 570, weight: 650 }).d}" fill="${C.green}"/>`;
 
-  // Departure board
-  const bx = 690;
-  const by = 96;
-  const bw = 430;
-  const rowH = 62;
-  const rows: [string, string, string, string, string][] = [
-    ["09:00", "BLUESKY", "SPRING MENU", "SENT", C.ok],
-    ["09:30", "LINKEDIN", "SMALL BATCH", "ON TIME", C.cream],
-    ["11:00", "INSTAGRAM", "THE COUNTER", "IN REVIEW", C.wait],
-    ["14:00", "YOUTUBE", "BEAN TO CUP", "ON TIME", C.cream],
-    ["17:30", "THREADS", "WORKSHOP", "HELD", C.fault],
-  ];
-  const bh = 64 + rows.length * rowH + 22;
-  s += `<rect x="${bx + 8}" y="${by + 8}" width="${bw}" height="${bh}" fill="${C.ink}"/>`; // crisp offset shadow
-  s += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="${C.night}" stroke="${C.ink}" stroke-width="2"/>`;
-  s += label("DEPARTURES", bx + 22, by + 38, C.signalNight, 17);
-  s += label("NEXT 5 POSTS", bx + bw - 22 - text("NEXT 5 POSTS", { font: "mono", size: 14, weight: 600, track: 0.08 }).width, by + 37, C.nightMuted, 14);
-  s += `<rect x="${bx + 22}" y="${by + 54}" width="${bw - 44}" height="1.5" fill="${C.nightRule}"/>`;
-  rows.forEach(([time, to, subj, status, color], i) => {
-    const y = by + 64 + i * rowH;
-    // split-flap cells behind the time
-    for (let c = 0; c < 5; c++) {
-      s += `<rect x="${bx + 22 + c * 19}" y="${y + 12}" width="17" height="34" rx="2" fill="${C.nightRaised}"/>`;
-    }
-    s += `<path d="${text(time, { font: "mono", size: 22, x: bx + 25.5, y: y + 37, weight: 600, track: 0.24 }).d}" fill="${C.cream}"/>`;
-    s += `<rect x="${bx + 22}" y="${y + 28.5}" width="95" height="1.2" fill="${C.night}"/>`;
-    s += `<path d="${text(to, { font: "mono", size: 15, x: bx + 134, y: y + 27, weight: 700, track: 0.04 }).d}" fill="${C.cream}"/>`;
-    s += `<path d="${text(subj, { font: "mono", size: 13, x: bx + 134, y: y + 46, weight: 500, track: 0.04 }).d}" fill="${C.nightMuted}"/>`;
-    const st = text(status, { font: "mono", size: 13, weight: 700, track: 0.06 });
-    const sx = bx + bw - 22 - st.width;
-    s += `<rect x="${sx - 16}" y="${y + 23.5}" width="8" height="8" fill="${color}"/>`;
-    s += `<path transform="translate(${sx} ${y + 32})" d="${st.d}" fill="${color === C.cream ? C.cream : color}"/>`;
-    if (i < rows.length - 1) s += `<rect x="${bx + 22}" y="${y + rowH - 0.5}" width="${bw - 44}" height="1" fill="${C.nightRule}"/>`;
-  });
+  // The wall: one message at 9:16, 1.91:1, 1:1 and 4:5 (the last one runs off the bottom edge).
+  const sheet = (id: string, x: number, y: number, w: number, h: number, bg: string, inner: string) =>
+    `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bg}"/>${inner}</g>`;
+  const words = (lines: string[], x: number, y: number, w: number, size: number, fill: string) =>
+    lines.map((l, i) => fitLine(l, x, y + i * size * 0.79, w, size, fill)).join("");
+  s += sheet("tall", 560, 0, 354, 630, C.green, cup(737, 520, 214, C.pink, C.white) + words(["ROASTED", "ON", "TUESDAY"], 584, 92, 306, 100, C.mist));
+  s += sheet("wide", 914, 0, 286, 150, C.marigold, cup(1150, 76, 74, C.white, C.green) + words(["ROASTED", "ON", "TUESDAY"], 930, 48, 142, 50, C.green));
+  s += sheet("square", 914, 150, 286, 286, C.sky, cup(1128, 372, 104, C.green, C.pink) + words(["ROASTED ON", "TUESDAY"], 930, 210, 254, 70, C.green));
+  s += sheet("port", 914, 436, 286, 194, C.white, cup(990, 640, 90, C.marigold, C.green) + words(["ROASTED", "ON TUESDAY"], 930, 496, 254, 70, C.green));
   return svgDoc(W, H, s);
 }
 
@@ -310,38 +278,20 @@ function ogSvg(): string {
 async function brandSheet(): Promise<Buffer> {
   const W = 1200;
   const H = 760;
-  const cells: { x: number; y: number; svg: string; size: number }[] = [];
-  let s = `<rect width="${W}" height="${H}" fill="${C.paper}"/><rect x="${W / 2}" width="${W / 2}" height="${H}" fill="${C.night}"/>`;
-  const label = (str: string, x: number, y: number, color: string) =>
-    `<path d="${text(str, { font: "mono", size: 13, x, y, weight: 600, track: 0.08 }).d}" fill="${color}"/>`;
-  s += label("MARK · 16 / 32 / 128", 40, 48, C.muted) + label("MARK · 16 / 32 / 128", W / 2 + 40, 48, C.nightMuted);
-  [16, 32, 128].forEach((size, i) => {
-    const x = 40 + [0, 40, 100][i]!;
-    cells.push({ x, y: 70, svg: markSvg(C.ink, C.signal), size });
-    cells.push({ x: x + W / 2, y: 70, svg: markSvg(C.cream, C.signalNight), size });
-  });
-  cells.push({ x: 320, y: 70, svg: markSvg(C.ink, C.ink), size: 128 });
-  cells.push({ x: W / 2 + 320, y: 70, svg: markSvg(C.signalNight, C.signalNight), size: 128 });
-  s += label("APP ICON · 16 / 24 / 32 / 48 / 128", 40, 250, C.muted) + label("APP ICON · 16 / 24 / 32 / 48 / 128", W / 2 + 40, 250, C.nightMuted);
-  const iconRow: [number, string][] = [[16, tileSvg(16)], [24, tileSvg(24)], [32, tileSvg(64)], [48, tileSvg(64)], [128, tileSvg(64)]];
-  let ix = 40;
-  for (const [size, svg] of iconRow) {
-    cells.push({ x: ix, y: 272, svg, size });
-    cells.push({ x: ix + W / 2, y: 272, svg, size });
-    ix += size + 28;
-  }
-  s += label("LOGO", 40, 450, C.muted) + label("LOGO", W / 2 + 40, 450, C.nightMuted);
+  const swatches = [C.pink, C.green, C.marigold, C.sky, C.mist, C.white];
+  let s = `<rect width="${W}" height="${H}" fill="${C.white}"/><rect width="600" height="300" fill="${C.pink}"/><rect x="600" width="600" height="300" fill="${C.green}"/>`;
+  const label = (str: string, x: number, y: number, fill = C.green) => `<path d="${text(str, { size: 17, x, y, weight: 600 }).d}" fill="${fill}"/>`;
+  s += label("Mark at 16, 32 and 96", 40, 340) + label("App icon at 16, 24, 32, 48 and 96", 600, 340);
+  s += label("Anybody, width 50 to 150", 40, 540);
+  [50, 75, 100, 125, 150].forEach((width, i) => (s += `<path d="${text("echo", { font: "display", size: 58, x: 40 + [0, 90, 210, 370, 560][i]!, y: 600, width }).d}" fill="${C.green}"/>`));
+  swatches.forEach((c, i) => (s += `<rect x="${i * 200}" y="640" width="200" height="120" fill="${c}"/>` + label(c, i * 200 + 16, 742, c === C.green ? C.pink : C.green)));
   const composite: { input: Buffer; left: number; top: number }[] = [];
-  for (const c of cells) composite.push({ input: await png(c.svg, c.size), left: c.x, top: c.y });
-  const logoL = logoSvg(C.ink, C.signal);
-  const logoD = logoSvg(C.cream, C.signalNight);
-  composite.push({ input: await sharp(Buffer.from(logoL), { density: 300 }).resize(460, null).png().toBuffer(), left: 40, top: 480 });
-  composite.push({ input: await sharp(Buffer.from(logoD), { density: 300 }).resize(460, null).png().toBuffer(), left: W / 2 + 40, top: 480 });
-  s += label("SWATCHES", 40, 660, C.muted);
-  const sw = [C.paper, C.raised, C.rule, C.muted, C.ink, C.signal, "#C2410C"];
-  sw.forEach((c, i) => (s += `<rect x="${40 + i * 70}" y="676" width="56" height="40" fill="${c}" stroke="${C.ink}" stroke-width="1"/>`));
-  const swd = [C.night, C.nightRaised, C.nightRule, C.nightMuted, C.cream, C.signalNight, C.ok];
-  swd.forEach((c, i) => (s += `<rect x="${W / 2 + 40 + i * 70}" y="676" width="56" height="40" fill="${c}" stroke="${C.nightMuted}" stroke-width="1"/>`));
+  const add = async (svg: string, size: number, left: number, top: number) => composite.push({ input: await png(svg, size), left, top });
+  for (const [i, size] of [16, 32, 96].entries()) await add(markSvg(C.green), size, 40 + [0, 40, 96][i]!, 370);
+  for (const [i, size] of [16, 24, 32, 48, 96].entries()) await add(tileSvg(size === 16 ? 16 : size === 24 ? 24 : 64), size, 600 + [0, 40, 88, 144, 216][i]!, 370);
+  for (const [left, fg] of [[80, C.green], [680, C.pink]] as const) {
+    composite.push({ input: await sharp(Buffer.from(logoSvg(fg)), { density: 300 }).resize(440, null).png().toBuffer(), left, top: 86 });
+  }
   const base = await sharp(Buffer.from(svgDoc(W, H, s))).png().toBuffer();
   return sharp(base).composite(composite).png().toBuffer();
 }
@@ -355,12 +305,12 @@ function write(rel: string, data: string | Buffer) {
   console.log(`wrote ${rel}`);
 }
 
-const mark = markSvg(C.ink, C.signal);
-const markReverse = markSvg(C.cream, C.signalNight);
-const markMono = markMonoSvg();
-const logo = logoSvg(C.ink, C.signal);
-const logoReverse = logoSvg(C.cream, C.signalNight);
-const logoMono = logoSvg("currentColor", "currentColor");
+const mark = markSvg(C.green);
+const markReverse = markSvg(C.pink);
+const markMono = markSvg("currentColor");
+const logo = logoSvg(C.green);
+const logoReverse = logoSvg(C.pink);
+const logoMono = logoSvg("currentColor");
 const appIco = await ico([16, 24, 32, 48, 64, 128, 256]);
 const favicon = await ico([16, 24, 32, 48]);
 // The favicon SVG is the tile, so it reads on light and dark browser tabs.
@@ -375,15 +325,15 @@ write("brand/echo-logo-mono.svg", logoMono);
 write("brand/echo-mark-512.png", await png(mark, 512));
 write("brand/echo-app-512.png", await png(tileSvg(64), 512));
 {
-  // The README logo: the light logo on a paper plate, so it reads on GitHub's light and dark themes.
-  const word = text("echo", { font: "display", size: 100, weight: 800, width: 125, track: -0.02 });
+  // The README logo: the logo on a pink sheet, so it reads on GitHub's light and dark themes.
+  const word = text("echo", { ...WORD, size: 100 });
   const k = word.top / 48;
   const W = 54.5 * k + 0.32 * word.top + word.width + 112;
   const H = word.top + 13 * k + 96;
   const plate = svgDoc(
     Math.round(W),
     Math.round(H),
-    `<rect width="${Math.round(W)}" height="${Math.round(H)}" rx="10" fill="${C.paper}"/><g transform="translate(56 ${48 + 6.5 * k}) scale(1)"><g transform="translate(${-10 * k} ${-8 * k}) scale(${k})">${markShapes(C.ink, C.signal)}</g><path transform="translate(${54.5 * k + 0.32 * word.top} ${word.top})" d="${word.d}" fill="${C.ink}"/></g>`,
+    `<rect width="${Math.round(W)}" height="${Math.round(H)}" fill="${C.pink}"/><g transform="translate(56 ${48 + 6.5 * k}) scale(1)"><g transform="translate(${-10 * k} ${-8 * k}) scale(${k})">${markShapes(C.green)}</g><path transform="translate(${54.5 * k + 0.32 * word.top} ${word.top})" d="${word.d}" fill="${C.green}"/></g>`,
   );
   write("brand/echo-logo.png", await png(plate, Math.round(W * 2), Math.round(H * 2)));
 }

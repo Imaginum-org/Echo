@@ -47,7 +47,6 @@ export default async function ContactPage({
     <>
       <PageHeader
         title={contact.name || contact.email || "Contact"}
-        code="Contacts / Detail"
         description={
           <>
             {where.join(" · ")} · added {formatWhen(contact.created_at, tz)}
@@ -63,7 +62,7 @@ export default async function ContactPage({
 
       <div className="stack-lg">
         <section className="panel">
-          <CardHead code="01" title="Consent">
+          <CardHead title="Consent">
             What this person agreed to, per channel. Only a subscribed channel gets messages.
           </CardHead>
           {!consents.length ? (
@@ -100,13 +99,13 @@ export default async function ContactPage({
         </section>
 
         <section className="panel">
-          <CardHead code="02" title="Consent history">
+          <CardHead title="Consent history">
             Every change, newest first. This log is never edited.
           </CardHead>
           <ul className="divided">
             {events.map((e) => (
               <li key={e.id} className="row" style={{ alignItems: "baseline" }}>
-                <span className="mono small" style={{ minWidth: 140 }}>
+                <span className="num small" style={{ minWidth: 140 }}>
                   {formatWhen(e.at, tz)}
                 </span>
                 <span className={`pill s-${e.status}`}>
@@ -120,7 +119,7 @@ export default async function ContactPage({
         </section>
 
         <section className="panel">
-          <CardHead code="03" title="Details" />
+          <CardHead title="Details" />
           <form action={updateContactAction} className="stack">
             <input type="hidden" name="id" value={contact.id} />
             <div className="grid2">
@@ -140,7 +139,7 @@ export default async function ContactPage({
         </section>
 
         <section className="panel">
-          <CardHead code="04" title="Delete this contact">
+          <CardHead title="Delete this contact">
             Removes their name, address, IDs and consent history. A one-way hash of their email stays on the do-not-mail list, so an
             import can&apos;t add them back by mistake.
           </CardHead>

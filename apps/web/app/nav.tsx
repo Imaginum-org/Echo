@@ -21,15 +21,12 @@ export function Nav() {
       {NAV_GROUPS.map((group) => (
         <div key={group.label} className="nav-group">
           <div className="nav-label">{group.label}</div>
-          {group.items.map(({ href, label, icon: Icon, no }) => {
+          {group.items.map(({ href, label, icon: Icon }) => {
             const active = href === "/" ? path === "/" : path.startsWith(href);
             return (
               <Link key={href} href={href} aria-current={active ? "page" : undefined}>
                 <Icon />
                 <span className="nav-text">{label}</span>
-                <span className="nav-no" aria-hidden="true">
-                  {no}
-                </span>
               </Link>
             );
           })}

@@ -1,5 +1,5 @@
 import { Flash } from "../flash";
-import { CardHead, Led, PageHeader } from "../ui";
+import { CardHead, Mark, PageHeader } from "../ui";
 import { generateSecretAction, saveAiAction, saveSectionAction } from "./actions";
 import { loadSchema, ollamaStatus, readConfig } from "./config";
 import type { Field } from "./schema";
@@ -10,14 +10,12 @@ export const metadata = { title: "Settings" };
 const CLAUDE_MODELS = ["claude-opus-5-5", "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"];
 const DEFAULT_OLLAMA = "http://localhost:11434";
 
-const code = (n: number) => String(n).padStart(2, "0");
-
 /** The label text with the setting's name in the .env file beside it, on one line. */
 function Name({ field, text }: { field: { key: string; label?: string }; text?: string }) {
   return (
     <span className="row" style={{ gap: 8 }}>
       {text ?? field.label}
-      <span className="micro">{field.key}</span>
+      <code>{field.key}</code>
     </span>
   );
 }
@@ -126,7 +124,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
 
       <div className="stack-lg">
         <section className="panel" id="top">
-          <CardHead code="00" title="Where settings are saved">
+          <CardHead title="Where settings are saved">
             {desktop
               ? "In echo.env in Echo's data folder, next to the database, image cards and logs. Secrets stay on this computer."
               : "In the repository's .env file. Comments and lines this page doesn't know about are kept as they are."}
@@ -158,7 +156,6 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
 
         <form action={saveAiAction} className="panel stack" id="ai">
           <CardHead
-            code="01"
             title="AI model"
             aside={
               usingClaude ? (
@@ -178,7 +175,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
                 Ollama on this computer (free)
               </label>
               <p className="muted small" style={{ margin: 0 }}>
-                <Led tone={ollama.running ? "ok" : "bad"} />{" "}
+                <Mark tone={ollama.running ? "ok" : "bad"} />{" "}
                 {ollama.running
                   ? `Running at ${ollama.url} with ${ollama.models.length} model${ollama.models.length === 1 ? "" : "s"} installed.`
                   : `Not answering at ${ollama.url}. Install it from ollama.com/download and start it, then reload this page.`}
@@ -293,7 +290,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           </div>
         )}
 
-        {sections.map((s, i) => {
+        {sections.map((s) => {
           const fields = s.groups.flatMap((g) => g.fields);
           const required = fields.filter((f) => !f.optional && f.kind !== "boolean" && f.kind !== "number" && f.kind !== "choice");
           const set = required.filter((f) => v[f.key]).length;
@@ -301,7 +298,6 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             <form key={s.id} action={saveSectionAction} className="panel stack" id={s.id}>
               <input type="hidden" name="section" value={s.id} />
               <CardHead
-                code={code(i + 2)}
                 title={s.title}
                 aside={
                   required.length ? (
@@ -341,7 +337,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         })}
 
         <section className="panel" id="security">
-          <CardHead code={code(sections.length + 2)} title="Encryption key">
+          <CardHead title="Encryption key">
             APP_SECRET encrypts the tokens Echo saves in its database, such as LinkedIn&apos;s. It can&apos;t be changed later without losing them.
           </CardHead>
           {v.APP_SECRET ? (

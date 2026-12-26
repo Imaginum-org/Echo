@@ -88,7 +88,6 @@ export default async function IssuePage({
     <>
       <PageHeader
         title={issue.subject || "Untitled issue"}
-        code="Newsletter / Issue"
         description={
           <>
             <span className={`pill s-${issue.status}`}>{ISSUE_STATUS_LABEL[issue.status]}</span> {next}
@@ -117,7 +116,7 @@ export default async function IssuePage({
       <div className="stack-lg">
         {(canApprove || canReject || canRedraft || canDelete) && (
           <section className="panel">
-            <CardHead code="01" title="Send it">
+            <CardHead title="Send it">
               {blockers.length
                 ? `It can't be sent until this is fixed: ${blockers.join(" ")}`
                 : `${subscribers} confirmed subscriber(s) get it. Each email carries a one-click unsubscribe link and your postal address.`}
@@ -162,7 +161,7 @@ export default async function IssuePage({
 
         {issue.recipients > 0 && (
           <section className="panel">
-            <CardHead code="02" title="Delivery" />
+            <CardHead title="Delivery" />
             <dl className="kv">
               <div>
                 <dt>Recipients</dt>
@@ -185,7 +184,7 @@ export default async function IssuePage({
               <ul className="divided" style={{ marginTop: 14 }}>
                 {failures.map((d) => (
                   <li key={d.id} className="small">
-                    <span className={`pill s-${d.status}`}>{d.status}</span> <span className="mono">{d.email ?? "deleted contact"}</span>
+                    <span className={`pill s-${d.status}`}>{d.status}</span> <span>{d.email ?? "deleted contact"}</span>
                     {d.channel !== "email" && ` (${d.channel})`}: {d.error}
                   </li>
                 ))}
@@ -196,7 +195,7 @@ export default async function IssuePage({
 
         {editable && (
           <form action={saveIssueAction} className="panel stack">
-            <CardHead code="03" title="Edit">
+            <CardHead title="Edit">
               Markdown: ## for a heading, - for a list, [text](https://…) for a link. No images.
             </CardHead>
             <input type="hidden" name="id" value={issue.id} />
@@ -210,7 +209,7 @@ export default async function IssuePage({
             </label>
             <label>
               Body
-              <textarea name="body" className="mono" rows={18} defaultValue={issue.body} />
+              <textarea name="body" rows={18} defaultValue={issue.body} />
             </label>
             <div className="form-actions">
               <button className="primary">Save</button>
@@ -220,14 +219,14 @@ export default async function IssuePage({
         )}
 
         <section className="panel">
-          <CardHead code="04" title="Preview">
+          <CardHead title="Preview">
             The email as subscribers get it, with a dummy unsubscribe link. Nothing in it loads from the internet.
           </CardHead>
           <iframe
             title="Email preview"
             sandbox=""
             srcDoc={preview.html}
-            style={{ width: "100%", height: 720, border: "1px solid var(--rule)", borderRadius: 4, background: "#fff" }}
+            style={{ width: "100%", height: 720, border: "1px solid var(--rule)", background: "#fff" }}
           />
           <details style={{ marginTop: 12 }}>
             <summary>Plain-text version</summary>

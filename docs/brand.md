@@ -2,7 +2,7 @@
 
 ## Logo and icons
 
-The full brand guide (concept, palette tokens, type, logo usage and the inline SVG source) is in
+The full brand guide (idea, colours, type, logo use and dashboard components) is in
 [brand/BRAND.md](../brand/BRAND.md).
 
 Every logo, app icon, favicon and the social image are generated from one script. After changing the mark, run:
@@ -19,8 +19,8 @@ It writes:
 | `apps/web/` | `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, `public/icon-192.png`, `public/icon-512.png` |
 | `website/` | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `assets/echo-logo.svg`, `assets/echo-logo-reverse.svg`, `assets/echo-mark.svg`, `assets/echo-app-32.png`, `assets/echo-tray-16.png`, `assets/og-image.png` |
 
-The script draws text as SVG paths from the self-hosted variable fonts in `website/assets/fonts` (Archivo with its
-width axis, and JetBrains Mono) using fontkit, so the files need no fonts to display. It uses sharp from
+The script draws text as SVG paths from the self-hosted variable fonts in `website/assets/fonts` (Anybody with its
+width axis, and Hanken Grotesk) using fontkit, so the files need no fonts to display. It uses sharp from
 `@mkt/core` to make the PNG and ICO files. The ICO files hold BMP images below 256px and a PNG at 256px, which
 Windows tools and installer builders read.
 
@@ -31,13 +31,14 @@ external requests and no trackers.
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: hero with a live departure board, how Echo runs (wiring diagram), autopilot selector, modules, run log, downloads, limits and FAQ |
-| `get-started.html` | Setup guide: install the Windows app, or run from source |
+| `index.html` | Home: hero with the self-typing poster wall, platforms, the story of one post on five sheets, real app screens, the three autopilot levels as moving belts, feature demos, download, limits and FAQ |
+| `get-started.html` | Setup guide: each step of the Windows app as a colour sheet with a moving picture and a step rail, then running from source and what a normal day looks like |
 | `privacy.html` | Privacy notice |
 | `404.html` | Page not found |
-| `styles.css` | All styles; tokens match brand/BRAND.md; light and dark follow the system setting |
-| `main.js` | Menu, clocks, split-flap board, run log print-in, copy buttons. The pages work without it |
-| `assets/fonts/` | Archivo and JetBrains Mono (woff2) with their OFL licences |
+| `styles.css` | All styles; colours match brand/BRAND.md. One light palette on purpose |
+| `main.js` | Menu, when animations run (`data-scene` once in view, `data-loop` while on screen), the poster wall, app screen tabs, the setup guide's step rail, copy buttons. The pages work without it |
+| `assets/screens/` | Real screens of the dashboard with sample data, in a desktop and a phone (`-m`) size. Retake them when the dashboard changes |
+| `assets/fonts/` | Anybody and Hanken Grotesk (woff2) with their OFL licences |
 
 To preview it, serve the folder with any static server, for example:
 
@@ -45,14 +46,8 @@ To preview it, serve the folder with any static server, for example:
 python -m http.server 3300 --bind 127.0.0.1 --directory website
 ```
 
-Motion (the departure board flips, the pulses on the diagram, the run log printing) stops when the visitor's system
-asks for reduced motion. The diagram then shows its pulses held still part way along the wires.
-
-### The screenshot slot
-
-The site uses drawn UI fragments instead of product screenshots. There is one marked slot for a real screenshot:
-the figure in module M-09 (Desktop) on the home page, marked with an HTML comment. Replace its contents with an
-`<img>` (for example `assets/screens/windows-app.webp`) when a screenshot of the Windows app exists.
+Example posts, replies and charts belong to a made-up coffee roaster and are labelled as examples. The app screens are
+real, with sample data. The site makes no customer claims.
 
 ### Hosting notes
 

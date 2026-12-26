@@ -81,15 +81,14 @@ async function buildApp() {
     logLevel: "warning",
   });
 
-  // The startup screen draws the current logo mark from brand/, in ink and signal orange.
+  // The startup screen draws the current logo mark from brand/, in the text colour.
   let html = readFileSync(join(desktop, "src", "startup.html"), "utf8");
   const markFile = join(repo, "brand", "echo-mark.svg");
   if (existsSync(markFile)) {
     const svg = readFileSync(markFile, "utf8")
       .replace(/<\?xml[^>]*>/, "")
       .replace(/\s(width|height)="[^"]*"/g, "")
-      .replace(/fill="#16150F"/gi, 'fill="currentColor"')
-      .replace(/fill="#FF5B1F"/gi, 'fill="var(--signal)"');
+      .replace(/fill="#0E3B2C"/gi, 'fill="currentColor"');
     html = html.replace("<!--ECHO_MARK-->", svg);
   }
   writeFileSync(join(appDir, "startup.html"), html);
@@ -104,10 +103,10 @@ async function buildApp() {
   };
   for (const [name, src] of Object.entries(icons)) if (src) copyFileSync(src, join(appDir, "assets", name));
 
-  // Fonts for the startup screen (Archivo and JetBrains Mono, SIL Open Font Licence).
+  // Fonts for the startup screen (Anybody and Hanken Grotesk, SIL Open Font Licence).
   const fonts: [string, string[]][] = [
-    ["archivo.woff2", ["website/assets/fonts/archivo-latin-wdth.woff2", "apps/web/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2"]],
-    ["jetbrains-mono.woff2", ["website/assets/fonts/jetbrains-mono-latin-wght.woff2", "apps/web/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2"]],
+    ["anybody.woff2", ["website/assets/fonts/anybody-latin-wdth.woff2", "apps/web/node_modules/@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2"]],
+    ["hanken-grotesk.woff2", ["website/assets/fonts/hanken-grotesk-latin-wght.woff2", "apps/web/node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2"]],
   ];
   for (const [name, candidates] of fonts) {
     const src = candidates.map((c) => join(repo, c)).find((p) => existsSync(p));

@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 import Link from "next/link";
-import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource-variable/jetbrains-mono/wght.css";
+import "@fontsource-variable/anybody/wdth.css";
+import "@fontsource-variable/hanken-grotesk/wght.css";
 import "./globals.css";
 import { EchoMark } from "./icons";
 import { Nav } from "./nav";
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfaf6" },
-    { media: "(prefers-color-scheme: dark)", color: "#181914" },
+    { media: "(prefers-color-scheme: light)", color: "#0e3b2c" },
+    { media: "(prefers-color-scheme: dark)", color: "#061d16" },
   ],
 };
 
@@ -31,10 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <aside className="sidebar">
             <Link href="/" className="brandmark" aria-label="Echo home">
               <EchoMark />
-              <span>
-                <span className="wordmark">Echo</span>
-                <span className="micro">Local · 127.0.0.1</span>
-              </span>
+              <span className="wordmark">echo</span>
             </Link>
             <Nav />
             <Suspense fallback={<SystemPending />}>

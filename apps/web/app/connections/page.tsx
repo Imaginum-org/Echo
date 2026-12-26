@@ -66,7 +66,7 @@ export default async function ConnectionsPage({ searchParams }: { searchParams: 
       </div>
 
       <section className="panel">
-        <CardHead title="Replies and community bots" code="RX">
+        <CardHead title="Replies and community bots">
           Where Echo listens for people who write to you.
         </CardHead>
         <div className="list">
@@ -99,12 +99,9 @@ export default async function ConnectionsPage({ searchParams }: { searchParams: 
 
       <h2>Publishing</h2>
       <div className="conn-grid">
-        {res.data.list.map(({ platform, ok, max, needsImage }, i) => (
+        {res.data.list.map(({ platform, ok, max, needsImage }) => (
           <div key={platform} className="panel conn">
             <div className="top">
-              <span className="port-no" aria-hidden="true">
-                P{String(i + 1).padStart(2, "0")}
-              </span>
               <PlatformBadge platform={platform} />
               <Status ok={ok} />
             </div>

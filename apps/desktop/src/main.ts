@@ -365,7 +365,7 @@ function createWindow() {
     minHeight: 560,
     show: false,
     title: "Echo",
-    backgroundColor: dark ? "#0F100D" : "#F2F0EA",
+    backgroundColor: dark ? "#0A2A20" : "#F3F7F4",
     icon: icon(process.platform === "win32" ? "echo-app.ico" : "echo-app.png") ?? icon("echo-app.png"),
     autoHideMenuBar: true,
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: true },

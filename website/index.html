@@ -3,737 +3,433 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Echo: posts out on time, from your own material</title>
+  <title>Echo: say it once, post it everywhere</title>
   <meta name="description" content="Echo is a free, self-hosted AI social media manager. It writes posts from your own material, publishes them to nine platforms on your schedule, answers the people who write to you and learns what works. Download it for Windows.">
-  <meta name="theme-color" content="#F2F0EA" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0F100D" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="favicon.ico?v=2" sizes="16x16 24x24 32x32 48x48">
-  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#FFB3D1">
+  <link rel="icon" href="favicon.ico?v=3" sizes="16x16 24x24 32x32 48x48">
+  <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Echo: every post leaves on time">
+  <meta property="og:title" content="Echo: say it once, post it everywhere">
   <meta property="og:description" content="A free, self-hosted AI social media manager. Writes from your own material, publishes on your schedule, answers the people who write to you.">
   <meta property="og:image" content="assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="assets/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/anybody-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script src="main.js" defer></script>
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- Round things seen from above. Their colours come from the poster they sit on. -->
+    <symbol id="cup" viewBox="0 0 200 200">
+      <circle cx="104" cy="106" r="92" fill="var(--c-shadow)"/>
+      <circle cx="98" cy="98" r="92" fill="var(--c-saucer)"/>
+      <circle cx="98" cy="98" r="70" fill="var(--c-ring)"/>
+      <path d="M134 116 183 137a13 13 0 0 1-10 24L124 140Z" fill="var(--c-cup)"/>
+      <circle cx="98" cy="98" r="55" fill="var(--c-cup)"/>
+      <circle cx="98" cy="98" r="45" fill="#8a4b2a"/>
+      <path d="M98 53a45 45 0 0 0-45 45c0 5 .8 9.5 2.3 14A45 45 0 0 1 112 55.3 45 45 0 0 0 98 53Z" fill="#6e391e"/>
+      <path d="M98 127C82 115 74 106 74 95c0-8 6-14 13-14 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 6 13 14 0 11-8 20-24 32Z" fill="#ffe7d2"/>
+    </symbol>
+    <symbol id="loaf" viewBox="0 0 200 200">
+      <circle cx="104" cy="106" r="92" fill="var(--c-shadow)"/>
+      <circle cx="98" cy="98" r="92" fill="var(--c-saucer)"/>
+      <circle cx="98" cy="98" r="78" fill="var(--c-ring)"/>
+      <circle cx="98" cy="98" r="66" fill="#b5652f"/>
+      <path d="M98 32a66 66 0 0 0-66 66c0 9 1.8 17.5 5 25.2A66 66 0 0 1 123.2 37 65.6 65.6 0 0 0 98 32Z" fill="#cf8a4e"/>
+      <path d="M62 70c17 14 25 36 21 66M91 56c16 19 22 52 12 88M122 60c10 19 12 45 3 73" fill="none" stroke="#ffe7d2" stroke-width="8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="wheel" viewBox="0 0 200 200">
+      <path fill="var(--c-saucer)" fill-rule="evenodd" d="M100 6a94 94 0 1 0 0 188 94 94 0 0 0 0-188Zm0 22a72 72 0 1 1 0 144 72 72 0 0 1 0-144Z"/>
+      <circle cx="100" cy="100" r="69" fill="none" stroke="currentColor" stroke-width="6"/>
+      <path stroke="currentColor" stroke-width="3" d="M100 32v136M32 100h136M52 52l96 96M148 52l-96 96M74 37l52 126M126 37 74 163M37 74l126 52M163 74 37 126"/>
+      <circle cx="100" cy="100" r="16" fill="currentColor"/>
+      <circle cx="100" cy="100" r="6" fill="var(--c-saucer)"/>
+    </symbol>
+    <symbol id="flower" viewBox="0 0 200 200">
+      <g fill="var(--c-saucer)"><ellipse id="petal" cx="100" cy="46" rx="24" ry="42"/><use href="#petal" transform="rotate(45 100 100)"/><use href="#petal" transform="rotate(90 100 100)"/><use href="#petal" transform="rotate(135 100 100)"/><use href="#petal" transform="rotate(180 100 100)"/><use href="#petal" transform="rotate(225 100 100)"/><use href="#petal" transform="rotate(270 100 100)"/><use href="#petal" transform="rotate(315 100 100)"/></g>
+      <g fill="var(--c-ring)" transform="rotate(22.5 100 100) translate(27 27) scale(.73)"><use href="#petal"/><use href="#petal" transform="rotate(45 100 100)"/><use href="#petal" transform="rotate(90 100 100)"/><use href="#petal" transform="rotate(135 100 100)"/><use href="#petal" transform="rotate(180 100 100)"/><use href="#petal" transform="rotate(225 100 100)"/><use href="#petal" transform="rotate(270 100 100)"/><use href="#petal" transform="rotate(315 100 100)"/></g>
+      <circle cx="100" cy="100" r="29" fill="#8a4b2a"/><circle cx="100" cy="100" r="17" fill="#6e391e"/>
+    </symbol>
+    <!-- Small things for the week's posts: --a is the main colour, --b the second. -->
+    <symbol id="bag" viewBox="0 0 120 150">
+      <path d="M12 34 26 4h68l14 30v112H12Z" fill="var(--a)"/><path d="M26 4h68l14 30H12Z" fill="var(--b)"/>
+      <circle cx="60" cy="90" r="30" fill="var(--b)"/><ellipse cx="60" cy="90" rx="13" ry="19" transform="rotate(28 60 90)" fill="#8a4b2a"/><path d="M69 74c-3 9-15 13-18 32" fill="none" stroke="var(--b)" stroke-width="4"/>
+    </symbol>
+    <symbol id="scale" viewBox="0 0 170 140">
+      <path d="M50 14h62v26a31 31 0 0 1-62 0Z" fill="var(--b)"/><path d="M112 22h12a10 10 0 0 1 0 22h-13" fill="none" stroke="var(--b)" stroke-width="7"/>
+      <path d="M14 76h142v12H14z" fill="var(--b)"/><path d="M4 92h162v42H4z" fill="var(--a)"/><path d="M56 101h58v24H56z" fill="var(--b)"/>
+      <text x="85" y="120" text-anchor="middle" font-family="Anybody, sans-serif" font-weight="800" font-size="20" fill="#0e3b2c">18 g</text>
+    </symbol>
+    <symbol id="ask" viewBox="0 0 150 124">
+      <path d="M4 4h142v86H70L38 120V90H4Z" fill="var(--a)"/>
+      <text x="75" y="70" text-anchor="middle" font-family="Anybody, sans-serif" font-weight="900" font-size="66" fill="var(--b)">?</text>
+    </symbol>
+    <symbol id="env" viewBox="0 0 160 110">
+      <path d="M2 2h156v106H2z" fill="var(--a)"/><path d="M2 2h156L80 66Z" fill="var(--b)"/>
+    </symbol>
+    <symbol id="beans" viewBox="0 0 170 130">
+      <g id="bean"><ellipse cx="46" cy="44" rx="28" ry="40" transform="rotate(-32 46 44)" fill="#8a4b2a"/><path d="M26 14c5 20 34 34 40 60" fill="none" stroke="#6e391e" stroke-width="7"/></g>
+      <use href="#bean" transform="rotate(78 100 60) translate(4 -18)"/><use href="#bean" transform="translate(50 46)"/>
+    </symbol>
+    <symbol id="echo" viewBox="0 0 64 64"><path fill="currentColor" d="M10 8H48V16H18V28H38V36H18V48H28V56H10ZM31.5 32a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM21.5 52a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM41.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/></symbol>
+    <!-- Platform logos from Simple Icons (CC0). The marks belong to their owners. -->
+    <symbol id="logo-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+    <symbol id="logo-telegram" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+    <symbol id="logo-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
+    <symbol id="logo-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+    <symbol id="logo-threads" viewBox="0 0 24 24"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></symbol>
+    <symbol id="logo-youtubeshorts" viewBox="0 0 24 24"><path fill="currentColor" d="m18.931 9.99-1.441-.601 1.717-.913a4.48 4.48 0 0 0 1.874-6.078 4.506 4.506 0 0 0-6.09-1.874L4.792 5.929a4.504 4.504 0 0 0-2.402 4.193 4.521 4.521 0 0 0 2.666 3.904c.036.012 1.442.6 1.442.6l-1.706.901a4.51 4.51 0 0 0-2.369 3.967A4.528 4.528 0 0 0 6.93 24c.725 0 1.437-.174 2.08-.508l10.21-5.406a4.494 4.494 0 0 0 2.39-4.192 4.525 4.525 0 0 0-2.678-3.904ZM9.597 15.19V8.824l6.007 3.184z"/></symbol>
+    <symbol id="logo-bluesky" viewBox="0 0 24 24"><path fill="currentColor" d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></symbol>
+    <symbol id="logo-mastodon" viewBox="0 0 24 24"><path fill="currentColor" d="M23.268 5.313c-.35-2.578-2.617-4.61-5.304-5.004C17.51.242 15.792 0 11.813 0h-.03c-3.98 0-4.835.242-5.288.309C3.882.692 1.496 2.518.917 5.127.64 6.412.61 7.837.661 9.143c.074 1.874.088 3.745.26 5.611.118 1.24.325 2.47.62 3.68.55 2.237 2.777 4.098 4.96 4.857 2.336.792 4.849.923 7.256.38.265-.061.527-.132.786-.213.585-.184 1.27-.39 1.774-.753a.057.057 0 0 0 .023-.043v-1.809a.052.052 0 0 0-.02-.041.053.053 0 0 0-.046-.01 20.282 20.282 0 0 1-4.709.545c-2.73 0-3.463-1.284-3.674-1.818a5.593 5.593 0 0 1-.319-1.433.053.053 0 0 1 .066-.054c1.517.363 3.072.546 4.632.546.376 0 .75 0 1.125-.01 1.57-.044 3.224-.124 4.768-.422.038-.008.077-.015.11-.024 2.435-.464 4.753-1.92 4.989-5.604.008-.145.03-1.52.03-1.67.002-.512.167-3.63-.024-5.545zm-3.748 9.195h-2.561V8.29c0-1.309-.55-1.976-1.67-1.976-1.23 0-1.846.79-1.846 2.35v3.403h-2.546V8.663c0-1.56-.617-2.35-1.848-2.35-1.112 0-1.668.668-1.67 1.977v6.218H4.822V8.102c0-1.31.337-2.35 1.011-3.12.696-.77 1.608-1.164 2.74-1.164 1.311 0 2.302.5 2.962 1.498l.638 1.06.638-1.06c.66-.999 1.65-1.498 2.96-1.498 1.13 0 2.043.395 2.74 1.164.675.77 1.012 1.81 1.012 3.12z"/></symbol>
+    <symbol id="logo-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+    <symbol id="logo-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
+    <symbol id="logo-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="logo-reddit" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></symbol>
+    <symbol id="logo-email" viewBox="0 0 24 24"><path fill="currentColor" d="M1 4h22v2.2l-11 7-11-7V4Zm0 4.6 11 7 11-7V20H1V8.6Z"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12.5 5.5 5.5L20 6.5" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+  </svg>
+
   <header class="site-header">
-    <div class="wrap">
+    <div class="in">
       <a class="brand" href="./" aria-label="Echo home">
-        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 8H48V16H18V28H38V36H18V48H28V56H10ZM31.5 32a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM21.5 52a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/><path class="node" d="M41.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/></svg>
+        <svg aria-hidden="true" focusable="false"><use href="#echo"/></svg>
         <span class="wordmark">echo</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main">
-        <a href="#line"><span class="n">01</span>How it runs</a>
-        <a href="#autopilot"><span class="n">02</span>Autopilot</a>
-        <a href="#modules"><span class="n">03</span>Features</a>
-        <a href="#download"><span class="n">05</span>Download</a>
-        <a href="#faq"><span class="n">06</span>FAQ</a>
-        <a href="get-started.html"><span class="n">&rarr;</span>Setup guide</a>
+        <a href="#how">How it works</a>
+        <a href="#screens">The app</a>
+        <a href="#autopilot">Autopilot</a>
+        <a href="#faq">Questions</a>
+        <a href="get-started.html">Setup guide</a>
       </nav>
-      <div class="header-end">
-        <span class="clock" aria-hidden="true"><span class="led ok round live"></span>LOCAL <span class="t" data-clock>--:--:--</span></span>
-        <a class="btn signal small" href="#download">Download<span class="long">&nbsp;for Windows</span></a>
-        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
-          <span class="sr-only">Menu</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
-        </button>
-      </div>
+      <a class="btn" href="#download"><span>Download<span class="long"> for Windows</span></span></a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
     </div>
   </header>
 
   <main id="main">
-    <!-- 00 · Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap">
-        <p class="hero-tag label"><span>Self-hosted social media manager</span><span class="rule" aria-hidden="true"></span><span>Runs on your PC</span></p>
-        <h1 id="hero-title" class="display">Every post <br class="br-wide">leaves on time<span class="stop">.</span></h1>
-        <div class="hero-grid">
-        <div>
-          <p class="lead">Echo writes posts from your own material, in your voice, and sends them to nine platforms on your schedule. It answers the people who write to you and learns what works. It runs on your computer, and it's free.</p>
-          <div class="cta-block">
-            <div>
-              <a class="btn signal big" href="https://github.com/Imaginum-org/Echo/releases/latest/download/Echo-Setup-x64.exe">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
-                Download for Windows
-              </a>
-              <p class="cta-meta">Free · Windows 10 and 11 · 64-bit</p>
+    <section class="hero pink" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span>Say it once.</span> <span>Post it</span> <span>everywhere.</span></h1>
+          <p class="lead">Echo is a free social media manager for your own computer. It writes posts from what you already know, publishes them for you, and answers the people who write back.</p>
+          <ul class="posts-to" aria-label="Echo posts to"><li class="an pop" style="--t:0.50s" title="Instagram"><i class="logo l-instagram" aria-hidden="true"><svg><use href="#logo-instagram"/></svg></i><span class="sr-only">Instagram</span></li><li class="an pop" style="--t:0.57s" title="Telegram"><i class="logo l-telegram" aria-hidden="true"><svg><use href="#logo-telegram"/></svg></i><span class="sr-only">Telegram</span></li><li class="an pop" style="--t:0.64s" title="Facebook"><i class="logo l-facebook" aria-hidden="true"><svg><use href="#logo-facebook"/></svg></i><span class="sr-only">Facebook</span></li><li class="an pop" style="--t:0.71s" title="LinkedIn"><i class="logo l-linkedin" aria-hidden="true"><svg><use href="#logo-linkedin"/></svg></i><span class="sr-only">LinkedIn</span></li><li class="an pop" style="--t:0.78s" title="Threads"><i class="logo l-threads" aria-hidden="true"><svg><use href="#logo-threads"/></svg></i><span class="sr-only">Threads</span></li><li class="an pop" style="--t:0.85s" title="YouTube Shorts"><i class="logo l-youtubeshorts" aria-hidden="true"><svg><use href="#logo-youtubeshorts"/></svg></i><span class="sr-only">YouTube Shorts</span></li><li class="an pop" style="--t:0.92s" title="Bluesky"><i class="logo l-bluesky" aria-hidden="true"><svg><use href="#logo-bluesky"/></svg></i><span class="sr-only">Bluesky</span></li><li class="an pop" style="--t:0.99s" title="Mastodon"><i class="logo l-mastodon" aria-hidden="true"><svg><use href="#logo-mastodon"/></svg></i><span class="sr-only">Mastodon</span></li><li class="an pop" style="--t:1.06s" title="Discord"><i class="logo l-discord" aria-hidden="true"><svg><use href="#logo-discord"/></svg></i><span class="sr-only">Discord</span></li></ul>
+          <div>
+            <a class="btn big-btn" href="https://github.com/Imaginum-org/Echo/releases/latest/download/Echo-Setup-x64.exe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+              Download for Windows
+            </a>
+            <p class="cta-meta">Free for Windows 10 and 11. On a Mac or Linux, <a href="get-started.html#source">run it from source</a>.</p>
+          </div>
+        </div>
+
+        <div class="stage" data-loop>
+          <div class="try">
+            <label for="try-line">Say it once, here</label>
+            <div class="try-row">
+              <input id="try-line" type="text" maxlength="42" value="Roasted on Tuesday" autocomplete="off" spellcheck="false">
+              <button class="motion" type="button" hidden aria-pressed="false">Pause motion</button>
             </div>
-            <ul class="os-soon" aria-label="Other systems">
-              <li><span class="led wait"></span><span class="os">macOS</span><span class="st">Coming soon</span></li>
-              <li><span class="led wait"></span><span class="os">Linux</span><span class="st">Coming soon</span></li>
+          </div>
+          <div class="wall" data-wall role="img" aria-label="Four posters with the same line, each in a different post size: YouTube Shorts, LinkedIn, Bluesky and Instagram.">
+            <figure class="sheet green p-tall" style="--c-shadow:#092a1f;--c-saucer:#ffb3d1;--c-ring:#f59cc0;--c-cup:#fff">
+              <svg class="cup"><use href="#cup"/></svg>
+              <p class="fit"><span style="font-size:32.54cqw;font-stretch:54.9%">Roasted</span><span style="font-size:32.54cqw;font-stretch:150%">on</span><span style="font-size:32.54cqw;font-stretch:54.9%">Tuesday</span></p>
+              <figcaption><i class="logo l-youtubeshorts" aria-hidden="true"><svg><use href="#logo-youtubeshorts"/></svg></i>YouTube Shorts</figcaption>
+            </figure>
+            <figure class="sheet marigold p-wide" style="--c-shadow:#eda900;--c-saucer:#fff;--c-ring:#f0eee6;--c-cup:#0e3b2c">
+              <svg class="cup"><use href="#cup"/></svg>
+              <p class="fit"><span style="font-size:16.7cqw;font-stretch:70.3%">Roasted</span><span style="font-size:16.7cqw;font-stretch:150%">on</span><span style="font-size:16.7cqw;font-stretch:70.2%">Tuesday</span></p>
+              <figcaption><i class="logo l-linkedin" aria-hidden="true"><svg><use href="#logo-linkedin"/></svg></i>LinkedIn</figcaption>
+            </figure>
+            <figure class="sheet sky p-square" style="--c-shadow:#74b2e2;--c-saucer:#0e3b2c;--c-ring:#17513d;--c-cup:#ffb3d1">
+              <svg class="cup"><use href="#cup"/></svg>
+              <p class="fit"><span style="font-size:26.3cqw;font-stretch:50%">Roasted on</span><span style="font-size:28.62cqw;font-stretch:63.5%">Tuesday</span></p>
+              <figcaption><i class="logo l-bluesky" aria-hidden="true"><svg><use href="#logo-bluesky"/></svg></i>Bluesky</figcaption>
+            </figure>
+            <figure class="sheet white p-port" style="--c-shadow:#e3ebe6;--c-saucer:#ffc21a;--c-ring:#f5b400;--c-cup:#fff">
+              <svg class="cup"><use href="#cup"/></svg>
+              <p class="fit"><span style="font-size:25.84cqw;font-stretch:69%">Roasted</span><span style="font-size:25.84cqw;font-stretch:150%">on</span><span style="font-size:25.84cqw;font-stretch:68.9%">Tuesday</span></p>
+              <figcaption><i class="logo l-instagram" aria-hidden="true"><svg><use href="#logo-instagram"/></svg></i>Instagram</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="run green" aria-label="Where Echo posts" data-loop>
+      <ul class="names"><li><i class="logo l-bluesky" aria-hidden="true"><svg><use href="#logo-bluesky"/></svg></i>Bluesky</li><li><i class="logo l-instagram" aria-hidden="true"><svg><use href="#logo-instagram"/></svg></i>Instagram</li><li><i class="logo l-linkedin" aria-hidden="true"><svg><use href="#logo-linkedin"/></svg></i>LinkedIn</li><li><i class="logo l-threads" aria-hidden="true"><svg><use href="#logo-threads"/></svg></i>Threads</li><li><i class="logo l-youtubeshorts" aria-hidden="true"><svg><use href="#logo-youtubeshorts"/></svg></i>YouTube Shorts</li></ul>
+      <ul class="names back"><li><i class="logo l-facebook" aria-hidden="true"><svg><use href="#logo-facebook"/></svg></i>Facebook Pages</li><li><i class="logo l-mastodon" aria-hidden="true"><svg><use href="#logo-mastodon"/></svg></i>Mastodon</li><li><i class="logo l-telegram" aria-hidden="true"><svg><use href="#logo-telegram"/></svg></i>Telegram</li><li><i class="logo l-discord" aria-hidden="true"><svg><use href="#logo-discord"/></svg></i>Discord</li><li><i class="logo l-email" aria-hidden="true"><svg><use href="#logo-email"/></svg></i>Email</li></ul>
+    </section>
+
+    <section id="how" class="story" aria-label="How Echo works, following one post">
+      <article class="step white" data-scene>
+        <div class="step-copy">
+          <h2>Tell it what you know.</h2>
+          <p class="lead">Your website, your notes, your price list. Echo reads them and keeps the facts.</p>
+        </div>
+        <div class="scene s-know" role="img" aria-label="A website page, a note and a workshop card with one fact highlighted in each. The three facts are copied into a list called What Echo knows.">
+          <div class="paper site mist an paste">
+            <div class="photo sky" style="--c-shadow:#74b2e2;--c-saucer:#0e3b2c;--c-ring:#17513d;--c-cup:#ffb3d1"><svg><use href="#cup"/></svg><svg class="p2" style="--c-saucer:#fff;--c-ring:#f0eee6;--c-cup:#ffc21a"><use href="#cup"/></svg></div>
+            <div class="pad"><p class="src">Your website</p><i class="ln" style="--w:88%"></i><i class="ln" style="--w:64%"></i>
+              <p class="fact"><mark class="an" style="--t:.9s">We roast five kilos at a time, every Tuesday.</mark></p>
+              <i class="ln" style="--w:94%"></i><i class="ln" style="--w:46%"></i></div>
+          </div>
+          <div class="paper note marigold an paste" style="--t:.15s"><p class="src">Your notes</p><p class="fact"><mark class="an" style="--t:1.5s">Nothing sits on the shelf longer than a week.</mark></p></div>
+          <div class="paper card pink an paste" style="--t:.3s"><p class="src">Workshop page</p><p class="fact"><mark class="an" style="--t:2.1s">Saturdays at 10. Six seats.</mark></p></div>
+          <div class="paper knows green an rise" style="--t:.45s"><p class="src"><svg><use href="#echo"/></svg>What Echo knows</p>
+            <ul><li class="an slide" style="--t:1.3s">Roast day is Tuesday, 5 kg a batch</li><li class="an slide" style="--t:1.9s">Beans leave within a week</li><li class="an slide" style="--t:2.5s">Workshop: Saturday, 10:00, 6 seats</li></ul></div>
+        </div>
+      </article>
+
+      <article class="step marigold" data-scene>
+        <div class="step-copy">
+          <h2>It writes. Then it checks itself.</h2>
+          <p class="lead">A claim that isn't in your material never just goes out. Echo rewrites it, or asks you.</p>
+        </div>
+        <div class="scene s-write" role="img" aria-label="A draft post. Two phrases are matched to your website and notes. The words Best in town are not in your material, so they are struck out and fall off the page.">
+          <div class="draft white an paste">
+            <p class="text" data-words>Tuesday is roast day. <mark class="m-site">Five kilos at a time,</mark> so every bag on our shelf was <mark class="m-note">roasted this week.</mark> <s>Best in town.</s></p>
+            <p class="legend"><span class="an fade-in" style="--t:2.1s"><i class="sky"></i>On your website</span><span class="an fade-in" style="--t:2.4s"><i class="pink"></i>In your notes</span><span class="an fade-in" style="--t:2.8s"><i class="red"></i>Nowhere. Out it goes.</span></p>
+          </div>
+          <ul class="checks">
+            <li style="--t:3.1s">Length<svg><use href="#tick"/></svg></li><li style="--t:3.3s">Banned words<svg><use href="#tick"/></svg></li><li style="--t:3.5s">Hashtags<svg><use href="#tick"/></svg></li><li style="--t:4.1s">Facts<svg><use href="#tick"/></svg></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="step pink phone-step" data-scene>
+        <div class="step-copy">
+          <h2>You tap yes.</h2>
+          <p class="lead">Drafts reach your phone on Telegram. Approve, reject, or send back better words.</p>
+        </div>
+        <div class="scene s-phone" role="img" aria-label="A phone showing a draft in Telegram with Approve, Edit and Reject buttons. A tap on Approve, and the post goes up on Bluesky at 09:00.">
+          <div class="phone an up">
+            <div class="screen">
+              <p class="ph-head"><svg><use href="#echo"/></svg>Echo<small>on Telegram</small><i class="logo l-telegram" aria-hidden="true"><svg><use href="#logo-telegram"/></svg></i></p>
+              <div class="msg an pop" style="--t:.7s"><small><i class="logo l-bluesky" aria-hidden="true"><svg><use href="#logo-bluesky"/></svg></i>Bluesky, Tuesday 09:00</small>Tuesday is roast day. Five kilos at a time, so every bag on our shelf was roasted this week.</div>
+              <div class="keys"><span class="yes an pop" style="--t:.95s">Approve<i class="tap"></i></span><span class="an pop" style="--t:1.05s">Edit</span><span class="an pop" style="--t:1.15s">Reject</span></div>
+              <div class="msg said an pop" style="--t:2.3s"><svg><use href="#tick"/></svg>Approved. Goes out at 09:00.</div>
+            </div>
+          </div>
+          <div class="posted sky an paste" style="--t:3s;--c-shadow:#74b2e2;--c-saucer:#0e3b2c;--c-ring:#17513d;--c-cup:#ffb3d1">
+            <b><span>Tuesday</span><span>is roast</span><span>day</span></b>
+            <svg><use href="#cup"/></svg>
+            <small><i class="logo l-bluesky" aria-hidden="true"><svg><use href="#logo-bluesky"/></svg></i>Up at 09:00</small>
+          </div>
+        </div>
+      </article>
+
+      <article class="step sky wide" data-scene>
+        <div class="step-copy">
+          <h2>It goes up on time, all week.</h2>
+          <p class="lead">You set the days and hours. Echo rotates your topics and cuts each post to fit where it's going.</p>
+        </div>
+        <div class="week">
+          <ol>
+            <li style="--d:0"><span class="d">Mon</span>
+              <div class="slip wide"><div class="mini pink" style="--a:#0e3b2c;--b:#ffc21a"><b>New batch is in</b><svg class="i-bag"><use href="#bag"/></svg></div><span class="at"><i class="logo l-telegram" aria-hidden="true"><svg><use href="#logo-telegram"/></svg></i><time>18:00</time><span>Telegram</span></span></div></li>
+            <li style="--d:1"><span class="d">Tue</span>
+              <div class="slip sq"><div class="mini sky" style="--c-shadow:#74b2e2;--c-saucer:#0e3b2c;--c-ring:#17513d;--c-cup:#ffb3d1"><b>Tuesday is roast day</b><svg class="i-cup"><use href="#cup"/></svg></div><span class="at"><i class="logo l-bluesky" aria-hidden="true"><svg><use href="#logo-bluesky"/></svg></i><time>09:00</time><span>Bluesky</span></span></div></li>
+            <li style="--d:2"><span class="d">Wed</span>
+              <div class="slip port"><div class="mini marigold"><b>What's in the bag</b><svg class="i-beans"><use href="#beans"/></svg></div><span class="at"><i class="logo l-instagram" aria-hidden="true"><svg><use href="#logo-instagram"/></svg></i><time>19:00</time><span>Instagram</span></span></div></li>
+            <li style="--d:3"><span class="d">Thu</span>
+              <div class="slip wide"><div class="mini green" style="--a:#ffb3d1;--b:#fff"><b>Why we weigh</b><svg class="i-scale"><use href="#scale"/></svg></div><span class="at"><i class="logo l-linkedin" aria-hidden="true"><svg><use href="#logo-linkedin"/></svg></i><time>12:30</time><span>LinkedIn</span></span></div>
+              <div class="slip wide"><div class="mini sky" style="--a:#fff;--b:#0e3b2c"><b>You asked</b><svg class="i-ask"><use href="#ask"/></svg></div><span class="at"><i class="logo l-mastodon" aria-hidden="true"><svg><use href="#logo-mastodon"/></svg></i><time>17:00</time><span>Mastodon</span></span></div></li>
+            <li style="--d:4"><span class="d">Fri</span>
+              <div class="slip tall"><div class="mini green" style="--c-shadow:#092a1f;--c-saucer:#ffc21a;--c-ring:#f5b400;--c-cup:#fff"><b>Decaf in 60 seconds</b><svg class="i-cup"><use href="#cup"/></svg></div><span class="at"><i class="logo l-youtubeshorts" aria-hidden="true"><svg><use href="#logo-youtubeshorts"/></svg></i><time>14:00</time><span>YouTube Shorts</span></span></div></li>
+            <li style="--d:5"><span class="d">Sat</span>
+              <div class="slip port"><div class="mini pink" style="--c-shadow:#f39abf;--c-saucer:#fff;--c-ring:#ffe3ee;--c-cup:#ffc21a"><b>Latte art, take two</b><svg class="i-cup"><use href="#cup"/></svg></div><span class="at"><i class="logo l-instagram" aria-hidden="true"><svg><use href="#logo-instagram"/></svg></i><time>10:00</time><span>Instagram</span></span></div></li>
+            <li style="--d:6"><span class="d">Sun</span>
+              <div class="slip wide"><div class="mini marigold" style="--a:#fff;--b:#ffb3d1"><b>Roastery news</b><svg class="i-env"><use href="#env"/></svg></div><span class="at"><i class="logo l-email" aria-hidden="true"><svg><use href="#logo-email"/></svg></i><time>08:00</time><span>Newsletter</span></span></div></li>
+          </ol>
+          <p class="small">An example week for a small coffee roaster.</p>
+        </div>
+      </article>
+
+      <article class="step green" data-scene>
+        <div class="step-copy">
+          <h2>Then it learns what works.</h2>
+          <p class="lead">Likes and replies come back. Echo leans toward the topics people answer, and suggests better times.</p>
+        </div>
+        <div class="scene s-learn" role="img" aria-label="Example: replies per Bluesky post by posting time. Posts at 09:00 get 4.0 replies, 12:00 gets 2.9, 08:00 gets 2.1 and 17:00 gets 1.5. Echo suggests moving Thursday's post to 09:00.">
+          <div class="chart white">
+            <p class="src"><i class="logo l-bluesky" aria-hidden="true"><svg><use href="#logo-bluesky"/></svg></i>Replies per Bluesky post, by hour (example)</p>
+            <ul class="cols">
+              <li style="--v:52%;--t:.3s"><b>2.1</b><i></i><span>08:00</span></li>
+              <li class="top" style="--v:100%;--t:.45s"><b>4.0</b><i></i><span>09:00</span></li>
+              <li style="--v:72%;--t:.6s"><b>2.9</b><i></i><span>12:00</span></li>
+              <li style="--v:37%;--t:.75s"><b>1.5</b><i></i><span>17:00</span></li>
             </ul>
           </div>
-          <p class="hero-source">Developer? Run Echo from source on Windows, macOS or Linux. <a class="text-link" href="get-started.html#source">Run from source</a></p>
-        </div>
-
-        <div class="board-wrap">
-          <div class="board" data-board>
-            <div class="board-top">
-              <span class="board-title">
-                <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 8H48V16H18V28H38V36H18V48H28V56H10ZM31.5 32a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM21.5 52a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM41.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/></svg>
-                Departures
-              </span>
-              <span class="board-meta"><span class="q">Example queue</span><span>Local <span class="t" data-board-clock>09:24</span></span></span>
-            </div>
-            <table>
-              <caption class="sr-only">An example queue: the next six posts, with their time, platform, subject and status.</caption>
-              <thead>
-                <tr><th scope="col">Time</th><th scope="col">To</th><th scope="col">Status</th></tr>
-              </thead>
-              <tbody data-board-rows>
-                <tr>
-                  <td class="time"><span class="flaps" data-flap="5">09:00</span></td>
-                  <td><span class="to">Bluesky</span><span class="what">Spring menu is live</span></td>
-                  <td class="status st-sent"><span class="status-in"><span class="led"></span><span class="flaps sm status-flaps" data-flap="9">SENT</span><span class="status-text">Sent</span></span></td>
-                </tr>
-                <tr>
-                  <td class="time"><span class="flaps" data-flap="5">09:30</span></td>
-                  <td><span class="to">LinkedIn</span><span class="what">How we roast in small batches</span></td>
-                  <td class="status st-ontime"><span class="status-in"><span class="led"></span><span class="flaps sm status-flaps" data-flap="9">ON TIME</span><span class="status-text">On time</span></span></td>
-                </tr>
-                <tr>
-                  <td class="time"><span class="flaps" data-flap="5">11:00</span></td>
-                  <td><span class="to">Instagram</span><span class="what">Behind the counter</span></td>
-                  <td class="status st-review"><span class="status-in"><span class="led"></span><span class="flaps sm status-flaps" data-flap="9">IN REVIEW</span><span class="status-text">In review</span></span></td>
-                </tr>
-                <tr>
-                  <td class="time"><span class="flaps" data-flap="5">12:15</span></td>
-                  <td><span class="to">Mastodon</span><span class="what">Your questions, answered</span></td>
-                  <td class="status st-ontime"><span class="status-in"><span class="led"></span><span class="flaps sm status-flaps" data-flap="9">ON TIME</span><span class="status-text">On time</span></span></td>
-                </tr>
-                <tr>
-                  <td class="time"><span class="flaps" data-flap="5">14:00</span></td>
-                  <td><span class="to">YouTube Shorts</span><span class="what">Decaf in 60 seconds</span></td>
-                  <td class="status st-ontime"><span class="status-in"><span class="led"></span><span class="flaps sm status-flaps" data-flap="9">ON TIME</span><span class="status-text">On time</span></span></td>
-                </tr>
-                <tr>
-                  <td class="time"><span class="flaps" data-flap="5">17:30</span></td>
-                  <td><span class="to">Threads</span><span class="what">Saturday workshop</span></td>
-                  <td class="status st-held"><span class="status-in"><span class="led"></span><span class="flaps sm status-flaps" data-flap="9">HELD</span><span class="status-text">Held</span></span></td>
-                </tr>
-              </tbody>
-            </table>
-            <div class="board-foot"><span>Autopilot: review window</span><span>Q-12</span></div>
+          <div class="backs">
+            <p class="an pop pink" style="--t:.9s">Do you ship to Goa?</p>
+            <p class="an pop sky" style="--t:1.2s">Which grinder should I get?</p>
+            <p class="an pop white" style="--t:1.5s">Saving two seats for Saturday!</p>
           </div>
+          <div class="move marigold an rise" style="--t:2.1s"><p>Move Thursday's post from 12:00 to 09:00?</p><span class="keys"><span class="yes">Apply</span><span>Not now</span></span></div>
         </div>
+      </article>
+    </section>
+
+    <section class="screens pink" id="screens" aria-labelledby="screens-title" data-scene>
+      <div class="screens-copy">
+        <h2 id="screens-title">And this is the app.</h2>
+        <div class="tabs" role="tablist" aria-label="Echo screens">
+          <button type="button" role="tab" id="tab-queue" aria-controls="view-queue" aria-selected="true"><b>Queue</b><span>What goes out, when, and what needs you.</span></button>
+          <button type="button" role="tab" id="tab-inbox" aria-controls="view-inbox" aria-selected="false"><b>Inbox</b><span>Everyone who wrote to you, with a reply ready.</span></button>
+          <button type="button" role="tab" id="tab-insights" aria-controls="view-insights" aria-selected="false"><b>Insights</b><span>What people liked, by platform, topic and hour.</span></button>
         </div>
+        <p class="small">Real screens, with sample data.</p>
+      </div>
+      <div class="views">
+        <div class="view" id="view-queue" role="tabpanel" aria-labelledby="tab-queue"><picture><source media="(max-width: 640px)" srcset="assets/screens/queue-m.webp" width="800" height="1120"><img src="assets/screens/queue.webp" width="1920" height="1230" loading="lazy" alt="Echo's queue: six upcoming posts, one that needs you, and today's posts on a timeline with Approve, Reject and Write a new draft buttons."></picture></div>
+        <div class="view" id="view-inbox" role="tabpanel" aria-labelledby="tab-inbox"><picture><source media="(max-width: 640px)" srcset="assets/screens/inbox-m.webp" width="800" height="1120"><img src="assets/screens/inbox.webp" width="1920" height="1230" loading="lazy" alt="Echo's inbox: a question from Bluesky with a suggested reply and Send now, Don't reply and Suggest a new reply buttons."></picture></div>
+        <div class="view" id="view-insights" role="tabpanel" aria-labelledby="tab-insights"><picture><source media="(max-width: 640px)" srcset="assets/screens/insights-m.webp" width="800" height="1120"><img src="assets/screens/insights.webp" width="1920" height="1230" loading="lazy" alt="Echo's insights: posts published, likes, reposts, replies and views for the last 30 days, with a table by platform."></picture></div>
       </div>
     </section>
 
-    <!-- 01 · The line -->
-    <section class="section" id="line" aria-labelledby="line-title">
-      <div class="wrap">
-        <div class="sec-head" aria-hidden="true"><span class="num">01</span><span>The line</span><span class="rule"></span><span class="meta">How Echo runs</span></div>
-        <div class="sec-top">
-          <h2 id="line-title" class="sec-title display">Material in. Posts out. Results back.</h2>
-          <p class="sec-intro">Echo is a small machine that runs on a timetable. Your pages and notes go in, checked posts go out to your platforms, and what people do with them comes back to tune the next run.</p>
+    <section id="autopilot" aria-labelledby="ap-title" data-loop>
+      <div class="band white ap-head">
+        <h2 id="ap-title">You choose how much it does alone.</h2>
+        <p class="lead">Same post, three settings. Replies follow the same rule, and anything the checks flag always waits for you.</p>
+      </div>
+      <article class="lane marigold l-manual">
+        <div><h3>Manual</h3><p>Nothing goes out until you approve it.</p></div>
+        <div class="belt" aria-hidden="true">
+          <span>Draft</span><span>Checks</span><span class="you">You tap Approve</span><span>Posted</span>
+          <div class="runner sky" style="--c-shadow:#74b2e2;--c-saucer:#0e3b2c;--c-ring:#17513d;--c-cup:#ffb3d1"><svg><use href="#cup"/></svg><i class="ok"><svg><use href="#tick"/></svg></i></div>
+          <i class="press"></i>
         </div>
+      </article>
+      <article class="lane pink l-review">
+        <div><h3>Review window</h3><p>It goes out at its time unless you say no. This is the default.</p></div>
+        <div class="belt" aria-hidden="true">
+          <span>Draft</span><span>Checks</span><span class="you">Time to say no</span><span>Posted</span>
+          <div class="runner sky" style="--c-shadow:#74b2e2;--c-saucer:#0e3b2c;--c-ring:#17513d;--c-cup:#ffb3d1"><svg><use href="#cup"/></svg><i class="ok"><svg><use href="#tick"/></svg></i></div>
+          <i class="timer"></i>
+        </div>
+      </article>
+      <article class="lane green l-auto">
+        <div><h3>Full auto</h3><p>If it passes the checks, it goes. You read about it later.</p></div>
+        <div class="belt" aria-hidden="true">
+          <span>Draft</span><span>Checks</span><span class="you none">No stop</span><span>Posted</span>
+          <div class="runner sky" style="--c-shadow:#74b2e2;--c-saucer:#0e3b2c;--c-ring:#17513d;--c-cup:#ffb3d1"><svg><use href="#cup"/></svg><i class="ok"><svg><use href="#tick"/></svg></i></div>
+        </div>
+      </article>
+    </section>
 
-        <figure class="line-diagram" style="margin:0">
-          <span class="corner tl" aria-hidden="true">Fig. 1 · Signal flow</span>
-          <span class="corner tr" aria-hidden="true">Orange: going out · Grey: coming back</span>
-          <svg class="schematic" viewBox="0 0 1200 500" role="img" aria-labelledby="fig1-title">
-            <title id="fig1-title">How Echo runs: brand brain, planner, writer and checks lead to your approval on Telegram and then to publishing on nine platforms and email. Full auto skips approval. Replies come back to the inbox, and results come back to the planner through Learn.</title>
-            <!-- wires -->
-            <path id="w-main" class="wire" d="M160 192H1094"/>
-            <path class="wire" d="M1094 84V300"/>
-            <g class="wire">
-              <path d="M1094 84H1106M1094 108H1106M1094 132H1106M1094 156H1106M1094 180H1106M1094 204H1106M1094 228H1106M1094 252H1106M1094 276H1106M1094 300H1106"/>
-            </g>
-            <path id="w-bypass" class="wire dash" d="M642 150V110H1010V150"/>
-            <path id="w-replies" class="wire back" d="M1130 310V402H896"/>
-            <path id="w-results" class="wire back" d="M1172 310V470H274V444"/>
-            <path id="w-learn" class="wire back" d="M274 360V234"/>
-            <path id="w-inbox" class="wire back" d="M826 360V234"/>
-            <path id="w-out1" d="M160 192H1094V132H1106" fill="none"/>
-            <path id="w-out2" d="M160 192H1094V252H1106" fill="none"/>
-            <path id="w-out3" d="M160 192H1094V300H1106" fill="none"/>
+    <section id="features" aria-labelledby="feat-title">
+      <div class="band mist feat-head"><h2 id="feat-title">It does the rest of the job, too.</h2></div>
+      <div class="feats">
+        <article class="feat w7 edge-l sky" data-scene>
+          <div class="copy"><h3>Answers people who write to you</h3>
+            <p>Replies, mentions and messages from Bluesky, Mastodon, Telegram and Discord, in one inbox. Echo never writes first.</p></div>
+          <div class="talk" role="group" aria-label="Example conversations">
+            <p class="them an pop" style="--t:.2s"><small><i class="logo l-mastodon" aria-hidden="true"><svg><use href="#logo-mastodon"/></svg></i>Mara, on Mastodon</small>Do you ship to Goa?</p>
+            <p class="us an pop" style="--t:1.5s"><small>Echo's reply</small>We do! Tuesday's orders usually arrive by Friday.</p>
+            <i class="typing" aria-hidden="true" style="--t:.8s"><i></i><i></i><i></i></i>
+            <p class="them an pop" style="--t:2.4s"><small><i class="logo l-telegram" aria-hidden="true"><svg><use href="#logo-telegram"/></svg></i>Dev, on Telegram</small>Is the workshop OK for beginners?</p>
+            <p class="ask an pop" style="--t:3.4s"><small>Echo asks you</small>That isn't in your material. What should I say?</p>
+          </div>
+        </article>
+        <article class="feat w5 edge-r white" data-scene data-loop>
+          <div class="copy"><h3>Turns posts into Shorts <i class="logo l-youtubeshorts" aria-hidden="true"><svg><use href="#logo-youtubeshorts"/></svg></i></h3>
+            <p>A vertical video in your colours, made on your PC and uploaded for you.</p></div>
+          <div class="shorts" role="img" aria-label="Example video: Decaf, in 60 seconds. Same beans, same roast. Come try a cup.">
+            <div class="player">
+              <div class="frame marigold" style="--c-shadow:#eda900;--c-saucer:#fff;--c-ring:#f0eee6;--c-cup:#0e3b2c"><b>Come try a cup.</b><svg class="i-cup"><use href="#cup"/></svg></div>
+              <div class="frame f2 pink"><b>Same beans. Same roast.</b><svg class="i-beans"><use href="#beans"/></svg></div>
+              <div class="frame f1 green" style="--c-shadow:#092a1f;--c-saucer:#ffb3d1;--c-ring:#f59cc0;--c-cup:#fff"><b>Decaf, in 60 seconds.</b><svg class="i-cup"><use href="#cup"/></svg></div>
+              <div class="bar"><i></i><i></i><i></i></div>
+            </div>
+            <div class="post mist"><small>Your post</small>Decaf in one line: same beans, same roast, the caffeine is washed out first.</div>
+          </div>
+        </article>
 
-            <!-- labels on wires -->
-            <text class="tag hot" x="826" y="100" text-anchor="middle">FULL AUTO SKIPS APPROVAL</text>
-            <text class="tag" x="20" y="132">IN: YOUR SITE, PAGES, NOTES</text>
-            <text class="tag" x="1106" y="62">OUT</text>
-            <text class="tag" x="1012" y="394" text-anchor="middle">REPLIES · MENTIONS · DMS</text>
-            <text class="tag" x="720" y="462" text-anchor="middle">LIKES · REPOSTS · REPLIES · VIEWS</text>
-            <text class="tag" x="286" y="302">TUNES THEMES</text>
-            <text class="tag" x="286" y="316">AND TIMES</text>
-            <text class="tag" x="838" y="302">SUGGESTED</text>
-            <text class="tag" x="838" y="316">REPLIES</text>
-
-            <!-- pulses (behind the blocks, so they pass through each stage) -->
-            <rect class="pulse" x="-5" y="-5" width="10" height="10"><animateMotion dur="7s" repeatCount="indefinite" rotate="0"><mpath href="#w-out1"/></animateMotion></rect>
-            <rect class="pulse" x="-5" y="-5" width="10" height="10"><animateMotion dur="7s" begin="2.4s" repeatCount="indefinite"><mpath href="#w-out2"/></animateMotion></rect>
-            <rect class="pulse" x="-5" y="-5" width="10" height="10"><animateMotion dur="7s" begin="4.7s" repeatCount="indefinite"><mpath href="#w-out3"/></animateMotion></rect>
-            <rect class="pulse" x="-4" y="-4" width="8" height="8"><animateMotion dur="4s" begin="1s" repeatCount="indefinite"><mpath href="#w-bypass"/></animateMotion></rect>
-            <rect class="pulse back" x="-4" y="-4" width="8" height="8"><animateMotion dur="5s" begin="0.5s" repeatCount="indefinite"><mpath href="#w-replies"/></animateMotion></rect>
-            <rect class="pulse back" x="-4" y="-4" width="8" height="8"><animateMotion dur="8s" begin="1.5s" repeatCount="indefinite"><mpath href="#w-results"/></animateMotion></rect>
-            <rect class="pulse back" x="-4" y="-4" width="8" height="8"><animateMotion dur="3s" begin="2s" repeatCount="indefinite"><mpath href="#w-learn"/></animateMotion></rect>
-            <rect class="pulse back" x="-4" y="-4" width="8" height="8"><animateMotion dur="3s" begin="0s" repeatCount="indefinite"><mpath href="#w-inbox"/></animateMotion></rect>
-
-            <!-- blocks -->
-            <g class="block"><rect x="20" y="150" width="140" height="84" rx="3"/><text class="code" x="32" y="170">01</text><text class="name" x="32" y="198">Brand brain</text><text class="sub" x="32" y="218">your pages, notes</text></g>
-            <g class="block"><rect x="204" y="150" width="140" height="84" rx="3"/><text class="code" x="216" y="170">02</text><text class="name" x="216" y="198">Planner</text><text class="sub" x="216" y="218">themes and slots</text></g>
-            <g class="block"><rect x="388" y="150" width="140" height="84" rx="3"/><text class="code" x="400" y="170">03</text><text class="name" x="400" y="198">Writer</text><text class="sub" x="400" y="218">in your voice</text></g>
-            <g class="block"><rect x="572" y="150" width="140" height="84" rx="3"/><text class="code" x="584" y="170">04</text><text class="name" x="584" y="198">Checks</text><text class="sub" x="584" y="218">rules and facts</text></g>
-            <g class="block you"><rect x="756" y="150" width="140" height="84" rx="3"/><text class="code" x="768" y="170">05 · YOU</text><rect class="lamp" x="876" y="162" width="9" height="9"/><text class="name" x="768" y="198">You approve</text><text class="sub" x="768" y="218">on Telegram</text></g>
-            <g class="block"><rect x="940" y="150" width="140" height="84" rx="3"/><text class="code" x="952" y="170">06</text><text class="name" x="952" y="198">Publish</text><text class="sub" x="952" y="218">official APIs</text></g>
-            <g class="block"><rect x="756" y="360" width="140" height="84" rx="3"/><text class="code" x="768" y="380">07</text><text class="name" x="768" y="408">Inbox</text><text class="sub" x="768" y="428">people who wrote</text></g>
-            <g class="block"><rect x="204" y="360" width="140" height="84" rx="3"/><text class="code" x="216" y="380">08</text><text class="name" x="216" y="408">Learn</text><text class="sub" x="216" y="428">what worked</text></g>
-
-            <!-- destinations -->
-            <g class="dest">
-              <rect x="1106" y="74" width="88" height="20" rx="2"/><text x="1114" y="88">DISCORD</text>
-              <rect x="1106" y="98" width="88" height="20" rx="2"/><text x="1114" y="112">TELEGRAM</text>
-              <rect x="1106" y="122" width="88" height="20" rx="2"/><text x="1114" y="136">BLUESKY</text>
-              <rect x="1106" y="146" width="88" height="20" rx="2"/><text x="1114" y="160">MASTODON</text>
-              <rect x="1106" y="170" width="88" height="20" rx="2"/><text x="1114" y="184">LINKEDIN</text>
-              <rect x="1106" y="194" width="88" height="20" rx="2"/><text x="1114" y="208">FACEBOOK</text>
-              <rect x="1106" y="218" width="88" height="20" rx="2"/><text x="1114" y="232">INSTAGRAM</text>
-              <rect x="1106" y="242" width="88" height="20" rx="2"/><text x="1114" y="256">THREADS</text>
-            </g>
-            <g class="dest new">
-              <rect x="1106" y="266" width="88" height="20" rx="2"/><text x="1114" y="280">YOUTUBE</text>
-              <rect x="1106" y="290" width="88" height="20" rx="2"/><text x="1114" y="304">EMAIL</text>
-            </g>
-          </svg>
-        </figure>
-
-        <ol class="steps">
-          <li><span class="code label">01 / Brand brain</span><h3>Your material</h3><p>Add your website, pages and notes. Echo only states facts it finds here or in your brand description.</p></li>
-          <li><span class="code label">02 / Planner</span><h3>Your timetable</h3><p>Set posting slots per platform, such as Bluesky on weekdays at 09:00. Echo plans the next few days and rotates your themes.</p></li>
-          <li><span class="code label">03 / Writer</span><h3>Drafts in your voice</h3><p>A free AI model on your PC writes each post from your material. You can use a Claude API key instead.</p></li>
-          <li><span class="code label">04 / Checks</span><h3>Nothing made up</h3><p>Rules check length, banned words and hashtags. A second pass flags claims your material doesn't support, and Echo rewrites once if needed.</p></li>
-          <li class="you"><span class="code label">05 / You</span><h3>Approve on Telegram</h3><p>Each draft reaches your phone with Approve, Edit and Reject buttons. On full auto, drafts that pass the checks skip this step.</p></li>
-          <li><span class="code label">06 / Publish</span><h3>Out on time</h3><p>At the slot time, through official APIs, to nine platforms and your newsletter. Failed posts are retried, and you're told why.</p></li>
-          <li><span class="code label">07 / Inbox</span><h3>Replies handled</h3><p>Mentions, replies and DMs from people who wrote first get a suggested reply, checked and reviewed like a post.</p></li>
-          <li><span class="code label">08 / Learn</span><h3>Results fed back</h3><p>Likes, reposts, replies and views come back for every post. Echo leans toward what works, within limits you set.</p></li>
-        </ol>
+        <article class="feat w4 edge-l pink" data-scene>
+          <div class="copy"><h3>Sends a newsletter</h3>
+            <p>To people who signed up and confirmed. Drafted from your posts, sent from your own email.</p></div>
+          <div class="post-box" role="img" aria-label="Example newsletter, This week at the roastery, sliding out of an envelope">
+            <div class="letter an letter-up" style="--t:.3s"><p class="big">This week at the roastery</p><i class="ln"></i><i class="ln" style="--w:82%"></i><i class="ln" style="--w:60%"></i></div>
+            <svg class="flap" viewBox="0 0 320 130" preserveAspectRatio="none"><path d="M0 0 160 92 320 0V130H0Z" fill="#8fc7f2"/></svg>
+          </div>
+        </article>
+        <article class="feat w4 marigold" data-scene>
+          <div class="copy"><h3>Sits in your Windows tray</h3>
+            <p>Installs like any app, starts with your PC and keeps to your schedule.</p></div>
+          <div class="tray" role="img" aria-label="Echo's menu in the Windows tray: Open Echo, Status running, Pause automation, Start with Windows">
+            <ul class="menu an rise" style="--t:.4s"><li><b>Open Echo</b></li><li>Status: running</li><li>Pause automation</li><li>Start with Windows<svg><use href="#tick"/></svg></li></ul>
+            <div class="taskbar"><i></i><i></i><i></i><span><svg><use href="#echo"/></svg></span></div>
+          </div>
+        </article>
+        <article class="feat w4 edge-r mist" data-scene>
+          <div class="copy"><h3>Talks to Claude</h3>
+            <p>Echo has an MCP server, so you can ask Claude about your week, or have it draft a post.</p></div>
+          <div class="talk">
+            <p class="us an pop" style="--t:.3s"><small>You</small>What did people like this week?</p>
+            <p class="them an pop" style="--t:1.2s"><small>Claude, reading Echo</small>Roast day, by a mile. Want another one for Thursday?</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- 02 · Autopilot -->
-    <section class="section" id="autopilot" aria-labelledby="ap-title">
-      <div class="wrap">
-        <div class="sec-head" aria-hidden="true"><span class="num">02</span><span>Autopilot</span><span class="rule"></span><span class="meta">Three positions</span></div>
-        <div class="sec-top">
-          <h2 id="ap-title" class="sec-title display">You decide how much it does alone.</h2>
-          <p class="sec-intro">Turn the selector. Replies follow the same setting as posts, and anything the checks flag always waits for you, whatever the position.</p>
-        </div>
-
-        <div class="autopilot">
-          <div class="panel-plate">
-            <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span><span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
-            <fieldset class="selector">
-              <legend class="plate-label">Autopilot</legend>
-              <div class="dial">
-                <label class="pos p1"><input type="radio" name="autopilot" id="ap-manual" value="manual"><span class="lamp" aria-hidden="true"></span><span class="name">Manual</span></label>
-                <label class="pos p2"><input type="radio" name="autopilot" id="ap-review" value="review" checked><span class="lamp" aria-hidden="true"></span><span class="name">Review<br>window</span></label>
-                <label class="pos p3"><input type="radio" name="autopilot" id="ap-auto" value="auto"><span class="lamp" aria-hidden="true"></span><span class="name">Full<br>auto</span></label>
-                <div class="dial-face" aria-hidden="true">
-                  <svg viewBox="0 0 200 200">
-                    <g class="ticks">
-                      <line x1="100" y1="6" x2="100" y2="22"/>
-                      <line x1="100" y1="6" x2="100" y2="22" transform="rotate(-60 100 100)"/>
-                      <line x1="100" y1="6" x2="100" y2="22" transform="rotate(60 100 100)"/>
-                      <line x1="100" y1="12" x2="100" y2="20" transform="rotate(-30 100 100)" style="stroke-width:1"/>
-                      <line x1="100" y1="12" x2="100" y2="20" transform="rotate(30 100 100)" style="stroke-width:1"/>
-                    </g>
-                    <circle class="ring" cx="100" cy="100" r="74"/>
-                    <circle class="knob-shadow" cx="106" cy="106" r="60"/>
-                    <g class="knob">
-                      <circle class="cap" cx="100" cy="100" r="60"/>
-                      <g class="grip"><line x1="100" y1="41" x2="100" y2="49" transform="rotate(0 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(15 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(30 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(45 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(60 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(75 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(90 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(105 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(120 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(135 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(150 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(165 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(180 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(195 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(210 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(225 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(240 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(255 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(270 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(285 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(300 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(315 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(330 100 100)"/><line x1="100" y1="41" x2="100" y2="49" transform="rotate(345 100 100)"/></g>
-                      <circle class="inner" cx="100" cy="100" r="34"/>
-                      <rect class="pointer" x="95.5" y="44" width="9" height="46" rx="2"/>
-                    </g>
-                  </svg>
-                </div>
-              </div>
-              <p class="dial-hint">Click a position, or use the arrow keys.</p>
-            </fieldset>
-          </div>
-
-          <div class="readouts" aria-live="polite">
-            <div class="readout r-manual">
-              <div class="readout-head"><h3>Manual</h3><span class="label">Position 1</span></div>
-              <dl>
-                <dt>What publishes</dt><dd>Only posts you approve.</dd>
-                <dt>Flagged drafts</dt><dd>Wait for you, like everything else.</dd>
-                <dt>Replies</dt><dd>Go out only when you tap Send now.</dd>
-                <dt>Good for</dt><dd>Your first weeks, while you get to know how Echo writes.</dd>
-              </dl>
-              <div class="trace" aria-label="A draft's path on manual">
-                <span class="stop">08:12 Draft</span><span class="seg"></span><span class="stop">Telegram</span><span class="seg"></span><span class="stop hold"><span class="led wait"></span>Waits for Approve</span><span class="seg"></span><span class="stop go">Sent</span>
-              </div>
-            </div>
-            <div class="readout r-review">
-              <div class="readout-head"><h3>Review window</h3><span class="label">Position 2 · Default</span></div>
-              <dl>
-                <dt>What publishes</dt><dd>Every draft that passed the checks, at its slot, unless you tap Reject.</dd>
-                <dt>Flagged drafts</dt><dd>Wait for you.</dd>
-                <dt>Replies</dt><dd>Go out 15 minutes after reaching you, unless you tap Don't reply. You can change the delay.</dd>
-                <dt>Good for</dt><dd>Most days. A glance at Telegram is enough.</dd>
-              </dl>
-              <div class="trace" aria-label="A draft's path on the review window">
-                <span class="stop">08:12 Draft</span><span class="seg"></span><span class="stop">Telegram</span><span class="seg"></span><span class="stop hold"><span class="led wait"></span>Window until 09:00</span><span class="seg"></span><span class="stop go">09:00 Sent</span>
-              </div>
-            </div>
-            <div class="readout r-auto">
-              <div class="readout-head"><h3>Full auto</h3><span class="label">Position 3</span></div>
-              <dl>
-                <dt>What publishes</dt><dd>Drafts that pass the checks, without review.</dd>
-                <dt>Flagged drafts</dt><dd>Still wait for you.</dd>
-                <dt>Replies</dt><dd>Go out once they pass the checks. A question your material can't answer waits for you.</dd>
-                <dt>Good for</dt><dd>When you trust the output and want your time back.</dd>
-              </dl>
-              <div class="trace" aria-label="A draft's path on full auto">
-                <span class="stop">08:12 Draft</span><span class="seg"></span><span class="stop">Checks pass</span><span class="seg"></span><span class="stop go">09:00 Sent</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 · Modules -->
-    <section class="section" id="modules" aria-labelledby="mod-title">
-      <div class="wrap">
-        <div class="sec-head" aria-hidden="true"><span class="num">03</span><span>Modules</span><span class="rule"></span><span class="meta">What's in the machine</span></div>
-        <div class="sec-top">
-          <h2 id="mod-title" class="sec-title display">Everything it does, part by part.</h2>
-          <p class="sec-intro">Modules marked new arrive with the Windows app: short videos, a newsletter with consent records, insights that tune the schedule, and an MCP server.</p>
-        </div>
-
-        <div class="rack">
-          <!-- M-01 -->
-          <article class="module w7" aria-labelledby="m1">
-            <div class="mod-head"><span class="id">M-01</span><span class="what">Write</span><span class="state"><span class="led ok"></span>Online</span></div>
-            <div class="mod-body split">
-              <div>
-                <h3 id="m1">Posts from your own material, in your voice</h3>
-                <p>Add your website, pages and notes to the brand brain. Echo plans posts around your themes and slots, writes each one from what you gave it, and checks it before anyone sees it.</p>
-                <ul class="ticks">
-                  <li>Only states facts found in your material or brand description</li>
-                  <li>Fixed rules for length, banned words, hashtags and placeholders</li>
-                  <li>Flags claims your material doesn't support</li>
-                </ul>
-              </div>
-              <div class="frag" aria-label="Example check report">
-                <div class="frag-head"><span>Check · D-0412 · Bluesky</span><span>214 / 300</span></div>
-                <div class="frag-body">
-                  <table class="checks">
-                    <tr><td><span class="led ok"></span></td><td>Length</td><td>214 of 300</td></tr>
-                    <tr><td><span class="led ok"></span></td><td>Banned words</td><td>none</td></tr>
-                    <tr><td><span class="led ok"></span></td><td>Hashtags</td><td>1 of 2</td></tr>
-                    <tr><td><span class="led ok"></span></td><td>"Roasted on Tuesdays"</td><td>in brand brain</td></tr>
-                    <tr><td><span class="led wait"></span></td><td>"Best in town"</td><td>not found, removed</td></tr>
-                    <tr class="result"><td><span class="led ok"></span></td><td>Result</td><td class="pass">Pass after 1 rewrite</td></tr>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- M-02 -->
-          <article class="module w5 half-md" aria-labelledby="m2">
-            <div class="mod-head"><span class="id">M-02</span><span class="what">Publish</span><span class="state"><span class="led ok"></span>Online</span></div>
-            <div class="mod-body">
-              <div>
-                <h3 id="m2">Nine platforms and email, official APIs only</h3>
-                <p>Posts go out at their slot time. Failed posts are retried with backoff, and you get a Telegram message with the reason.</p>
-              </div>
-              <ul class="dests">
-                <li><span class="code">DC</span>Discord</li>
-                <li><span class="code">TG</span>Telegram</li>
-                <li><span class="code">BS</span>Bluesky</li>
-                <li><span class="code">MA</span>Mastodon</li>
-                <li><span class="code">LI</span>LinkedIn</li>
-                <li><span class="code">FB</span>Facebook Pages</li>
-                <li><span class="code">IG</span>Instagram</li>
-                <li><span class="code">TH</span>Threads</li>
-                <li><span class="code">YT</span>YouTube Shorts<span class="new-tag">NEW</span></li>
-                <li><span class="code">NL</span>Newsletter<span class="new-tag">NEW</span></li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- M-03 -->
-          <article class="module w5 half-md" aria-labelledby="m3">
-            <div class="mod-head"><span class="id">M-03</span><span class="what">Review</span><span class="state"><span class="led ok"></span>Online</span></div>
-            <div class="mod-body">
-              <div>
-                <h3 id="m3">Approve from your phone</h3>
-                <p>Each draft reaches your Telegram with Approve, Edit and Reject buttons. To edit, send the new text; your edit counts as approval.</p>
-              </div>
-              <div class="frag" aria-label="Example review message in Telegram">
-                <div class="chat">
-                  <div class="bubble">
-                    <div class="from"><span class="led signal"></span>Your Echo bot</div>
-                    <p>How we roast in small batches: every bag on our shelf was roasted this week, 5 kg at a time. Here's what a Tuesday morning looks like.</p>
-                    <div class="meta">LinkedIn · leaves 09:30 · checks passed</div>
-                  </div>
-                  <div class="chat-btns" aria-hidden="true"><span class="primary">Approve</span><span>Edit</span><span>Reject</span></div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- M-04 -->
-          <article class="module w7" aria-labelledby="m4">
-            <div class="mod-head"><span class="id">M-04</span><span class="what">Inbox and bots</span><span class="state"><span class="led ok"></span>Online</span></div>
-            <div class="mod-body split">
-              <div>
-                <h3 id="m4">Answers the people who write first</h3>
-                <p>Mentions and replies on Bluesky and Mastodon, DMs to your bots, and questions in your Telegram groups and Discord servers land in one inbox, each with a suggested reply from your material.</p>
-                <ul class="ticks">
-                  <li>Replies only where people wrote, and never starts a conversation</li>
-                  <li>Community bots answer only where they were added, when addressed</li>
-                  <li>A question your material can't answer waits for you</li>
-                </ul>
-              </div>
-              <div class="frag" aria-label="Example inbox">
-                <div class="frag-head"><span>Inbox</span><span>2 new</span></div>
-                <div class="msg">
-                  <span class="avatar" aria-hidden="true">MR</span>
-                  <span class="who">@mara <span class="where">Mastodon</span></span>
-                  <p class="body">Do you ship to Canada?</p>
-                  <div class="reply"><span class="label">Suggested · sends in 15 min</span>Yes, we ship to Canada. Most orders arrive in 5 to 8 days.</div>
-                </div>
-                <div class="msg">
-                  <span class="avatar" aria-hidden="true">JT</span>
-                  <span class="who">@jt <span class="where">Discord</span></span>
-                  <p class="body">Is the Saturday workshop OK for beginners?</p>
-                  <div class="reply" style="border-left-color:var(--wait)"><span class="label">Waiting for you · not in your material</span></div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- M-05 -->
-          <article class="module w5" aria-labelledby="m5">
-            <div class="mod-head"><span class="id">M-05</span><span class="what">Shorts</span><span class="state new"><span class="led signal"></span>New</span></div>
-            <div class="mod-body split-md">
-              <div>
-                <h3 id="m5">Posts become short vertical videos</h3>
-                <p>Echo turns a post into a 9:16 video in your brand colours and uploads it to YouTube Shorts through the official API.</p>
-              </div>
-              <div class="shorts" aria-hidden="true">
-                <div class="phone"><span class="cap1">Decaf, <em>explained</em> in 60 seconds.</span><span class="cap2">@yourbrand</span><span class="bar"></span></div>
-                <div class="frames">
-                  <div><span class="tc">00:00</span>Opening line</div>
-                  <div><span class="tc">00:04</span>Points from the post</div>
-                  <div><span class="tc">00:20</span>Your link and name</div>
-                  <div><span class="tc">TX</span>YouTube Shorts</div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- M-06 -->
-          <article class="module w7" aria-labelledby="m6">
-            <div class="mod-head"><span class="id">M-06</span><span class="what">Reach</span><span class="state new"><span class="led signal"></span>New</span></div>
-            <div class="mod-body">
-              <div>
-                <h3 id="m6">A newsletter for people who asked for it</h3>
-                <p>People opt in through your Telegram or Discord bot or a sign-up form, then confirm by email. Echo keeps a consent record for each one, drafts a newsletter from your recent posts, and sends it through your own email account or any SMTP service. Every email has a one-click unsubscribe.</p>
-              </div>
-              <div class="frag table-scroll" aria-label="Example contact list with consent records">
-                <table class="records">
-                  <thead><tr><th scope="col">Contact</th><th scope="col">Opted in through</th><th scope="col">Confirmed</th><th scope="col">Status</th></tr></thead>
-                  <tbody>
-                    <tr><td class="m">a&#8226;&#8226;&#8226;@example.com</td><td>Sign-up form</td><td class="m">12 Dec 09:14</td><td><span class="led ok"></span> Subscribed</td></tr>
-                    <tr><td class="m">m&#8226;&#8226;&#8226;@example.org</td><td>Telegram bot</td><td class="m">14 Dec 18:02</td><td><span class="led ok"></span> Subscribed</td></tr>
-                    <tr><td class="m">r&#8226;&#8226;&#8226;@example.net</td><td>Discord bot</td><td class="m">waiting</td><td><span class="led wait"></span> Unconfirmed</td></tr>
-                    <tr><td class="m">k&#8226;&#8226;&#8226;@example.com</td><td>Sign-up form</td><td class="m">02 Nov 08:21</td><td><span class="led off"></span> Unsubscribed</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </article>
-
-          <!-- M-07 -->
-          <article class="module w7" aria-labelledby="m7">
-            <div class="mod-head"><span class="id">M-07</span><span class="what">Learn</span><span class="state new"><span class="led signal"></span>New</span></div>
-            <div class="mod-body split">
-              <div>
-                <h3 id="m7">Learns which themes and times work</h3>
-                <p>The Insights page shows likes, reposts, replies and views for every post, by theme, time and platform. Echo leans toward what does well, within limits you set.</p>
-                <p>Every Monday, a short report arrives on Telegram.</p>
-              </div>
-              <div class="frag" aria-label="Example insights chart">
-                <div class="frag-head"><span>Replies per post · LinkedIn</span><span>30 days</span></div>
-                <div class="frag-body">
-                  <div class="chart">
-                    <span class="k">08:00</span><span class="bar" style="--v:42%"><span>2.1</span></span>
-                    <span class="k">09:00</span><span class="bar best" style="--v:80%"><span>4.0</span></span>
-                    <span class="k">12:00</span><span class="bar" style="--v:58%"><span>2.9</span></span>
-                    <span class="k">17:00</span><span class="bar" style="--v:30%"><span>1.5</span></span>
-                    <span class="k">20:00</span><span class="bar" style="--v:40%"><span>2.0</span></span>
-                  </div>
-                  <p class="chart-note">Next week: <b>one 17:00 slot moves to 09:00</b>, within your limits.</p>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- M-08 -->
-          <article class="module w5" aria-labelledby="m8">
-            <div class="mod-head"><span class="id">M-08</span><span class="what">MCP server</span><span class="state new"><span class="led signal"></span>New</span></div>
-            <div class="mod-body split-md">
-              <div>
-                <h3 id="m8">Works with Claude and other MCP clients</h3>
-                <p>Claude Desktop, Claude Code or any MCP client can read your queue and insights, and draft or approve posts.</p>
-              </div>
-              <div class="frag" aria-label="Example conversation with an MCP client">
-                <div class="frag-head"><span>Example session</span><span>MCP</span></div>
-<pre class="exchange"><span class="q">What's in the queue for tomorrow?</span>
-<span class="a">5 posts. Instagram 11:00 is waiting for review.</span>
-<span class="q">Which themes got the most replies this month?</span>
-<span class="a">"How we work" posts, about twice the rest.</span>
-<span class="q">Approve the Instagram post.</span>
-<span class="a">Approved. It leaves at 11:00.</span></pre>
-              </div>
-            </div>
-          </article>
-
-          <!-- M-09 -->
-          <article class="module w12" aria-labelledby="m9">
-            <div class="mod-head"><span class="id">M-09</span><span class="what">Desktop</span><span class="state new"><span class="led signal"></span>New</span></div>
-            <div class="mod-body">
-              <div class="tray">
-                <div>
-                  <h3 id="m9">A Windows app that runs in the tray</h3>
-                  <p>Install it like any other app. Echo starts with Windows, sits in the tray and keeps your timetable running in the background. It has a built-in database, so there's no terminal to open and nothing else to install.</p>
-                  <p>The AI runs free on your PC with Ollama, or you can use a Claude API key (optional, paid).</p>
-                  <p style="margin-top:18px"><a class="text-link" href="#download">Download for Windows</a><span class="label" style="margin-left:14px">macOS and Linux coming soon</span></p>
-                </div>
-                <!-- SCREENSHOT SLOT (the only one on the site). When a real screenshot of the Windows app exists,
-                     replace the contents of this figure with:
-                     <img src="assets/screens/windows-app.webp" width="1600" height="1000" loading="lazy" alt="...">
-                     and keep the figure element. Until then it shows a drawn tray menu. -->
-                <figure class="screenshot-slot" aria-label="Echo's tray menu on Windows (illustration)" style="display:grid;justify-items:center">
-                  <div class="tray-menu" aria-hidden="true">
-                    <div class="row head"><img src="assets/echo-app-32.png" alt="" width="18" height="18">Echo<span class="kbd"><span class="led ok round"></span> Running</span></div>
-                    <div class="row hot">Open dashboard</div>
-                    <div class="row">Pause publishing</div>
-                    <div class="row">Start with Windows<span class="check"></span></div>
-                    <div class="sep"></div>
-                    <div class="row">Quit Echo</div>
-                  </div>
-                  <div class="taskbar" aria-hidden="true"><span>ENG</span><img src="assets/echo-tray-16.png" alt="" width="16" height="16"><span data-clock-short>09:24</span></div>
-                </figure>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 · Run log -->
-    <section class="section" id="log" aria-labelledby="log-title">
-      <div class="wrap log-grid">
-        <div>
-          <div class="sec-head" aria-hidden="true"><span class="num">04</span><span>Run log</span><span class="rule"></span></div>
-          <h2 id="log-title" class="sec-title display">What it did while you slept.</h2>
-          <p class="sec-intro">One night for one small business, from planning to the first post of the morning. Every job is logged, so you can always see what happened and why.</p>
-          <div class="tally">
-            <div><span class="v">06</span><span class="k label">Posts drafted</span></div>
-            <div><span class="v hot">01</span><span class="k label">Claim removed</span></div>
-            <div><span class="v">01</span><span class="k label">Reply sent</span></div>
-            <div><span class="v">18</span><span class="k label">Posts measured</span></div>
-          </div>
-        </div>
-
-        <div class="printout">
-          <div class="printout-head"><span>Run log · Tue 16 Dec</span><span class="dim">Worker · this PC</span></div>
-          <ol class="log" data-log>
-            <li><span class="ts">22:00:00</span><span class="op"><span class="led off"></span>PLAN</span><span class="msg-t">Planned 6 posts for Wednesday from 3 themes</span></li>
-            <li><span class="ts">22:00:41</span><span class="op"><span class="led off"></span>DRAFT</span><span class="msg-t">LinkedIn 09:30 · <q>How we roast in small batches</q></span></li>
-            <li><span class="ts">22:01:12</span><span class="op"><span class="led ok"></span>CHECK</span><span class="msg-t">Passed length, words, hashtags and facts</span></li>
-            <li><span class="ts">22:01:58</span><span class="op"><span class="led off"></span>DRAFT</span><span class="msg-t">Instagram 11:00 · <q>Behind the counter</q> · image card made</span></li>
-            <li><span class="ts">22:02:20</span><span class="op"><span class="led wait"></span>CHECK</span><span class="msg-t"><span class="hl">"Best in town"</span> isn't in your material. Rewrote once, passed</span></li>
-            <li><span class="ts">22:03:05</span><span class="op"><span class="led signal"></span>REVIEW</span><span class="msg-t">Sent 6 drafts to your Telegram</span></li>
-            <li><span class="ts">23:12:40</span><span class="op"><span class="led off"></span>INBOX</span><span class="msg-t">@mara on Mastodon asked about shipping. Suggested a reply</span></li>
-            <li><span class="ts">23:27:41</span><span class="op"><span class="led ok"></span>REPLY</span><span class="msg-t">Sent to @mara after the 15-minute window</span></li>
-            <li><span class="ts">02:00:00</span><span class="op"><span class="led off"></span>METRICS</span><span class="msg-t">Read likes, reposts, replies and views for 18 posts</span></li>
-            <li><span class="ts">03:00:00</span><span class="op"><span class="led signal"></span>LEARN</span><span class="msg-t">LinkedIn at 09:00 gets twice the replies of 17:00. Moved 1 slot</span></li>
-            <li><span class="ts">06:30:00</span><span class="op"><span class="led off"></span>SHORTS</span><span class="msg-t">Made a 34-second video from <q>Decaf in 60 seconds</q></span></li>
-            <li><span class="ts">07:48:13</span><span class="op"><span class="led signal"></span>REVIEW</span><span class="msg-t">You edited 1 draft and rejected 1</span></li>
-            <li><span class="ts">09:00:02</span><span class="op"><span class="led ok"></span>SENT</span><span class="msg-t">Bluesky · <q>Spring menu is live</q></span></li>
-            <li><span class="ts">09:30:01</span><span class="op"><span class="led ok"></span>SENT</span><span class="msg-t">LinkedIn · <q>How we roast in small batches</q> <span class="cursor" aria-hidden="true"></span></span></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 · Download -->
-    <section class="section" id="download" aria-labelledby="dl-title">
-      <div class="wrap">
-        <div class="sec-head" aria-hidden="true"><span class="num">05</span><span>Download</span><span class="rule"></span><span class="meta">Free</span></div>
-        <div class="sec-top">
-          <h2 id="dl-title" class="sec-title display">Get Echo.</h2>
-          <p class="sec-intro">The Windows app is ready. The macOS and Linux apps are coming soon; until then, Echo runs on both from source.</p>
-        </div>
-
-        <div class="downloads">
-          <div class="dl dl-main">
-            <div class="dl-os"><span class="label">Windows</span><span class="label avail"><span class="led ok"></span>Available</span></div>
-            <div>
-              <h3>Echo for Windows</h3>
-              <dl class="dl-specs" style="margin-top:20px">
-                <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
-                <dt>Price</dt><dd>Free and open source</dd>
-                <dt>Includes</dt><dd>Installer, tray app that starts with Windows, built-in database</dd>
-                <dt>AI</dt><dd>Free on your PC with Ollama (16 GB of memory, or 8 GB with the smaller model), or your own Claude API key</dd>
-              </dl>
-            </div>
-            <div style="display:grid;gap:16px">
-              <div class="cta-block">
-                <a class="btn signal big" href="https://github.com/Imaginum-org/Echo/releases/latest/download/Echo-Setup-x64.exe">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
-                  Download for Windows
-                </a>
-                <span class="label">Echo-Setup-x64.exe</span>
-              </div>
-              <p class="dl-note">The installer isn't code-signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway. <a href="get-started.html#windows">Setup guide</a></p>
-            </div>
-          </div>
-
-          <div class="dl-side">
-            <div class="dl dl-soon">
-              <span class="label st"><span class="led wait"></span>Coming soon</span>
-              <h3>macOS</h3>
-              <p>The Mac app is on its way. You can run Echo from source on a Mac today.</p>
-            </div>
-            <div class="dl dl-soon">
-              <span class="label st"><span class="led wait"></span>Coming soon</span>
-              <h3>Linux</h3>
-              <p>A Linux app is on its way too. Echo already runs on Linux from source.</p>
-            </div>
-            <div class="dl dl-src">
-              <span class="label">For developers</span>
-              <p>Run from source with Node 24, Git and Ollama, on any system.</p>
-              <a href="get-started.html#source">Run from source &rarr;</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 · FAQ -->
-    <section class="section" id="faq" aria-labelledby="faq-title">
-      <div class="wrap">
-        <div class="sec-head" aria-hidden="true"><span class="num">06</span><span>Questions</span><span class="rule"></span><span class="meta">And honest limits</span></div>
-        <div class="faq-grid">
+    <section class="band green" id="download" aria-labelledby="dl-title" data-scene>
+      <h2 id="dl-title" class="free"><span class="an stretch">Free.</span></h2>
+      <div class="dl">
+        <div class="dl-main">
+          <p class="lead">No subscription, no Echo account, no price per post. It's open source, and your data stays on your computer.</p>
           <div>
-            <h2 id="faq-title" class="sec-title display" style="margin-bottom:32px">Before you install.</h2>
-            <div class="limits">
-              <div class="limits-head"><span class="label" style="color:var(--ink)">Known limits</span><span class="label">Read these first</span></div>
-              <ol>
-                <li><div><h3>Your computer has to be on</h3><p>Echo runs on your PC, so posts go out only while it's running.</p></div></li>
-                <li><div><h3>No X/Twitter or WhatsApp</h3><p>Their APIs are paid or restricted, and Echo uses official APIs only.</p></div></li>
-                <li><div><h3>The free AI needs memory</h3><p>About 16 GB of RAM, or 8 GB with the smaller model. Otherwise, use a Claude API key.</p></div></li>
-                <li><div><h3>YouTube uploads may start private</h3><p>Videos uploaded through the YouTube API from an unverified Google project stay private until Google approves the project.</p></div></li>
-              </ol>
-            </div>
+            <a class="btn big-btn" href="https://github.com/Imaginum-org/Echo/releases/latest/download/Echo-Setup-x64.exe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+              Download for Windows
+            </a>
           </div>
-
-          <div class="faq">
-            <details>
-              <summary><span class="q-id">Q-01</span>Is Echo really free?</summary>
-              <div><p>Yes. Echo is free and open source, and the default AI model runs on your own PC through Ollama at no cost. If you'd rather use Claude, you can add your own Claude API key. That part is optional and paid to Anthropic.</p></div>
-            </details>
-            <details>
-              <summary><span class="q-id">Q-02</span>Where does my data go?</summary>
-              <div><p>It stays on your computer, in Echo's own database. Echo sends data only to the platforms you connect, to the AI model you choose (with the local model, nothing leaves your PC), and to your own Telegram chat if you set up review. <a href="privacy.html">Read the privacy page</a>.</p></div>
-            </details>
-            <details>
-              <summary><span class="q-id">Q-03</span>Will it post things that aren't true?</summary>
-              <div><p>Echo only states facts from your brand description and the material you add. A check flags any claim your material doesn't support, and you can review every post before it goes out.</p></div>
-            </details>
-            <details>
-              <summary><span class="q-id">Q-04</span>Does it message people out of the blue?</summary>
-              <div><p>No. It replies only to people who wrote to you first, in the place they wrote. It emails only people who opted in and confirmed, keeps a record of that consent, and every email has a one-click unsubscribe.</p></div>
-            </details>
-            <details>
-              <summary><span class="q-id">Q-05</span>Which platforms does it support?</summary>
-              <div><p>Discord, Telegram, Bluesky, Mastodon, LinkedIn, Facebook Pages, Instagram, Threads and YouTube Shorts, plus an email newsletter. All through official APIs.</p></div>
-            </details>
-            <details>
-              <summary><span class="q-id">Q-06</span>What does my PC need?</summary>
-              <div><p>Windows 10 or 11, 64-bit, for the app. For the free local AI, about 16 GB of memory, or 8 GB with the smaller model. With less, use a Claude API key. On macOS and Linux, run Echo from source until the apps are ready.</p></div>
-            </details>
-            <details>
-              <summary><span class="q-id">Q-07</span>Can I use it from Claude?</summary>
-              <div><p>Yes. Echo's MCP server lets Claude Desktop, Claude Code or any MCP client read your queue and insights, and draft or approve posts.</p></div>
-            </details>
-            <details>
-              <summary><span class="q-id">Q-08</span>When are the Mac and Linux apps coming?</summary>
-              <div><p>They're being prepared. Until then, Echo runs on macOS and Linux from source, with the same features. <a href="get-started.html#source">Run from source</a>.</p></div>
-            </details>
-          </div>
+          <p class="dl-note">The installer isn't code-signed yet, so Windows may show "Windows protected your PC". Choose More info, then Run anyway. The <a href="get-started.html#windows">setup guide</a> shows each step.</p>
         </div>
+        <dl class="spec">
+          <div><dt>Windows</dt><dd>10 or 11, 64-bit. Installer, tray app and database included.</dd></div>
+          <div><dt>AI</dt><dd>Free on your PC with Ollama, or your own Claude API key (paid to Anthropic).</dd></div>
+          <div><dt>Mac and Linux</dt><dd>Apps are coming. Today, <a href="get-started.html#source">run it from source</a> with Node 24, Git and Ollama.</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- Closing -->
-    <section class="closing" aria-labelledby="close-title">
-      <div class="wrap">
-        <div class="closing-panel">
-          <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span><span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
-          <div class="closing-inner">
-            <div>
-              <p class="label closing-kicker"><span class="led ok round live"></span>Ready</p>
-              <h2 id="close-title" class="display">Set it running<span class="stop">.</span></h2>
-              <p class="lead">Install it, add your material and connect a platform. Echo plans its first posts within 15 minutes.</p>
-            </div>
-            <div class="actions">
-              <a class="btn signal big" href="https://github.com/Imaginum-org/Echo/releases/latest/download/Echo-Setup-x64.exe">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
-                Download for Windows
-              </a>
-              <span class="label">Free · Windows 10 and 11 · 64-bit</span>
-              <span class="label">macOS and Linux coming soon · <a href="get-started.html">Setup guide</a></span>
-            </div>
-          </div>
-        </div>
+    <section class="band mist" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Before you install</h2>
+      <ul class="limits" data-scene>
+        <li class="an paste"><svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#0e3b2c" d="M8 6h104v62H8z"/><path fill="#8fc7f2" d="M16 14h88v46H16z"/><path fill="#0e3b2c" d="M44 68h32v10h16v8H28v-8h16z"/><path d="M60 24v14" stroke="#0e3b2c" stroke-width="6"/><path d="M50 29a14 14 0 1 0 20 0" fill="none" stroke="#0e3b2c" stroke-width="6"/></svg><h3>Your PC has to be on</h3><p>Echo runs there, so posts go out only while it does.</p></li>
+        <li class="an paste" style="--t:.12s"><svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#ffc21a" d="M8 20h104v44H8z"/><path fill="#0e3b2c" d="M18 28h14v28H18zM40 28h14v28H40zM62 28h14v28H62zM84 28h14v28H84zM14 64h8v10h-8zM30 64h8v10h-8zM46 64h8v10h-8zM62 64h8v10h-8zM78 64h8v10h-8zM94 64h8v10h-8z"/></svg><h3>The free AI needs 16 GB</h3><p>Or 8 GB of memory with the smaller model. With less, use a Claude API key.</p></li>
+        <li class="an paste" style="--t:.24s"><div class="nope" aria-hidden="true"><i class="logo l-x" aria-hidden="true"><svg><use href="#logo-x"/></svg></i><i class="logo l-whatsapp" aria-hidden="true"><svg><use href="#logo-whatsapp"/></svg></i><i class="logo l-reddit" aria-hidden="true"><svg><use href="#logo-reddit"/></svg></i></div><h3>Not on X, WhatsApp or Reddit</h3><p>Their APIs are paid or restricted. Echo uses free, official ones.</p></li>
+        <li class="an paste" style="--t:.36s"><svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#8fc7f2" d="M20 8h46v74H20z"/><path fill="#0e3b2c" d="m36 32 20 13-20 13z"/><path d="M76 48V36a13 13 0 0 1 26 0v12" fill="none" stroke="#0e3b2c" stroke-width="7"/><path fill="#0e3b2c" d="M68 48h42v34H68z"/></svg><h3>YouTube may start private</h3><p>Videos stay private until Google approves your API project.</p></li>
+      </ul>
+      <div class="faq">
+        <details><summary>Where does my data go?</summary><p>It stays on your computer, in Echo's own database. Echo sends data only to the platforms you connect, to the AI model you choose (with the local model, nothing leaves your PC), and to your own Telegram chat if you set up review. <a href="privacy.html">Read the privacy page</a>.</p></details>
+        <details><summary>Is Echo really free?</summary><p>Yes. Echo is free and open source, and the default AI model runs on your own PC through Ollama at no cost. If you'd rather use Claude, you can add your own Claude API key. That part is optional and paid to Anthropic.</p></details>
+        <details><summary>Does it message people out of the blue?</summary><p>No. It replies only to people who wrote to you first, in the place they wrote. It emails only people who opted in and confirmed, keeps a record of that consent, and every email has a one-click unsubscribe.</p></details>
+        <details><summary>Which platforms does it support?</summary><p>Discord, Telegram, Bluesky, Mastodon, LinkedIn, Facebook Pages, Instagram, Threads and YouTube Shorts, plus an email newsletter. All through official APIs. It doesn't post to X, WhatsApp or Reddit.</p></details>
+        <details><summary>What happens if a post fails?</summary><p>Echo retries it, waiting longer each time, and sends you a Telegram message with the reason.</p></details>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="title-block">
-        <div>
-          <a class="brand" href="./" aria-label="Echo home">
-            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 8H48V16H18V28H38V36H18V48H28V56H10ZM31.5 32a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM21.5 52a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/><path class="node" d="M41.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/></svg>
-            <span class="wordmark">echo</span>
-          </a>
-          <p>A self-hosted AI social media manager. Free and open source. Your data stays on your computer.</p>
-        </div>
-        <div>
-          <span class="label">Pages</span>
-          <ul><li><a href="./">Home</a></li><li><a href="get-started.html">Setup guide</a></li><li><a href="privacy.html">Privacy</a></li></ul>
-        </div>
-        <div>
-          <span class="label">Project</span>
-          <ul><li><a href="https://github.com/Imaginum-org/Echo">Source code</a></li><li><a href="https://github.com/Imaginum-org/Echo/releases">Releases</a></li><li><a href="https://github.com/Imaginum-org/Echo/issues">Report a problem</a></li></ul>
-        </div>
-        <div>
-          <span class="label">Sheet</span><span class="val">Home</span>
-          <div class="row2"><span class="label">Rev</span><span class="val">Dec 2026</span></div>
-        </div>
-      </div>
-      <div class="foot-strip"><span>&copy; <span data-year>2026</span> Echo</span><span class="live"><span class="led ok round live"></span>Dashboard listens on 127.0.0.1 only · No trackers on this site</span></div>
+  <footer class="site-footer green">
+    <div class="foot-cols">
+      <p>Echo is a self-hosted AI social media manager. Free and open source, and your data stays on your computer.</p>
+      <div><h2>Pages</h2><ul><li><a href="./" aria-current="page">Home</a></li><li><a href="get-started.html">Setup guide</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/Imaginum-org/Echo">Source code</a></li><li><a href="https://github.com/Imaginum-org/Echo/releases">Releases</a></li><li><a href="https://github.com/Imaginum-org/Echo/issues">Report a problem</a></li></ul></div>
     </div>
+    <p class="foot-end"><span>&copy; <span data-year>2026</span> Echo</span><span>No cookies or trackers on this site.</span></p>
+    <p class="shout" aria-hidden="true" data-loop><span>e</span><span>c</span><span>h</span><span>o</span></p>
   </footer>
 </body>
 </html>

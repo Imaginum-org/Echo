@@ -5,10 +5,10 @@ import { escapeHtml, markdownToHtml, markdownToText, type MdStyles } from "./mar
  * no tracking pixels or redirect links: nothing in them loads from the internet.
  */
 
-const FONT = `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`;
-const INK = "#16150F";
-const MUTED = "#5F5B50";
-const RULE = "#D8D4C9";
+const FONT = `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`;
+const INK = "#0E3B2C";
+const MUTED = "#4F6B60";
+const RULE = "#CFDCD5";
 
 function styles(accent: string): MdStyles {
   return {
@@ -21,7 +21,7 @@ function styles(accent: string): MdStyles {
     blockquote: `margin:0 0 16px;padding:2px 0 2px 14px;border-left:3px solid ${RULE};color:${MUTED};`,
     hr: `border:0;border-top:1px solid ${RULE};margin:24px 0;`,
     a: `color:${accent};text-decoration:underline;`,
-    code: "font-family:Consolas,Menlo,monospace;font-size:14px;background:#F2F0EA;padding:1px 4px;border-radius:3px;",
+    code: "font-family:Consolas,Menlo,monospace;font-size:14px;background:#F3F7F4;padding:1px 4px;",
   };
 }
 
@@ -86,7 +86,7 @@ export function renderIssueEmail(i: IssueEmailInput): RenderedEmail {
   const html = page(
     i.subject,
     i.preheader,
-    `<div style="border-top:4px solid ${bar};padding-top:14px;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;color:${MUTED};">${escapeHtml(brand)}</div>
+    `<div style="border-top:4px solid ${bar};padding-top:14px;font-size:15px;font-weight:700;color:${INK};">${escapeHtml(brand)}</div>
 <h1 style="font-size:26px;line-height:1.2;margin:8px 0 22px;color:${INK};">${escapeHtml(i.subject)}</h1>
 ${markdownToHtml(i.body, styles(accent))}
 <hr style="border:0;border-top:1px solid ${RULE};margin:32px 0 16px;">
@@ -131,7 +131,7 @@ export function renderConfirmEmail(c: ConfirmEmailInput): RenderedEmail {
     `Confirm to start getting ${brand}'s newsletter.`,
     `<p style="margin:0 0 16px;">${escapeHtml(hello)}</p>
 <p style="margin:0 0 20px;">${escapeHtml(ask)}</p>
-<p style="margin:0 0 24px;"><a href="${escapeHtml(c.confirmUrl)}" style="display:inline-block;background:${INK};color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:4px;">Confirm my subscription</a></p>
+<p style="margin:0 0 24px;"><a href="${escapeHtml(c.confirmUrl)}" style="display:inline-block;background:${INK};color:#ffffff;text-decoration:none;font-weight:600;padding:14px 24px;">Confirm my subscription</a></p>
 <p style="margin:0 0 16px;font-size:14px;color:${MUTED};">Or copy this address into your browser:<br><span style="word-break:break-all;">${escapeHtml(c.confirmUrl)}</span></p>
 <p style="margin:0 0 16px;font-size:14px;color:${MUTED};">${escapeHtml(ignore)}</p>
 ${c.postalAddress.trim() ? `<p style="margin:24px 0 0;font-size:13px;color:${MUTED};white-space:pre-line;">${escapeHtml(brand)}\n${escapeHtml(c.postalAddress.trim())}</p>` : ""}`,

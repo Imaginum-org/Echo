@@ -1,14 +1,14 @@
-import { formatWhen, getPublishers } from "@mkt/core";
+import { getPublishers } from "@mkt/core";
 import { getSettings, listPosts, listSources, PLATFORMS, type Post } from "@mkt/db";
 import { DateTime } from "luxon";
 import Link from "next/link";
 import { approveAction, editAction, planNowAction, regenerateAction, rejectAction } from "./actions";
 import { ErrorBox } from "./error-box";
 import { Flash } from "./flash";
-import { BoltIcon, CalendarIcon, CheckIcon, ExternalIcon } from "./icons";
-import { EmptyState, PageHeader, PlatformBadge, Stat } from "./ui";
+import { BoltIcon, CheckIcon, ExternalIcon } from "./icons";
+import { EmptyState, PageHeader, PlatformBadge, Poster, Stat } from "./ui";
 import { aiReachable, db, load } from "@/lib/server";
-import { Fragment, type CSSProperties } from "react";
+import { Fragment } from "react";
 
 export const dynamic = "force-dynamic";
 
@@ -32,16 +32,15 @@ const AUTOPILOT_LABEL = {
 
 const OPEN_STATUSES: Post["status"][] = ["drafting", "pending_review", "needs_attention", "approved"];
 
-function PostCard({ post, tz }: { post: Post; tz: string }) {
+function PostCard({ post }: { post: Post }) {
   const open = ["pending_review", "needs_attention", "approved"].includes(post.status);
   const hasActions = open || post.status === "rejected";
   return (
-    <article className="panel post">
+    <article className="post">
       <div className="meta">
         <PlatformBadge platform={post.platform} />
-        <span className="time">{formatWhen(post.slot_at, tz)}</span>
+        {post.theme && <span>{post.theme}</span>}
         <span className={`pill s-${post.status}`}>{STATUS_LABEL[post.status]}</span>
-        {post.theme && <span className="theme">{post.theme}</span>}
       </div>
       {post.body ? <div className="body">{post.body}</div> : <div className="muted">Echo is writing this draft.</div>}
       {post.image &&
@@ -110,12 +109,7 @@ function PostCard({ post, tz }: { post: Post; tz: string }) {
 }
 
 function NowMarker({ label }: { label: string }) {
-  return (
-    <li className="tl-now">
-      <span className="tl-now-time">{label}</span>
-      <span className="tl-now-line" aria-hidden="true" />
-    </li>
-  );
+  return <li className="now">{label}</li>;
 }
 
 interface Step {
@@ -130,27 +124,31 @@ function SetupChecklist({ steps }: { steps: Step[] }) {
   const done = steps.filter((s) => s.done).length;
   return (
     <section className="panel setup" aria-label="Getting started">
-      <div className="row">
-        <h3>Get Echo ready</h3>
-        <span className="spacer" />
-        <span className="micro">
+      <div className="top">
+        <h2>Get Echo ready</h2>
+        <span>
           {done} of {steps.length} done
         </span>
       </div>
-      <div className="progress seg" aria-hidden="true" style={{ "--steps": steps.length } as CSSProperties}>
-        <i style={{ width: `${(done / steps.length) * 100}%` }} />
+      <div className="progress" aria-hidden="true">
+        {steps.map((s, i) => (
+          <i key={s.title} className={i < done ? "on" : undefined} />
+        ))}
       </div>
       <ul className="checklist">
-        {steps.map((s, i) => (
+        {steps.map((s) => (
           <li key={s.title} className={s.done ? "done" : undefined}>
-            <span className="tick">{s.done ? <CheckIcon /> : String(i + 1).padStart(2, "0")}</span>
             <div>
-              <div className="t">{s.title}</div>
-              {!s.done && <div className="d">{s.detail}</div>}
+              <div className="t">
+                {s.done && <CheckIcon />}
+                {s.title}
+                {s.done && <span className="sr-only"> (done)</span>}
+              </div>
+              {!s.done && <div>{s.detail}</div>}
             </div>
             {!s.done && s.href && (
-              <Link className="go" href={s.href} target={s.href.startsWith("http") ? "_blank" : undefined}>
-                {s.cta ?? "Open"} →
+              <Link className="btn primary" href={s.href} target={s.href.startsWith("http") ? "_blank" : undefined}>
+                {s.cta ?? "Open"}
               </Link>
             )}
           </li>
@@ -226,7 +224,7 @@ export default async function QueuePage({ searchParams }: { searchParams: Promis
 
       <div className="stats">
         <Stat label="Upcoming posts" value={upcoming} />
-        <Stat label="Need you" value={needsYou} tone={needsYou ? "warn" : undefined} />
+        <Stat label="Need you" value={needsYou} tone={needsYou ? "needs" : undefined} />
         <Stat label="Published, last 7 days" value={published} tone={published ? "ok" : undefined} />
         <Stat label="Failed" value={failed} tone={failed ? "bad" : undefined} />
       </div>
@@ -235,7 +233,6 @@ export default async function QueuePage({ searchParams }: { searchParams: Promis
 
       {posts.length === 0 ? (
         <EmptyState
-          icon={<CalendarIcon />}
           title="No posts planned yet"
           actions={
             <>
@@ -255,21 +252,18 @@ export default async function QueuePage({ searchParams }: { searchParams: Promis
           <section key={day} className="day">
             <div className="day-head">
               <h2>{day}</h2>
-              {relative[day] && <span className="tag">{relative[day]}</span>}
-              <span className="count">{list.length} post(s)</span>
+              {relative[day] && <span className="rel">{relative[day]}</span>}
+              <span className="count">{list.length} {list.length === 1 ? "post" : "posts"}</span>
             </div>
-            <ol className="timeline">
+            <ol className="slots">
               {list.map((p) => {
                 const slot = DateTime.fromJSDate(p.slot_at, { zone: tz });
                 return (
                   <Fragment key={p.id}>
                     {p.id === nowBefore && <NowMarker label={nowLabel} />}
-                    <li className={`tl-item s-${p.status}${p.slot_at < now ? " past" : ""}`}>
-                      <div className="tl-rail" aria-hidden="true">
-                        <span className="tl-time">{slot.toFormat("HH:mm")}</span>
-                        <span className="tl-code">{slot.toFormat("ccc").toUpperCase()}</span>
-                      </div>
-                      <PostCard post={p} tz={tz} />
+                    <li className={`slot${p.status === "needs_attention" ? " needs" : p.status === "failed" ? " failed" : ["published", "rejected", "skipped"].includes(p.status) ? " gone" : ""}`}>
+                      <Poster platform={p.platform} time={slot.toFormat("HH:mm")} />
+                      <PostCard post={p} />
                     </li>
                     {p.id === nowAfter && <NowMarker label={nowLabel} />}
                   </Fragment>

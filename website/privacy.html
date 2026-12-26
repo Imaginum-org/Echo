@@ -5,12 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy · Echo</title>
   <meta name="description" content="Echo runs on your own computer. What it stores, where it sends data, and what this website collects (nothing).">
-  <meta name="theme-color" content="#F2F0EA" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0F100D" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="favicon.ico?v=2" sizes="16x16 24x24 32x32 48x48">
-  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-  <link rel="preload" href="assets/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#FFB3D1">
+  <link rel="icon" href="favicon.ico?v=3" sizes="16x16 24x24 32x32 48x48">
+  <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+  <link rel="preload" href="assets/fonts/anybody-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
 </head>
@@ -18,46 +17,37 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
+    <div class="in">
       <a class="brand" href="./" aria-label="Echo home">
-        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 8H48V16H18V28H38V36H18V48H28V56H10ZM31.5 32a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM21.5 52a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/><path class="node" d="M41.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/></svg>
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 8H48V16H18V28H38V36H18V48H28V56H10ZM31.5 32a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM21.5 52a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM41.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/></svg>
         <span class="wordmark">echo</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main">
-        <a href="./#line"><span class="n">01</span>How it runs</a>
-        <a href="./#autopilot"><span class="n">02</span>Autopilot</a>
-        <a href="./#modules"><span class="n">03</span>Features</a>
-        <a href="./#download"><span class="n">05</span>Download</a>
-        <a href="./#faq"><span class="n">06</span>FAQ</a>
-        <a href="get-started.html"><span class="n">&rarr;</span>Setup guide</a>
+        <a href="./#how">How it works</a>
+        <a href="./#screens">The app</a>
+        <a href="./#autopilot">Autopilot</a>
+        <a href="./#faq">Questions</a>
+        <a href="get-started.html">Setup guide</a>
       </nav>
-      <div class="header-end">
-        <span class="clock" aria-hidden="true"><span class="led ok round live"></span>LOCAL <span class="t" data-clock>--:--:--</span></span>
-        <a class="btn signal small" href="./#download">Download<span class="long">&nbsp;for Windows</span></a>
-        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
-          <span class="sr-only">Menu</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
-        </button>
-      </div>
+      <a class="btn" href="./#download"><span>Download<span class="long"> for Windows</span></span></a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
     </div>
   </header>
 
   <main id="main">
-    <section class="doc-hero" aria-labelledby="title">
-      <div class="wrap">
-        <p class="crumbs label"><a href="./">Home</a><span aria-hidden="true">/</span><span>Privacy</span></p>
-        <h1 id="title" class="display">Your data stays yours.</h1>
+    <section class="doc-hero pink" aria-labelledby="title">
+        <p class="crumbs"><a href="./">Home</a><span aria-hidden="true">/</span><span>Privacy</span></p>
+        <h1 id="title">Your data stays yours.</h1>
         <p class="lead">Echo runs on your own computer. There's no Echo account and no Echo server that receives your data.</p>
-      </div>
-    </section>
+      </section>
 
     <section class="doc-section" aria-label="Privacy notice">
-      <div class="wrap doc-grid">
         <aside>
-          <p class="label">Last updated</p>
-          <p class="mono" style="color:var(--ink)">25 December 2026</p>
-          <p class="label" style="margin-top:24px">On this page</p>
-          <ul style="list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:0.9375rem">
+          <p>Last updated 25 December 2026</p>
+          <ul class="toc">
             <li><a href="#app">The Echo app</a></li>
             <li><a href="#sends">Where Echo sends data</a></li>
             <li><a href="#people">People who message you</a></li>
@@ -66,11 +56,11 @@
           </ul>
         </aside>
         <div class="prose">
-          <h2 id="app"><span class="label">01</span>The Echo app</h2>
+          <h2 id="app">The Echo app</h2>
           <p>Echo runs on your own computer. Everything you give it (your brand description, your material, your schedule, drafts, the messages people send you, your contacts and the results of your posts) is stored in a database on that computer. We don't run a server that receives it.</p>
           <p>Your account keys stay in the settings on your computer, and tokens Echo saves for you are encrypted in its database.</p>
 
-          <h2 id="sends"><span class="label">02</span>Where Echo sends data</h2>
+          <h2 id="sends">Where Echo sends data</h2>
           <p>Only where you tell it to:</p>
           <ul>
             <li><b>The platforms you connect</b>, such as Bluesky or LinkedIn, to publish posts and replies, read mentions of your account, and read the likes, reposts, replies and views on your own posts.</li>
@@ -80,49 +70,31 @@
             <li><b>An MCP client</b>, if you connect one (such as Claude Desktop). It can read your queue and insights, and what it reads is handled by that client and its AI provider under their terms.</li>
           </ul>
 
-          <h2 id="people"><span class="label">03</span>People who message you</h2>
+          <h2 id="people">People who message you</h2>
           <p>When someone mentions you or messages your bots, Echo stores their name, their message and where it came from, so it can suggest a reply. It replies only to people who wrote first, only where they wrote, and never starts conversations. You can delete this data by deleting Echo's database.</p>
 
-          <h2 id="subscribers"><span class="label">04</span>Newsletter subscribers</h2>
+          <h2 id="subscribers">Newsletter subscribers</h2>
           <p>People join your list only by opting in, through your Telegram or Discord bot or a sign-up form, and confirming by email. For each person Echo stores their email address and a consent record: when, where and how they agreed, and when they confirmed.</p>
           <p>Every email has a one-click unsubscribe link. When someone uses it, Echo stops emailing them and keeps a record of the unsubscribe.</p>
           <p>The sign-up form and unsubscribe link are served by a separate, minimal public server that exposes only those pages. Your dashboard is never public: it only listens on your own computer.</p>
 
-          <h2 id="site"><span class="label">05</span>This website</h2>
+          <h2 id="site">This website</h2>
           <p>This website uses no cookies, analytics or trackers, and loads nothing from other sites: its fonts are hosted here. Our hosting provider may keep standard access logs (such as IP address and browser type) for security.</p>
 
-          <h2><span class="label">06</span>Questions</h2>
+          <h2>Questions</h2>
           <p>If you have a question about privacy, <a href="https://github.com/Imaginum-org/Echo/issues">open an issue</a> on the project's GitHub page, or contact the Echo team through the channel where you got Echo.</p>
         </div>
-      </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="title-block">
-        <div>
-          <a class="brand" href="./" aria-label="Echo home">
-            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 8H48V16H18V28H38V36H18V48H28V56H10ZM31.5 32a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0ZM21.5 52a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/><path class="node" d="M41.5 12a6.5 6.5 0 1 1 13 0a6.5 6.5 0 1 1 -13 0Z"/></svg>
-            <span class="wordmark">echo</span>
-          </a>
-          <p>A self-hosted AI social media manager. Free and open source. Your data stays on your computer.</p>
-        </div>
-        <div>
-          <span class="label">Pages</span>
-          <ul><li><a href="./">Home</a></li><li><a href="get-started.html">Setup guide</a></li><li><a href="privacy.html" aria-current="page">Privacy</a></li></ul>
-        </div>
-        <div>
-          <span class="label">Project</span>
-          <ul><li><a href="https://github.com/Imaginum-org/Echo">Source code</a></li><li><a href="https://github.com/Imaginum-org/Echo/releases">Releases</a></li><li><a href="https://github.com/Imaginum-org/Echo/issues">Report a problem</a></li></ul>
-        </div>
-        <div>
-          <span class="label">Sheet</span><span class="val">Privacy</span>
-          <div class="row2"><span class="label">Rev</span><span class="val">Dec 2026</span></div>
-        </div>
-      </div>
-      <div class="foot-strip"><span>&copy; <span data-year>2026</span> Echo</span><span class="live"><span class="led ok round live"></span>Dashboard listens on 127.0.0.1 only · No trackers on this site</span></div>
+  <footer class="site-footer green">
+    <div class="foot-cols">
+      <p>Echo is a self-hosted AI social media manager. Free and open source, and your data stays on your computer.</p>
+      <div><h2>Pages</h2><ul><li><a href="./">Home</a></li><li><a href="get-started.html">Setup guide</a></li><li><a href="privacy.html" aria-current="page">Privacy</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/Imaginum-org/Echo">Source code</a></li><li><a href="https://github.com/Imaginum-org/Echo/releases">Releases</a></li><li><a href="https://github.com/Imaginum-org/Echo/issues">Report a problem</a></li></ul></div>
     </div>
+    <p class="foot-end"><span>&copy; <span data-year>2026</span> Echo</span><span>No cookies or trackers on this site.</span></p>
+    <p class="shout" aria-hidden="true" data-loop><span>e</span><span>c</span><span>h</span><span>o</span></p>
   </footer>
 </body>
 </html>

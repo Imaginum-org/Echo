@@ -3,7 +3,7 @@ import { getSettings, listInbox, type InboxItem, type InboxStatus } from "@mkt/d
 import { dismissReplyAction, editReplyAction, redraftReplyAction, sendReplyAction } from "../actions";
 import { ErrorBox } from "../error-box";
 import { Flash } from "../flash";
-import { ExternalIcon, InboxIcon } from "../icons";
+import { ExternalIcon } from "../icons";
 import { EmptyState, PageHeader, PlatformBadge } from "../ui";
 import { db, load } from "@/lib/server";
 
@@ -43,41 +43,32 @@ function ItemCard({ item, tz }: { item: InboxItem; tz: string }) {
         <PlatformBadge platform={item.platform} />
         <span>{KIND_LABEL[item.kind]}</span>
         {item.place && item.place !== KIND_LABEL[item.kind] && <span>{item.place}</span>}
-        <span className="time">{formatWhen(item.received_at, tz)}</span>
-        <span className={`pill s-${item.status}`} style={{ marginLeft: "auto" }}>
+        <span className="num">{formatWhen(item.received_at, tz)}</span>
+        <span className={`pill s-${item.status}`}>
           {STATUS_LABEL[item.status]}
         </span>
       </div>
-      <div className="who">
-        <span className="avatar" aria-hidden="true">
-          {name.replace(/^@/, "").charAt(0).toUpperCase() || "?"}
-        </span>
-        <strong>{name}</strong>
-        {item.url && (
-          <a className="link" href={item.url} target="_blank" rel="noreferrer">
-            Open <ExternalIcon />
-          </a>
+      <div className="talk">
+        <div className="them">
+          <div className="who">
+            {name}
+            {item.url && (
+              <a href={item.url} target="_blank" rel="noreferrer">
+                Open the message
+              </a>
+            )}
+          </div>
+          {item.text}
+        </div>
+        {item.reply ? (
+          <div className={item.status === "needs_attention" ? "us needs" : item.status === "pending_review" ? "us wait" : "us"}>
+            <div className="who">{["pending_review", "needs_attention"].includes(item.status) ? "Suggested reply" : "Your reply"}</div>
+            {item.reply}
+          </div>
+        ) : (
+          item.status === "drafting" && <div className="us">Echo is writing a suggested reply.</div>
         )}
       </div>
-      <div className="sig">
-        <span className="sig-tag" title="Received">
-          RX
-        </span>
-        <div className="quote">{item.text}</div>
-      </div>
-      {item.reply ? (
-        <div className="suggest">
-          <div className="label">
-            <span className="sig-tag tx" title="Sent or to send">
-              TX
-            </span>
-            {["pending_review", "needs_attention"].includes(item.status) ? "Suggested reply" : "Reply"}
-          </div>
-          {item.reply}
-        </div>
-      ) : (
-        item.status === "drafting" && <div className="muted">Echo is writing a suggested reply.</div>
-      )}
       {item.check_notes.length > 0 && (
         <ul className="notes">
           {item.check_notes.map((n, i) => (
@@ -172,7 +163,7 @@ export default async function InboxPage({
         </a>
       </nav>
       {!items.length ? (
-        <EmptyState icon={<InboxIcon />} title={all ? "No messages yet" : "You're all caught up"}>
+        <EmptyState title={all ? "No messages yet" : "You're all caught up"}>
           {all
             ? "Mentions show up within two minutes, and questions to your bots arrive as they're asked."
             : "Nothing is waiting for you. Choose All messages to see answered ones."}

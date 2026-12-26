@@ -20,7 +20,7 @@ export function Clock({ timezone, initial }: { timezone: string; initial: string
     return () => clearInterval(id);
   }, [timezone]);
   return (
-    <time className="sys-clock" suppressHydrationWarning>
+    <time suppressHydrationWarning>
       {now}
     </time>
   );

@@ -5,25 +5,21 @@ const WEEKDAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "
 const hh = (h: number) => String(h).padStart(2, "0");
 const x = (v: number) => `${(Math.round(v * 10) / 10).toFixed(1)}×`;
 
-/**
- * Cell colours: ink tints below your typical post, signal orange above it. Only theme variables, so
- * the dashboard theme decides the actual colours (light and dark).
- */
+/** Cell colours: one ramp of the ink colour, strongest for the best times, so it reads in light and dark. */
 const STEPS = [
-  { min: 2, label: "2× or more", bg: "var(--signal)" },
-  { min: 1.5, label: "1.5× to 2×", bg: "color-mix(in srgb, var(--signal) 68%, transparent)" },
-  { min: 1.15, label: "1.15× to 1.5×", bg: "color-mix(in srgb, var(--signal) 40%, transparent)" },
-  { min: 0.87, label: "About typical", bg: "color-mix(in srgb, var(--signal) 16%, transparent)" },
-  { min: 0.6, label: "0.6× to 0.87×", bg: "color-mix(in srgb, var(--ink) 13%, transparent)" },
-  { min: 0, label: "Under 0.6×", bg: "color-mix(in srgb, var(--ink) 30%, transparent)" },
+  { min: 2, label: "2× or more", bg: "var(--ink)" },
+  { min: 1.5, label: "1.5× to 2×", bg: "color-mix(in srgb, var(--ink) 66%, transparent)" },
+  { min: 1.15, label: "1.15× to 1.5×", bg: "color-mix(in srgb, var(--ink) 43%, transparent)" },
+  { min: 0.87, label: "About typical", bg: "color-mix(in srgb, var(--ink) 26%, transparent)" },
+  { min: 0.6, label: "0.6× to 0.87×", bg: "color-mix(in srgb, var(--ink) 15%, transparent)" },
+  { min: 0, label: "Under 0.6×", bg: "color-mix(in srgb, var(--ink) 7%, transparent)" },
 ];
 const step = (rel: number) => STEPS.find((s) => rel >= s.min) ?? STEPS[STEPS.length - 1]!;
 
 const cellBase = {
-  height: 26,
+  height: 30,
   padding: 0,
   border: "2px solid var(--paper-raised)",
-  borderRadius: 3,
 } as const;
 
 /** Weekday × hour grid of how posts did against your typical post. A real table, so screen readers can read it. */
@@ -81,12 +77,12 @@ export function Heatmap({ cells, overall, timezone }: { cells: TimeCell[]; overa
       <div className="row small muted" aria-hidden="true" style={{ gap: 14 }}>
         {[...STEPS].reverse().map((s) => (
           <span key={s.label} className="row" style={{ gap: 6 }}>
-            <i style={{ display: "inline-block", width: 14, height: 14, borderRadius: 2, background: s.bg }} />
+            <i style={{ display: "inline-block", width: 14, height: 14, background: s.bg }} />
             {s.label}
           </span>
         ))}
         <span className="row" style={{ gap: 6 }}>
-          <i style={{ display: "inline-block", width: 14, height: 14, borderRadius: 2, background: "transparent", boxShadow: "inset 0 0 0 1px var(--rule)" }} />
+          <i style={{ display: "inline-block", width: 14, height: 14, background: "transparent", boxShadow: "inset 0 0 0 1px var(--rule)" }} />
           No posts
         </span>
       </div>
@@ -139,10 +135,10 @@ export function LengthBars({ stats, overall }: { stats: LengthStat[]; overall: n
           return (
             <div key={s.label} style={{ display: "grid", gridTemplateColumns: "minmax(110px, 160px) 1fr minmax(96px, auto)", gap: 12, alignItems: "center" }}>
               <span className="small">{s.label}</span>
-              <div className={s === best && stats.length > 1 ? "meter signal" : "meter"}>
+              <div className={s === best && stats.length > 1 ? "meter best" : "meter"}>
                 <i style={{ width: `${Math.max(2, (rel / max) * 100)}%` }} />
               </div>
-              <span className="mono small" style={{ textAlign: "right" }}>
+              <span className="num small" style={{ textAlign: "right" }}>
                 {x(rel)} · {s.posts} post{s.posts === 1 ? "" : "s"}
               </span>
             </div>

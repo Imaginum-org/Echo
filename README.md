@@ -24,7 +24,7 @@ Echo is an AI social media manager. It writes and publishes your marketing posts
 | YouTube Shorts | Turns a post into a 9:16 video (title, on-screen lines, description) with ffmpeg and uploads it through the YouTube Data API | [docs/youtube-shorts.md](docs/youtube-shorts.md) |
 | Learn | Reads likes, reposts, replies and views from each platform, scores posts against their own platform, leans the planner toward themes that work (within limits), suggests better posting times, and sends a weekly report on Telegram | [docs/learn.md](docs/learn.md) |
 | MCP server | Lets Claude Desktop, Claude Code or any MCP client read your queue, inbox and insights and draft, edit, approve or reject posts | [docs/mcp.md](docs/mcp.md) |
-| Look | New logo, control-room design for the dashboard and website | [docs/brand.md](docs/brand.md), `brand/BRAND.md` |
+| Look | Poster-wall design for the dashboard and website: pink, bottle green, marigold and sky | [docs/brand.md](docs/brand.md), `brand/BRAND.md` |
 
 ## Autopilot levels
 

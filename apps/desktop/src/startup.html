@@ -5,102 +5,73 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src file:; img-src file: data:">
 <title>Echo</title>
 <style>
-  @font-face { font-family: "Archivo Variable"; src: url("assets/fonts/archivo.woff2") format("woff2"); font-stretch: 62% 125%; font-weight: 100 900; }
-  @font-face { font-family: "JetBrains Mono Variable"; src: url("assets/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; }
+  @font-face { font-family: "Anybody"; src: url("assets/fonts/anybody.woff2") format("woff2"); font-stretch: 50% 150%; font-weight: 100 900; }
+  @font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; }
   :root {
-    --paper: #F2F0EA; --paper-raised: #FBFAF6; --paper-sunk: #E9E6DD; --rule: #D8D4C9; --rule-strong: #8C887B;
-    --ink: #16150F; --ink-muted: #5F5B50; --signal: #FF5B1F; --signal-ink: #C2410C; --on-signal: #16150F;
-    --ok: #16A34A; --ok-ink: #166534; --wait: #D99A00; --fault: #DC2626; --fault-ink: #B91C1C; --led-off: #8C887B;
-    --font-sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
-    --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --pink: #FFB3D1; --marigold: #FFC21A; --sky: #8FC7F2; --green: #0E3B2C;
+    --sheet: #FFFFFF; --sunk: #E6EEEA; --rule: #D5E0DA; --ink: #0E3B2C; --muted: #4F6B60; --fault: #B3202E; --fault-soft: #FBE3E3;
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #0F100D; --paper-raised: #181914; --paper-sunk: #0A0B08; --rule: #2C2D26; --rule-strong: #6A6B60;
-      --ink: #ECEAE2; --ink-muted: #9C998D; --signal: #FF6B35; --signal-ink: #FF6B35; --on-signal: #0F100D;
-      --ok: #3DDC84; --ok-ink: #3DDC84; --wait: #E5B53A; --fault: #F2554C; --fault-ink: #F2554C; --led-off: #6A6B60;
-    }
+    :root { --sheet: #0A2A20; --sunk: #123D2F; --rule: #265544; --ink: #F3F7F4; --muted: #ADC6BA; --fault: #FFA8A1; --fault-soft: #4A2426; }
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
-  body {
-    background: var(--paper); color: var(--ink); font: 400 14px/1.5 var(--font-sans);
-    background-image: radial-gradient(var(--rule) 1px, transparent 1px); background-size: 22px 22px; background-position: 11px 11px;
-    display: grid; place-items: center; padding: 32px; -webkit-user-select: none; user-select: none;
-  }
-  .plate { width: min(560px, 100%); background: var(--paper-raised); border: 1px solid var(--rule-strong); border-radius: 4px; box-shadow: 4px 4px 0 var(--ink); }
-  .head { display: flex; align-items: center; gap: 14px; padding: 20px 22px 18px; border-bottom: 1px solid var(--rule); }
-  .mark { width: 40px; height: 40px; flex: none; color: var(--ink); }
+  body { color: var(--ink); background: var(--sheet); font: 400 16px/1.5 "Hanken Grotesk", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+  main { min-height: 100%; display: grid; grid-template-columns: minmax(300px, 1fr) minmax(420px, 1.1fr); }
+  .poster { background: var(--pink); color: var(--green); padding: 40px; display: flex; flex-direction: column; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 12px; font: 850 40px/1 "Anybody", sans-serif; font-stretch: 112%; letter-spacing: -0.03em; }
+  .mark { width: 40px; height: 40px; flex: none; }
   .mark svg { width: 100%; height: 100%; display: block; }
-  h1 { margin: 0; font-size: 30px; line-height: 1; font-stretch: 125%; font-weight: 800; letter-spacing: -0.02em; }
-  .micro { font: 500 10.5px/1.3 var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted); }
-  .head .micro { margin-top: 6px; }
-  .wire { position: relative; height: 1px; background: var(--rule-strong); margin: 0 22px; overflow: hidden; }
-  .wire i { position: absolute; top: 0; left: -60px; width: 60px; height: 1px; background: var(--signal); animation: run 1.6s linear infinite; }
-  .done .wire i, .failed .wire i { display: none; }
-  @keyframes run { to { left: 100%; } }
-  ol { list-style: none; margin: 0; padding: 10px 22px 6px; counter-reset: step; }
-  li { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--rule); font-family: var(--font-mono); font-size: 13px; }
+  h1 { margin: 40px 0; font: 900 clamp(52px, 7.4vw, 104px)/0.88 "Anybody", sans-serif; font-stretch: 78%; letter-spacing: -0.025em; }
+  .poster p { margin: 0; font-weight: 600; }
+  .work { padding: 40px; display: grid; align-content: center; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
   li:last-child { border-bottom: 0; }
-  li::before { counter-increment: step; content: counter(step, decimal-leading-zero); color: var(--ink-muted); font-size: 11px; }
-  .name { font-family: var(--font-sans); font-weight: 600; font-size: 14px; }
-  .name small { font-family: var(--font-mono); font-weight: 400; font-size: 11.5px; color: var(--ink-muted); margin-left: 8px; }
-  .st { display: inline-flex; align-items: center; gap: 8px; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
-  .led { width: 8px; height: 8px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px var(--led-off); }
-  [data-state="starting"] .led { background: var(--signal); box-shadow: none; animation: blink 1s ease-in-out infinite; }
-  [data-state="starting"] .st { color: var(--signal-ink); }
-  [data-state="ok"] .led { background: var(--ok); box-shadow: none; }
-  [data-state="ok"] .st { color: var(--ok-ink); }
-  [data-state="failed"] .led { background: var(--fault); box-shadow: none; }
-  [data-state="failed"] .st { color: var(--fault-ink); }
-  @keyframes blink { 50% { opacity: 0.25; } }
-  .foot { display: flex; justify-content: space-between; gap: 12px; padding: 12px 22px 16px; border-top: 1px solid var(--rule); }
-  .error { display: none; margin: 4px 22px 16px; padding: 12px 14px; border: 1px solid var(--fault); border-left-width: 3px; border-radius: 3px; background: color-mix(in srgb, var(--fault) 8%, var(--paper-raised)); }
+  .name { font-weight: 650; }
+  .name small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+  .st { flex: none; min-width: 86px; text-align: center; padding: 3px 11px; font-size: 14px; font-weight: 650; background: var(--sunk); }
+  [data-state="starting"] .st { background: var(--marigold); color: var(--green); }
+  [data-state="ok"] .st { background: var(--sky); color: var(--green); }
+  [data-state="failed"] .st { background: var(--fault-soft); color: var(--fault); }
+  .error { display: none; margin-top: 18px; padding: 20px 22px; background: var(--fault-soft); }
   .failed .error { display: block; }
-  .error p { margin: 6px 0 12px; font-family: var(--font-mono); font-size: 12px; white-space: pre-wrap; word-break: break-word; user-select: text; -webkit-user-select: text; }
-  .keys { display: flex; gap: 10px; }
-  .key { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--paper-raised); color: var(--ink); box-shadow: 0 2px 0 var(--rule-strong); font: 600 13px/1 var(--font-sans); text-decoration: none; }
-  .key:hover { border-color: var(--ink); box-shadow: 0 2px 0 var(--ink); }
-  .key:active { transform: translateY(2px); box-shadow: none; }
-  .key.primary { background: var(--signal); color: var(--on-signal); border-color: var(--ink); box-shadow: 0 2px 0 var(--ink); }
-  .key:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { .wire i, [data-state="starting"] .led { animation: none; } .wire i { display: none; } }
+  .error strong { color: var(--fault); }
+  .error p { margin: 4px 0 16px; font-size: 14.5px; white-space: pre-wrap; word-break: break-word; user-select: text; -webkit-user-select: text; }
+  .keys { display: flex; gap: 8px; }
+  .key { display: inline-flex; align-items: center; min-height: 42px; padding: 0 18px; background: var(--sheet); color: var(--ink); font-weight: 650; text-decoration: none; }
+  .key.primary { background: var(--green); color: #fff; }
+  .key:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 </style>
 </head>
 <body>
-  <main class="plate" id="plate">
-    <div class="head">
-      <div class="mark" aria-hidden="true"><!--ECHO_MARK--></div>
-      <div>
-        <h1>Echo</h1>
-        <div class="micro" id="title">Starting Echo</div>
+  <main id="plate">
+    <section class="poster">
+      <div class="logo"><div class="mark" aria-hidden="true"><!--ECHO_MARK--></div>echo</div>
+      <h1 id="title">Starting Echo</h1>
+      <p>Runs on this computer only<span id="version"></span></p>
+    </section>
+    <section class="work">
+      <ol id="steps" aria-live="polite"></ol>
+      <div class="error" role="alert">
+        <strong>What went wrong</strong>
+        <p id="error"></p>
+        <div class="keys">
+          <a class="key primary" href="echo-action://retry">Try again</a>
+          <a class="key" href="echo-action://open-logs">Open logs</a>
+        </div>
       </div>
-    </div>
-    <div class="wire" aria-hidden="true"><i></i></div>
-    <ol id="steps" aria-live="polite"></ol>
-    <div class="error" role="alert">
-      <div class="micro" style="color: var(--fault-ink)">Fault</div>
-      <p id="error"></p>
-      <div class="keys">
-        <a class="key primary" href="echo-action://retry">Try again</a>
-        <a class="key" href="echo-action://open-logs">Open logs</a>
-      </div>
-    </div>
-    <div class="foot">
-      <span class="micro">Runs on this computer only</span>
-      <span class="micro" id="version"></span>
-    </div>
+    </section>
   </main>
 <script>
-  const LABEL = { waiting: "Waiting", starting: "Starting", ok: "Ready", failed: "Fault", off: "Off" };
+  const LABEL = { waiting: "Waiting", starting: "Starting", ok: "Ready", failed: "Failed", off: "Off" };
   window.echoStartup = (s) => {
     document.getElementById("title").textContent = s.error ? "Echo couldn't start" : s.title;
-    document.getElementById("version").textContent = s.version ? "v" + s.version : "";
+    document.getElementById("version").textContent = s.version ? ", version " + s.version : "";
     document.getElementById("error").textContent = s.error ? s.error + "\n\nLogs: " + s.logDir : "";
     const plate = document.getElementById("plate");
     plate.classList.toggle("failed", Boolean(s.error));
-    plate.classList.toggle("done", !s.error && s.steps.every((x) => x.state === "ok" || x.state === "off"));
     const ol = document.getElementById("steps");
     ol.replaceChildren(...s.steps.map((x) => {
       const li = document.createElement("li");
@@ -111,9 +82,7 @@
       if (x.detail) { const d = document.createElement("small"); d.textContent = x.detail; name.append(d); }
       const st = document.createElement("span");
       st.className = "st";
-      const led = document.createElement("i");
-      led.className = "led";
-      st.append(led, LABEL[x.state] || x.state);
+      st.textContent = LABEL[x.state] || x.state;
       li.append(name, st);
       return li;
     }));

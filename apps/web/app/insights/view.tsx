@@ -20,8 +20,8 @@ import {
 } from "@mkt/core";
 import type { LearningSettings, MetricsSyncStatus, Platform, PublishedPost, Settings, Suggestion } from "@mkt/db";
 import { Flash } from "../flash";
-import { ChartIcon, ExternalIcon, PulseIcon } from "../icons";
-import { CardHead, EmptyState, Led, PageHeader, PlatformBadge, Stat } from "../ui";
+import { ExternalIcon, PulseIcon } from "../icons";
+import { CardHead, EmptyState, Mark, PageHeader, PlatformBadge, Stat } from "../ui";
 import { Heatmap, LengthBars } from "./charts";
 
 export const RANGES = [7, 30, 90] as const;
@@ -44,7 +44,7 @@ function clip(text: string, n: number): string {
   return flat.length > n ? `${flat.slice(0, n - 1).trimEnd()}…` : flat;
 }
 
-/** Big counts as thousands, so the split-flap readout stays narrow. */
+/** Big counts as thousands, so the number stays narrow. */
 function StatCount({ label: k, value, previous, days }: { label: string; value: number; previous: number; days: number }) {
   const big = value >= 100_000;
   return (
@@ -61,21 +61,21 @@ function SyncCell({ status, now, unavailable }: { status?: MetricsSyncStatus; no
   if (unavailable) {
     return (
       <span className="row small muted" style={{ gap: 8 }}>
-        <Led tone="off" /> No counts (see below)
+        <Mark tone="off" /> No counts (see below)
       </span>
     );
   }
   if (!status) {
     return (
       <span className="row small muted" style={{ gap: 8 }}>
-        <Led tone="off" /> Not read yet
+        <Mark tone="off" /> Not read yet
       </span>
     );
   }
   return (
     <div className="stack" style={{ gap: 4 }}>
       <span className="row small" style={{ gap: 8 }}>
-        <Led tone={status.ok ? (status.warnings?.length ? "wait" : "ok") : "bad"} />
+        <Mark tone={status.ok ? (status.warnings?.length ? "wait" : "ok") : "bad"} />
         {status.ok ? `Read ${ago(status.at, now)}` : `Failed ${ago(status.at, now)}`}
         {!status.ok && status.lastOkAt && <span className="muted">(last worked {ago(status.lastOkAt, now)})</span>}
       </span>
@@ -175,7 +175,7 @@ export function InsightsView({ data, actions, saved, error }: { data: InsightsDa
       </div>
 
       {posts.length === 0 ? (
-        <EmptyState icon={<ChartIcon />} title={`No posts published in the last ${days} days`}>
+        <EmptyState title={`No posts published in the last ${days} days`}>
           Insights appear after your first posts go out and the next sync runs. The worker reads the counts every hour.
         </EmptyState>
       ) : (
@@ -191,7 +191,7 @@ export function InsightsView({ data, actions, saved, error }: { data: InsightsDa
           )}
 
           <section className="panel" aria-labelledby="by-platform">
-            <CardHead title="By platform" code="01">
+            <CardHead title="By platform">
               Totals for posts published in the last {days} days, and the last time Echo read each platform.
             </CardHead>
             <div className="table-wrap">
@@ -236,7 +236,7 @@ export function InsightsView({ data, actions, saved, error }: { data: InsightsDa
                 {noCounts.map((p) => (
                   <div key={p} style={{ display: "grid", gridTemplateColumns: "minmax(90px, 140px) 1fr", textAlign: "left" }}>
                     <dt>{label(p)}</dt>
-                    <dd style={{ textAlign: "left", fontFamily: "inherit" }} className="small muted">
+                    <dd style={{ textAlign: "left", fontWeight: 400 }} className="small muted">
                       {metricsUnavailable(p)}
                     </dd>
                   </div>
@@ -246,7 +246,7 @@ export function InsightsView({ data, actions, saved, error }: { data: InsightsDa
           </section>
 
           <section className="panel" aria-labelledby="themes-h">
-            <CardHead title="Themes" code="02">
+            <CardHead title="Themes">
               Each post is scored against your typical post on the same platform (1.0× = typical), so a big platform doesn&apos;t
               outweigh a small one. The planner multiplies each theme&apos;s weight by its learned multiplier, kept between{" "}
               {x(learning.minMultiplier)} and {x(learning.maxMultiplier)}, once the theme has {learning.minSamples} scored posts in
@@ -280,7 +280,7 @@ export function InsightsView({ data, actions, saved, error }: { data: InsightsDa
                         <td className="num right">{l?.active && learning.enabled ? x(l.multiplier) : "1.0×"}</td>
                         <td>
                           <span className="row small" style={{ gap: 8 }}>
-                            <Led tone={l?.active && learning.enabled ? (l.multiplier >= 1 ? "ok" : "wait") : "off"} />
+                            <Mark tone={l?.active && learning.enabled ? (l.multiplier >= 1 ? "ok" : "wait") : "off"} />
                             {status}
                           </span>
                         </td>
@@ -296,7 +296,7 @@ export function InsightsView({ data, actions, saved, error }: { data: InsightsDa
           </section>
 
           <section className="panel">
-            <CardHead title="Best times" code="03">
+            <CardHead title="Best times">
               How posts did by weekday and hour, in your time zone ({settings.timezone}). Echo never moves a slot on its own unless
               you allow it below; it suggests the change instead.
             </CardHead>
@@ -308,33 +308,31 @@ export function InsightsView({ data, actions, saved, error }: { data: InsightsDa
           </section>
 
           <section className="panel">
-            <CardHead title="Post length" code="04">
+            <CardHead title="Post length">
               How posts of each length did against your typical post.
             </CardHead>
             {lengths.length ? <LengthBars stats={lengths} overall={overall} /> : <p className="muted">No counted posts in this range yet.</p>}
           </section>
 
           <section className="panel">
-            <CardHead title="Top posts" code="05">
+            <CardHead title="Top posts">
               The five posts that did best for their platform in the last {days} days.
             </CardHead>
             {top.length ? (
-              <ol className="stack" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+              <ol className="divided rank">
                 {top.map((p, i) => (
-                  <li key={p.id} style={{ display: "grid", gridTemplateColumns: "28px 1fr", gap: 12, paddingBottom: 12, borderBottom: i < top.length - 1 ? "1px dashed var(--rule)" : 0 }}>
-                    <span className="mono" style={{ fontSize: 20, fontWeight: 600, lineHeight: 1.1, color: i === 0 ? "var(--signal-ink)" : "var(--ink-muted)" }}>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
+                  <li key={p.id}>
+                    <span className="rank-no">{i + 1}</span>
                     <div className="stack" style={{ gap: 6 }}>
                       <div className="row small muted" style={{ gap: 12 }}>
                         <PlatformBadge platform={p.platform} />
-                        <span className="mono">{formatWhen(new Date(p.published_at), settings.timezone)}</span>
+                        <span className="num">{formatWhen(new Date(p.published_at), settings.timezone)}</span>
                         <span>{p.theme}</span>
                       </div>
                       <div>{clip(p.body, 220)}</div>
                       <div className="row small" style={{ gap: 14 }}>
-                        <span className="tag signal">{x(p.score)} typical</span>
-                        <span className="mono">
+                        <span className={i === 0 ? "tag top" : "tag"}>{x(p.score)} typical</span>
+                        <span className="num">
                           {fmt(p.likes ?? 0)} likes · {fmt(p.replies ?? 0)} replies · {fmt((p.reposts ?? 0) + (p.quotes ?? 0))} reposts
                           {p.views !== null ? ` · ${fmt(p.views)} views` : ""}
                         </span>
@@ -355,17 +353,17 @@ export function InsightsView({ data, actions, saved, error }: { data: InsightsDa
         </div>
       )}
 
-      <div className="grid2" style={{ alignItems: "start", marginTop: 18 }}>
+      <div className="grid2" style={{ alignItems: "start", marginTop: 14 }}>
         <section className="panel" style={{ alignSelf: "start" }}>
-          <CardHead title="Suggestions" code="06">
+          <CardHead title="Suggestions">
             Changes to your schedule, from what Echo has learned. Nothing changes until you apply one.
           </CardHead>
           {!learning.enabled ? (
             <p className="muted">Learning is off, so Echo makes no suggestions. Turn it on in the learning settings below.</p>
           ) : pending.length ? (
-            <ul className="stack" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+            <ul className="divided">
               {pending.map((s) => (
-                <li key={s.id} className="stack" style={{ gap: 8, paddingBottom: 12, borderBottom: "1px dashed var(--rule)" }}>
+                <li key={s.id} className="stack" style={{ gap: 8 }}>
                   <strong>{s.title}</strong>
                   {s.detail && <span className="small muted">{s.detail}</span>}
                   <div className="row">
@@ -407,14 +405,11 @@ export function InsightsView({ data, actions, saved, error }: { data: InsightsDa
         </section>
 
         <section className="panel" style={{ alignSelf: "start" }}>
-          <CardHead title="This week" code="07">
+          <CardHead title="This week">
             The weekly report Echo sends to your Telegram every Monday from {String(REPORT_HOUR).padStart(2, "0")}:00 ({settings.timezone}).
             This preview covers the last 7 days.
           </CardHead>
-          <div
-            className="mono small"
-            style={{ whiteSpace: "pre-wrap", background: "var(--paper-sunk)", border: "1px solid var(--rule)", borderRadius: 3, padding: "12px 14px", lineHeight: 1.6, overflowWrap: "anywhere" }}
-          >
+          <div className="log">
             {reportText(report)}
           </div>
           <form action={actions.sendReport} className="row" style={{ marginTop: 12 }}>
@@ -425,9 +420,9 @@ export function InsightsView({ data, actions, saved, error }: { data: InsightsDa
         </section>
       </div>
 
-      <form action={actions.saveLearning} className="panel stack" style={{ marginTop: 18 }}>
+      <form action={actions.saveLearning} className="panel stack" style={{ marginTop: 14 }}>
         <input type="hidden" name="range" value={days} />
-        <CardHead title="Learning settings" code="08">
+        <CardHead title="Learning settings">
           How much Echo lets your results change what it plans. Counts are read either way.
         </CardHead>
         <label className="check">

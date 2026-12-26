@@ -2,7 +2,6 @@ import { listSources } from "@mkt/db";
 import { addTextAction, addUrlAction, deleteSourceAction } from "../actions";
 import { ErrorBox } from "../error-box";
 import { Flash } from "../flash";
-import { BookIcon } from "../icons";
 import { CardHead, EmptyState, PageHeader } from "../ui";
 import { db, load } from "@/lib/server";
 
@@ -19,7 +18,7 @@ export default async function SourcesPage({ searchParams }: { searchParams: Prom
       <Flash saved={saved} error={error} />
       <div className="grid2">
         <form action={addUrlAction} className="panel stack">
-          <CardHead title="Read a website" code="IN-A">Echo reads the page and nearby pages on the same site.</CardHead>
+          <CardHead title="Read a website">Echo reads the page and nearby pages on the same site.</CardHead>
           <label>
             Address
             <input id="url" name="url" type="url" required placeholder="https://example.com/blog" />
@@ -33,7 +32,7 @@ export default async function SourcesPage({ searchParams }: { searchParams: Prom
           </div>
         </form>
         <form action={addTextAction} className="panel stack">
-          <CardHead title="Add notes" code="IN-B">Paste FAQs, product details, past posts or anything else true about you.</CardHead>
+          <CardHead title="Add notes">Paste FAQs, product details, past posts or anything else true about you.</CardHead>
           <label>
             Title
             <input id="title" name="title" placeholder="Product FAQ" />
@@ -50,7 +49,7 @@ export default async function SourcesPage({ searchParams }: { searchParams: Prom
 
       <h2>Saved material</h2>
       {res.data.length === 0 ? (
-        <EmptyState icon={<BookIcon />} title="Nothing saved yet">
+        <EmptyState title="Nothing saved yet">
           Add your website or a few notes above. The more Echo knows, the more specific your posts get.
         </EmptyState>
       ) : (

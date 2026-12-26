@@ -12,7 +12,6 @@ import {
 } from "@mkt/db";
 import { ErrorBox } from "../error-box";
 import { Flash } from "../flash";
-import { UsersIcon } from "../icons";
 import { CardHead, EmptyState, PageHeader, Stat } from "../ui";
 import { addContactAction, importContactsAction } from "./actions";
 import { telegramBotUsername } from "./links";
@@ -94,7 +93,7 @@ export default async function ContactsPage({
 
       <div className="stack-lg">
         <section className="panel">
-          <CardHead code="01" title="How people join">
+          <CardHead title="How people join">
             Each way records who agreed, when and how. Echo never adds people on its own.
           </CardHead>
           <dl className="kv">
@@ -154,7 +153,7 @@ export default async function ContactsPage({
           </form>
 
           {!contacts.length ? (
-            <EmptyState icon={<UsersIcon />} title={q || channel ? "No contacts match" : "No contacts yet"}>
+            <EmptyState title={q || channel ? "No contacts match" : "No contacts yet"}>
               {q || channel
                 ? "Try another search or channel."
                 : "People appear here when they use your sign-up form or /subscribe with a bot, or when you add or import them below."}
@@ -186,7 +185,7 @@ export default async function ContactsPage({
                           </span>
                         )}
                       </td>
-                      <td className="mono small">{c.email ?? "—"}</td>
+                      <td className="small">{c.email ?? "—"}</td>
                       <td>
                         <ConsentPills c={c} />
                       </td>
@@ -207,7 +206,7 @@ export default async function ContactsPage({
 
         <div className="grid2" style={{ alignItems: "start" }}>
           <section className="panel">
-            <CardHead code="02" title="Add a contact">
+            <CardHead title="Add a contact">
               For someone who told you they want your emails. They get the newsletter from the next issue.
             </CardHead>
             <form action={addContactAction} className="stack">
@@ -236,7 +235,7 @@ export default async function ContactsPage({
           </section>
 
           <section className="panel">
-            <CardHead code="03" title="Import a CSV">
+            <CardHead title="Import a CSV">
               Columns: name, email, consent_source. A header row is optional. People who unsubscribed before are skipped.
             </CardHead>
             <form action={importContactsAction} className="stack">
